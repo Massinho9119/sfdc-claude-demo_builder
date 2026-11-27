@@ -21,7 +21,7 @@ from tableau_next_builder.datagen import generate_data  # noqa: E402
 from tableau_next_builder.spec import Spec  # noqa: E402
 from tableau_next_builder.validate import validate_data, validate_spec  # noqa: E402
 
-PACK = ROOT / "industries" / "fins" / "wealth_advisor"
+PACK = ROOT / "tests" / "fixtures" / "wealth_advisor_pack"
 BASE = yaml.safe_load((PACK / "demo.yaml").read_text(encoding="utf-8"))
 
 

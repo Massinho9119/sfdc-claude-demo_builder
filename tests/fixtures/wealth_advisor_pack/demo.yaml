@@ -1,8 +1,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# Acme Financial — Wealth Advisor   (pacchetto di riferimento FINS)
-# Storia: churn dei clienti High Net Worth in aumento, AUM e wallet share in calo
-# Build:  python build_demo.py industries/fins/wealth_advisor --org <alias>
-# Riuso per un altro cliente:  --company "Banca Rossi"
+# Acme Financial — Wealth Advisor: pacchetto usato SOLO dai test della libreria
+# (tests/test_validator.py, test_acme_equivalence.py, test_crm.py). Non è una demo da caricare:
+# la demo Acme da usare è industries/fins/wealth_advisor_fsc. Tolto dalle demo il 27/11/2026.
 # ─────────────────────────────────────────────────────────────────────────────
 
 demo:

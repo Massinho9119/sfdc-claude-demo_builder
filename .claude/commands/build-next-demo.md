@@ -22,7 +22,7 @@ Python: `.venv\Scripts\python` su Windows, `.venv/bin/python` su Mac/Linux (se `
    secret o refresh token se l'org è raggiungibile dalla CLI. Più org → chiedi quale usare.
 2. **Requisiti.** Azienda, persona, storia (vedi STEP 1 più sotto per i default). Una domanda alla volta.
 3. **Piano.** Presenta tabelle, metriche (con `kind`), viz, domande Concierge e il nome workspace. Attendi **go**.
-4. **Pacchetto.** Copia il pacchetto più simile (`industries/fins/wealth_advisor`) e riscrivi `demo.yaml` e
+4. **Pacchetto.** Copia il pacchetto più simile tra quelli in `industries/` (es. `industries/fins/wealth_advisor_fsc`) e riscrivi `demo.yaml` e
    `generator.py`. Descrizioni tra virgolette, flag 0/1 con `decimals: 4`, niente metriche `rate` nelle viz.
 5. **Validazione offline.** `python build_demo.py <pacchetto> --validate` finché non ci sono errori, poi
    `--dry-run`. Correggi il pacchetto, mai la libreria, salvo bug veri della libreria.

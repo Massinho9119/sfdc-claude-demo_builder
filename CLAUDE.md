@@ -42,7 +42,9 @@ Per una demo **nuova** (non ancora tra i pacchetti) usa `/build-next-demo`.
   crealo (`py -m venv .venv` su Windows) e `pip install -r requirements.txt`.
 - Rimozione di una demo: `build_demo.py <pacchetto> --org <alias> --teardown` (`--purge-crm` solo su richiesta esplicita).
 - Test offline prima di toccare la libreria `tableau_next_builder/`: `tests/test_validator.py`,
-  `tests/test_acme_equivalence.py`, `tests/test_crm.py`.
+  `tests/test_acme_equivalence.py`, `tests/test_crm.py`. Usano il pacchetto `tests/fixtures/wealth_advisor_pack`
+  (la vecchia demo Acme Wealth Advisor, tolta dalle demo il 27/11/2026): serve solo ai test, non proporlo
+  come demo. La demo Acme da usare è `industries/fins/wealth_advisor_fsc`.
 - **`archivio/`** contiene materiale dismesso (Tableau Pulse, vecchia configurazione con Connected App, script
   standalone originali, impostazioni Claude dell'autore originale). **Non usarlo** e non proporlo, salvo richiesta
   esplicita dell'utente. Lo script Acme originale lì dentro serve solo a `tests/test_acme_equivalence.py`.

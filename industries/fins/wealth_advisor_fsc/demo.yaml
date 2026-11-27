@@ -245,10 +245,11 @@ crm_app:
   profile_card:
     table: clients
     subtitle: [segment, city, state]
-    # Foto della cliente della storia, presa dalle immagini già presenti nell'org (static resource SDO).
-    # Se l'org non ha questa risorsa, la scheda mostra le iniziali.
+    # Foto delle clienti della storia (Reyes e Ibarra, intercambiabili), prese dalle immagini già presenti
+    # nell'org (static resource SDO). Se l'org non ha questa risorsa, la scheda mostra le iniziali.
     photos:
       Hannah Reyes: /resource/SDO_Service_ContactImageResources/ContactImageResources/Female2.png
+      Hannah Ibarra: /resource/SDO_Service_ContactImageResources/ContactImageResources/Female1.png
     sections:
       - items:
           - {field: client_id, label: Customer ID, icon: identity}
@@ -454,4 +455,6 @@ concierge:
     - Why are the High Net Worth clients with a churn risk score of 70 or higher at risk? Compare them with the other High Net Worth clients on engagement score, wallet share, closed financial accounts and off-track goals, and explain the main drivers.
     - Show me the monthly wallet share and net new assets for the client Hannah Reyes over the last 12 months.
     - List the financial accounts of the client Hannah Reyes with account type, status, balance and close date. What does it tell us?
+    - Show me the monthly wallet share and net new assets for the client Hannah Ibarra over the last 12 months.
+    - List the financial accounts of the client Hannah Ibarra with account type, status, balance and close date. What does it tell us?
   bonus_question: Which advisors are underperforming in retention?

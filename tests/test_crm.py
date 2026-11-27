@@ -21,7 +21,7 @@ from tableau_next_builder import crm, crm_app, dashboard, semantic, viz  # noqa:
 from tableau_next_builder.datagen import generate_data  # noqa: E402
 from tableau_next_builder.spec import load_spec  # noqa: E402
 
-PACK = ROOT / "industries" / "fins" / "wealth_advisor"
+PACK = ROOT / "tests" / "fixtures" / "wealth_advisor_pack"
 
 
 def main():

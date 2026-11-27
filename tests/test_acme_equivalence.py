@@ -32,7 +32,7 @@ from tableau_next_builder.spec import Spec  # noqa: E402
 import yaml  # noqa: E402
 
 ORIGINAL = ROOT / "archivio" / "connected_app" / "Demo Scripts" / "acme_financial_wealth_advisor_next_demo.py"
-PACK = ROOT / "industries" / "fins" / "wealth_advisor"
+PACK = ROOT / "tests" / "fixtures" / "wealth_advisor_pack"
 # demo.yaml di Acme com'era quando equivaleva allo script originale (layout "grid", niente goal né
 # modelli di viz): il pacchetto vero è andato avanti, il confronto resta sul nucleo della libreria.
 LEGACY_YAML = ROOT / "tests" / "fixtures" / "acme_wealth_advisor_legacy.yaml"

@@ -16,11 +16,11 @@ Le chiamate API stanno tutte nella libreria `tableau_next_builder/`. Un pacchett
 
 ```bash
 python build_demo.py --list                                   # pacchetti disponibili
-python build_demo.py industries/fins/wealth_advisor --validate # controlli offline, nessuna org
-python build_demo.py industries/fins/wealth_advisor --dry-run  # build simulata, payload in out/
-python build_demo.py industries/fins/wealth_advisor            # build reale
-python build_demo.py industries/fins/wealth_advisor --company "Banca Rossi" --slug rossi
-python build_demo.py industries/fins/wealth_advisor --from-phase 7   # riprende dopo un errore
+python build_demo.py industries/fins/wealth_advisor_fsc --validate # controlli offline, nessuna org
+python build_demo.py industries/fins/wealth_advisor_fsc --dry-run  # build simulata, payload in out/
+python build_demo.py industries/fins/wealth_advisor_fsc            # build reale
+python build_demo.py industries/fins/wealth_advisor_fsc --company "Banca Rossi" --slug rossi
+python build_demo.py industries/fins/wealth_advisor_fsc --from-phase 7   # riprende dopo un errore
 ```
 
 Su Windows il Python del progetto è `.venv\Scripts\python` (es. `.venv\Scripts\python build_demo.py --list`).
@@ -44,8 +44,8 @@ Se l'org è già collegata alla CLI (`sf org list` la mostra), basta questa voce
 Rimozione di una demo (dashboard, viz, modello, workspace, stream e DLO):
 
 ```bash
-python build_demo.py industries/fins/wealth_advisor --org ClaudeOrg --teardown
-python build_demo.py industries/fins/wealth_advisor --org ClaudeOrg --teardown --purge-crm   # anche oggetti CRM
+python build_demo.py industries/fins/wealth_advisor_fsc --org ClaudeOrg --teardown
+python build_demo.py industries/fins/wealth_advisor_fsc --org ClaudeOrg --teardown --purge-crm   # anche oggetti CRM
 ```
 
 Gli oggetti CRM restano di default e la build successiva li riusa. Un oggetto custom eliminato
@@ -53,7 +53,7 @@ resta 15 giorni nel cestino e ne blocca il nome: usa `--purge-crm` solo per demo
 
 ## Creare una nuova industry
 
-1. Copia il pacchetto più simile (copia la cartella `industries/fins/wealth_advisor industries/ins/claims`).
+1. Copia il pacchetto più simile (copia la cartella `industries/fins/wealth_advisor_fsc industries/ins/claims`).
 2. Riscrivi `demo.yaml` e `generator.py` per la nuova storia.
 3. `--validate` finché non ci sono errori, poi `--dry-run`, poi la build reale.
 
@@ -169,14 +169,14 @@ Altri campi: `label`, `description`, `data_type` (Number/Currency/Percentage), `
   (colori, etichette, ciambelle, tabelle con link) ed esportato dall'org. Nel JSON i nomi dell'org sono
   segnaposto: `{{name}}`, `{{label}}`, `{{model}}`, `{{workspace}}`, `{{sdo:<tabella>}}`,
   `{{fld:<tabella>.<campo>}}` (`<campo>` = `@record_id` per l'Id CRM), `{{record_url:<tabella>}}`.
-  Esempi in `fins/wealth_advisor/visualizations/` (churn per segmento, ciambella, tabella clienti).
+  Esempi in `fins/wealth_advisor_fsc/visualizations/` (churn per segmento, ciambella, tabella clienti).
 - La misura è `metric: <chiave>` (non `rate`) oppure `measure: {field: fact.x, agg: Avg}`.
 - Le metriche `rate` non si usano mai nelle viz, perché rompono il grafico e Concierge. Il validatore lo blocca.
 
 ### `dashboard` e `concierge`
 `tiles` (fino a 6 metriche), `date_filter`, `questions` (8–10) e `bonus_question`.
 
-Con `layout: sections` (esempio completo in `fins/wealth_advisor/demo.yaml`) la dashboard ha, dall'alto:
+Con `layout: sections` (esempio completo in `fins/wealth_advisor_fsc/demo.yaml`) la dashboard ha, dall'alto:
 header (`logo`: PNG nel pacchetto, `title` al centro, `welcome` a destra) → barra filtri
 (`date_filter` + `filters`: dimensioni non già usate dai grafici) → metriche in una riga
 (`tiles`, `tile_height`, trendline sì e insight no) → `visualizations` affiancate (un clic filtra il resto)

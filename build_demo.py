@@ -3,11 +3,11 @@
 
 Esempi:
   python3 build_demo.py --list
-  python3 build_demo.py industries/fins/wealth_advisor --validate
-  python3 build_demo.py industries/fins/wealth_advisor --dry-run
-  python3 build_demo.py industries/fins/wealth_advisor
-  python3 build_demo.py industries/fins/wealth_advisor --company "Banca Rossi"
-  python3 build_demo.py industries/fins/wealth_advisor --from-phase 7
+  python3 build_demo.py industries/fins/wealth_advisor_fsc --validate
+  python3 build_demo.py industries/fins/wealth_advisor_fsc --dry-run
+  python3 build_demo.py industries/fins/wealth_advisor_fsc
+  python3 build_demo.py industries/fins/wealth_advisor_fsc --company "Banca Rossi"
+  python3 build_demo.py industries/fins/wealth_advisor_fsc --from-phase 7
 """
 import sys as _sys
 for _s in (_sys.stdout, _sys.stderr):  # Windows: output UTF-8 per le emoji
@@ -95,7 +95,7 @@ def run_teardown(spec, config, args):
 
 def main():
     ap = argparse.ArgumentParser(description="Tableau Next Demo Builder")
-    ap.add_argument("pack", nargs="?", help="cartella del pacchetto, es. industries/fins/wealth_advisor")
+    ap.add_argument("pack", nargs="?", help="cartella del pacchetto, es. industries/fins/wealth_advisor_fsc")
     ap.add_argument("--list", action="store_true", help="elenca i pacchetti disponibili")
     ap.add_argument("--validate", action="store_true", help="solo validazione offline")
     ap.add_argument("--dry-run", action="store_true", help="build simulata, salva i payload in out/")

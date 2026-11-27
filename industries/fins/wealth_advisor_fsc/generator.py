@@ -1,6 +1,6 @@
 """Dati sintetici — Acme Financial / Wealth Advisor in stile Financial Services Cloud.
 
-Stessa storia di fins/wealth_advisor, con oggetti che imitano FSC
+Storia del churn High Net Worth, con oggetti che imitano FSC
 (cliente, conti, posizioni, obiettivi). Nel segmento High Net Worth, da 6 mesi fa:
   - AUM -20%, net new assets in forte calo, wallet share 45% → 35%, churn mensile 2% → 8%
   - i conti vengono chiusi (prima conto titoli e gestioni, poi il resto)
@@ -56,10 +56,12 @@ def _profile(extra, client, first, last, today):
     lo, hi = AGE_RANGE[client["segment"]]
     age = extra.randint(lo, hi + 1)
     birth = pd.Timestamp(today.year - age, extra.randint(1, 13), extra.randint(1, 29)).date()
+    # Le clienti della storia hanno la foto nella scheda (demo.yaml, profile_card.photos): età coerente
+    # con la foto. Sovrascritta dopo le estrazioni, così il resto dei dati non cambia.
     if (first, last) == ("Hannah", "Reyes"):
-        # La cliente della storia ha la foto nella scheda (demo.yaml, profile_card.photos): età coerente
-        # con la foto. Sovrascritta dopo le estrazioni, così il resto dei dati non cambia.
         birth = pd.Timestamp(today.year - 36, 6, 14).date()
+    elif (first, last) == ("Hannah", "Ibarra"):
+        birth = pd.Timestamp(today.year - 48, 4, 16).date()
     return {
         "first_name": first,
         "last_name": last,

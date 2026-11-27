@@ -43,7 +43,9 @@ che serve la Salesforce CLI e fermati.
 2. Ricorda il passo manuale: **Analytics Agent Readiness** (Data 360 → Semantic Model → AI Optimization),
    senza il quale Concierge non risponde.
 3. Leggi `industries/<pacchetto>/story.md` e presenta la storia in chat: "In una frase", persona, storia,
-   tabella dei numeri, percorso della demo, messaggio di valore e la sezione **Attenzione**.
+   tabella dei numeri, percorso della demo, messaggio di valore e la sezione **Attenzione** (nei pacchetti
+   con la struttura nuova: **Le parole della demo**, **Prima della demo** e **Se ti chiedono…**; la sezione
+   "Note per chi prepara l'org" non va presentata).
 4. Numeri: i dati dipendono dalla data della build, quindi i valori di `story.md` sono indicativi. Se la build è
    appena girata, verifica 2–3 numeri chiave con una query Data Cloud
    (`sf api request rest "services/data/v62.0/ssot/queryv2" --method POST --body @file.json`; i campi DLO si

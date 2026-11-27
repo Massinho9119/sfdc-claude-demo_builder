@@ -6,7 +6,7 @@ metriche, visualizzazioni, dashboard e domande per Concierge, più la **storia d
 
 | Demo pronta | Settore | Persona | Storia |
 |---|---|---|---|
-| `industries/fins/wealth_advisor` | Financial Services | Wealth Advisor | Clienti High Net Worth che spostano il patrimonio altrove |
+| `industries/fins/wealth_advisor_fsc` | Financial Services | Head of Wealth Advisory | Clienti High Net Worth che chiudono un prodotto dopo l'altro e se ne vanno (dati in stile Financial Services Cloud, app CRM con scheda cliente) |
 | `industries/hlth/ed_operations` | Healthcare | Hospital Operations Director | Attese in pronto soccorso in aumento: la causa è il riassetto dei letti |
 | `industries/retl/regional_retail_director` | Retail | Regional Retail Director | Negozi urbani in calo e scorte nel posto sbagliato |
 
