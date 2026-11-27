@@ -12,6 +12,9 @@ metriche, visualizzazioni, dashboard e domande per Concierge, più la **storia d
 
 Per una demo **nuova** (altro settore o cliente) usa in Claude Code il comando `/build-next-demo`.
 
+Come è fatto il progetto (VS Code + Claude Code + Salesforce CLI, l'org SDO, le app Salesforce usate e cosa
+crea una demo): **[ARCHITETTURA.md](ARCHITETTURA.md)**.
+
 ---
 
 ## Installare e usare questa cartella su un nuovo PC
@@ -37,9 +40,9 @@ Copia la cartella **senza** questi elementi (sono legati alla singola macchina):
 
 Se la cartella arriva tramite OneDrive, cancella `.venv/` sul nuovo PC prima di partire.
 
-> ⚠️ In VS Code apri la cartella che contiene `CLAUDE.md` e `build_demo.py` (nella copia attuale è quella
-> **interna**, `Tableau-Next-Claude-Skills-v2\Tableau-Next-Claude-Skills-v2`). Aprendo una cartella diversa
-> Claude non trova le istruzioni né il comando `/demo`.
+> ⚠️ In VS Code apri la cartella che contiene `CLAUDE.md` e `build_demo.py` (la cartella principale del
+> progetto, `sfdc-claude-demo_builder`). Aprendo una cartella diversa Claude non trova le istruzioni né il
+> comando `/demo`.
 
 ### 3. Collegare l'org Salesforce
 
