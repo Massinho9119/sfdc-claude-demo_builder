@@ -44,3 +44,9 @@ memory/
 out/
 .build_state/
 industries/**/*_demo_guide.md
+
+# Screenshot e log del browser automatico (Playwright)
+.playwright-mcp/
+
+# Log delle build
+logs/

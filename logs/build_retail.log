@@ -1,91 +1,0 @@
-
-==================================================================
-  BUILD — Everlane Home & Lifestyle — Regional Retail Director  (RETL)
-  Workspace: everlane_regional_retail_director   Tabelle: everlane_Fact_Store_Activity, everlane_Dim_Store, everlane_Dim_Category
-  Metriche: 7   Viz: 4   Stima: 8–15 minuti
-==================================================================
-  [16:42:26] ✅ Connesso a https://th1790587602899.my.salesforce.com
-
-[1/11] Generazione dati sintetici + validazione...
-  ℹ️  Segnale rilevato (media ultimi 3 mesi vs pre-segnale): Sales Revenue -7%, Units Sold -7%, Transactions -8%, Inventory Turnover Rate -11%, Stockout Flag +80%
-  ✅ Validazione superata (0 avvisi)
-  [16:42:26] ✅ Dati generati: fact=2750, stores=11, categories=10
-
-[2/11] Oggetti CRM + permessi (deploy con la Salesforce CLI)...
-  [16:42:45] ✅ Oggetti CRM pronti: everlane_Fact_Store_Activity__c, everlane_Dim_Store__c, everlane_Dim_Category__c
-  [16:42:52] ✅ Permission set assegnato: TNB_everlane_regional_retail_director
-  [16:43:08] ✅ Connettore Data Cloud autorizzato a leggere 3 oggetti
-
-[3/11] Caricamento dati negli oggetti CRM (Bulk API)...
-  [16:43:38] ✅ Caricato everlane_Fact_Store_Activity__c: 2750 righe
-  [16:43:52] ✅ Caricato everlane_Dim_Store__c: 11 righe
-  [16:44:04] ✅ Caricato everlane_Dim_Category__c: 10 righe
-
-[4/11] Data stream CRM → Data Cloud + attesa DLO ACTIVE...
-  [16:44:24] ✅ Stream creato: demo_everlane_fact_store_activity_crm
-  [16:44:34] ✅ Stream creato: demo_everlane_dim_store_crm
-  [16:44:43] ✅ Stream creato: demo_everlane_dim_category_crm
-  [16:44:44] ✅ DLO ACTIVE: everlane_Fact_Store_Activity_c_Home__dll  (1s)
-  [16:44:45] ✅ DLO ACTIVE: everlane_Dim_Store_c_Home__dll  (1s)
-  [16:44:47] ✅ DLO ACTIVE: everlane_Dim_Category_c_Home__dll  (1s)
-  [16:44:49] ✅ Sincronizzazione avviata: demo_everlane_fact_store_activity_crm
-  [16:44:51] ✅ Sincronizzazione avviata: demo_everlane_dim_store_crm
-  [16:44:53] ✅ Sincronizzazione avviata: demo_everlane_dim_category_crm
-
-[5/11] Attesa sincronizzazione Data Cloud (5–15 min è normale)...
-  ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (4s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (28s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (53s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (76s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (101s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (125s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (149s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (175s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (199s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (224s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (248s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (273s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (297s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (321s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (344s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (369s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (393s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (417s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (441s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (465s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (489s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 3 oggetto/i dal CRM (513s — 5–15 min è normale)    
-  [16:53:48] ✅ demo_everlane_fact_store_activity_crm: 2750 righe in Data Cloud  (535s)
-  ⏳ Data Cloud sincronizza 2 oggetto/i dal CRM (537s — 5–15 min è normale)      ⏳ Data Cloud sincronizza 2 oggetto/i dal CRM (560s — 5–15 min è normale)    
-  [16:54:34] ✅ demo_everlane_dim_store_crm: 11 righe in Data Cloud  (581s)
-
-  [16:54:36] ✅ demo_everlane_dim_category_crm: 10 righe in Data Cloud  (583s)
-
-[6/11] Creazione workspace...
-  [16:54:37] ✅ Workspace creato: everlane_regional_retail_director
-
-[7/11] Semantic Data Model + relazioni...
-  [16:54:41] ✅ Modello creato: everlane_regional_retail_director
-  [16:54:44] ✅ Relazione: fact.store_id → stores.store_id
-  [16:54:46] ✅ Relazione: fact.category_id → categories.category_id
-
-[8/11] Campi calcolati, metriche, business preferences...
-  [16:54:48] ✅ Dimensione data: Activity_Date_clc
-  [16:54:50] ✅ Campo calcolato: Total_Sales_Revenue_clc
-  [16:54:52] ✅ Campo calcolato: Total_Units_Sold_clc
-  [16:54:53] ✅ Campo calcolato: Total_Transactions_clc
-  [16:54:55] ✅ Campo calcolato: Avg_Transaction_Value_clc
-  [16:54:57] ✅ Campo calcolato: Avg_Inventory_Turnover_clc
-  [16:54:58] ✅ Campo calcolato: Stockout_Rate_clc
-  [16:55:00] ✅ Campo calcolato: Current_Inventory_On_Hand_clc
-  [16:55:02] ✅ Metrica: total_sales_revenue_mtc
-  [16:55:03] ✅ Metrica: total_units_sold_mtc
-  [16:55:05] ✅ Metrica: total_transactions_mtc
-  [16:55:07] ✅ Metrica: avg_transaction_value_mtc
-  [16:55:09] ✅ Metrica: inventory_turnover_rate_mtc
-  [16:55:10] ✅ Metrica: stockout_rate_mtc
-  [16:55:12] ✅ Metrica: inventory_on_hand_mtc
-  [16:55:14] ✅ Business preferences applicate
-  [16:55:14] ✅ Modello collegato al workspace
-
-[9/11] Visualizzazioni...
-  [16:55:16] ✅ Visualizzazione: Sales Revenue Trend
-  [16:55:18] ✅ Visualizzazione: Sales by Location Type
-  [16:55:19] ✅ Visualizzazione: Inventory Turnover by Category
-  [16:55:21] ✅ Visualizzazione: Stockout Rate by Demand Tier
-
-[10/11] Dashboard...
-  [16:55:24] ✅ Dashboard creata: everlane_regional_retail_director_dashboard
-
-[11/11] Validazione SDM + guida demo...
-  [16:55:26] ✅ Validazione SDM: isValid=True
-  [16:55:26] ✅ Guida scritta: industries\retl\regional_retail_director\everlane_regional_retail_director_demo_guide.md
-
-==================================================================
-  ✅ DEMO PRONTA — Everlane Home & Lifestyle — Regional Retail Director
-  Apri:  https://th1790587602899.my.salesforce.com/tableau/workspace/everlane_regional_retail_director
-  Guida: industries\retl\regional_retail_director\everlane_regional_retail_director_demo_guide.md
-  Tempo: 13m 7s
-==================================================================
-
-  ⚠️  Ultimo passo manuale: abilita Analytics Agent Readiness (vedi la guida).
-
