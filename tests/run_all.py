@@ -38,6 +38,7 @@ def main():
         run("Validatore intercetta gli errori noti", ["tests/test_validator.py"]),
         run("Libreria equivalente allo script originale Acme", ["tests/test_acme_equivalence.py"]),
         run("Regole del caricamento via CRM", ["tests/test_crm.py"]),
+        run("Controllo dell'org e reset dei task di prova", ["tests/test_orgtools.py"]),
     ]
     packs = sorted(p.parent.relative_to(ROOT).as_posix() for p in (ROOT / "industries").glob("*/*/demo.yaml"))
     for pack in packs:

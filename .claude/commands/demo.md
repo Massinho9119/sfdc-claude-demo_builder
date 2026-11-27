@@ -30,6 +30,9 @@ che serve la Salesforce CLI e fermati.
    **ricevere la storia** (salta al Passo 4).
 
 ## Passo 3 — Caricamento
+0. Controlla l'org (sola lettura, pochi secondi): `build_demo.py <pacchetto> --check --org <alias>`.
+   Se ci sono ❌, spiega in parole semplici cosa manca e fermati: la build fallirebbe. Gli ⚠️ si riportano
+   all'utente ma non bloccano.
 1. Annuncia in una riga cosa verrà creato: workspace, semantic model, metriche, viz, dashboard e, in modalità
    `crm`, gli oggetti custom `<slug>_<Oggetto>__c` + permission set `TNB_<workspace>` nel CRM dell'org.
 2. Teardown eventuali (Passo 2.4/2.5): `build_demo.py <pacchetto> --org <alias> --teardown --yes`.
@@ -41,7 +44,9 @@ che serve la Salesforce CLI e fermati.
 ## Passo 4 — Consegna e storia
 1. Link al workspace (`<instance>/tableau/workspace/<workspace>`) e percorso della guida generata.
 2. Ricorda il passo manuale: **Analytics Agent Readiness** (Data 360 → Semantic Model → AI Optimization),
-   senza il quale Concierge non risponde.
+   senza il quale Concierge non risponde. Per sapere se è già attivo: `build_demo.py <pacchetto> --check --org <alias>`.
+   Se la demo ha il pulsante dei task, ricorda che prima di presentare si cancellano i task di prova con
+   `build_demo.py <pacchetto> --reset --org <alias>` (chiede conferma; `--yes` solo se l'utente l'ha chiesto).
 3. Leggi `industries/<pacchetto>/story.md` e presenta la storia in chat: "In una frase", persona, storia,
    tabella dei numeri, percorso della demo, messaggio di valore e la sezione **Attenzione** (nei pacchetti
    con la struttura nuova: **Le parole della demo**, **Prima della demo** e **Se ti chiedono…**; la sezione

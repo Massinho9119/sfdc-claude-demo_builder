@@ -41,6 +41,9 @@ Per una demo **nuova** (non ancora tra i pacchetti) usa `/build-next-demo`.
 - Python del progetto: `.venv\Scripts\python` (Windows) · `.venv/bin/python` (Mac/Linux). Se `.venv` manca:
   crealo (`py -m venv .venv` su Windows) e `pip install -r requirements.txt`.
 - Rimozione di una demo: `build_demo.py <pacchetto> --org <alias> --teardown` (`--purge-crm` solo su richiesta esplicita).
+- Controllo dell'org prima di una build: `build_demo.py <pacchetto> --check --org <alias>` (sola lettura).
+- Task di prova creati dal pulsante della dashboard: `build_demo.py <pacchetto> --reset --org <alias>`
+  (mostra l'elenco e chiede conferma; `--yes` solo se l'utente lo chiede).
 - Test offline prima di toccare la libreria `tableau_next_builder/`: `tests/test_validator.py`,
   `tests/test_acme_equivalence.py`, `tests/test_crm.py`. Usano il pacchetto `tests/fixtures/wealth_advisor_pack`
   (la vecchia demo Acme Wealth Advisor, tolta dalle demo il 27/11/2026): serve solo ai test, non proporlo

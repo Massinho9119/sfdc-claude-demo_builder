@@ -58,8 +58,9 @@ Sarah non è la loro consulente: è la responsabile dei consulenti.
 - [ ] Apri il pannello **Agentforce** (in alto a destra della dashboard) e, dal menu a tendina accanto al
       nome, scegli **Tableau Next Concierge**. Non usare "Data 360 Data Q&A Agent": dà numeri sbagliati.
 - [ ] Fai una volta la domanda del passo 4, così sai cosa aspettarti (ogni risposta richiede circa un minuto).
-- [ ] Scegli quale Hannah usare. Apri la sua scheda e **cancella i task delle prove precedenti** (pannello
-      Activity → freccia accanto al task → Delete): durante la demo devi veder comparire quello nuovo.
+- [ ] Scegli quale Hannah usare e **cancella i task delle prove precedenti**: durante la demo devi veder
+      comparire quello nuovo. Chiedi a Claude *"azzera i task della demo"*, oppure apri la scheda della
+      cliente → pannello Activity → freccia accanto al task → Delete.
 
 ## Percorso (circa 10 minuti)
 Il filo: **segmento → clienti a rischio → una cliente → azione → perché**.

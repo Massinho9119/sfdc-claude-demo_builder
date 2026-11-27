@@ -76,7 +76,16 @@ Se manca qualcosa la build si ferma con un messaggio che indica cosa.
 .venv\Scripts\python build_demo.py industries/hlth/ed_operations --validate             # controllo offline
 .venv\Scripts\python build_demo.py industries/hlth/ed_operations --org ClaudeOrg        # carica la demo
 .venv\Scripts\python build_demo.py industries/hlth/ed_operations --org ClaudeOrg --teardown   # la rimuove
+.venv\Scripts\python build_demo.py --check --org ClaudeOrg                              # l'org è pronta? (sola lettura)
+.venv\Scripts\python build_demo.py industries/fins/wealth_advisor_fsc --check --org ClaudeOrg  # + requisiti della demo e Concierge
+.venv\Scripts\python build_demo.py industries/fins/wealth_advisor_fsc --reset --org ClaudeOrg  # cancella i task di prova
 ```
+
+- **`--check`** controlla in pochi secondi, senza modificare niente: utente amministratore, Data Cloud, connettore
+  CRM, Tableau Next, agente Concierge. Con un pacchetto controlla anche i requisiti della demo (Person Account,
+  foto) e se Concierge è pronto (**Analytics Agent Readiness**).
+- **`--reset`** cancella i task creati provando il pulsante *Create Follow-up Task*, solo sui record della demo.
+  Prima mostra l'elenco e chiede conferma.
 
 Il file `next_orgs.json` contiene solo alias e modalità di caricamento
 (`{"sf_alias": "ClaudeOrg", "ingestion": "crm"}`), nessuna credenziale: se manca, Claude lo ricrea dopo la

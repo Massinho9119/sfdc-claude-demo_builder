@@ -8,6 +8,9 @@ Esempi:
   python3 build_demo.py industries/fins/wealth_advisor_fsc
   python3 build_demo.py industries/fins/wealth_advisor_fsc --company "Banca Rossi"
   python3 build_demo.py industries/fins/wealth_advisor_fsc --from-phase 7
+  python3 build_demo.py --check --org ClaudeOrg                                   # org pronta?
+  python3 build_demo.py industries/fins/wealth_advisor_fsc --check --org ClaudeOrg # + requisiti della demo
+  python3 build_demo.py industries/fins/wealth_advisor_fsc --reset --org ClaudeOrg # cancella i task di prova
 """
 import sys as _sys
 for _s in (_sys.stdout, _sys.stderr):  # Windows: output UTF-8 per le emoji
@@ -22,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from tableau_next_builder.builder import PHASES, Builder  # noqa: E402
-from tableau_next_builder import teardown  # noqa: E402
+from tableau_next_builder import orgtools, teardown  # noqa: E402
 from tableau_next_builder.client import ApiError, Client  # noqa: E402
 from tableau_next_builder.config import ConfigError, load_config  # noqa: E402
 from tableau_next_builder.datagen import generate_data  # noqa: E402
@@ -93,6 +96,47 @@ def run_teardown(spec, config, args):
     return 0
 
 
+def run_check(spec, config):
+    """Controllo dell'org (sola lettura): prerequisiti comuni e, con un pacchetto, quelli della demo."""
+    client = Client(config)
+    client.authenticate()
+    print(f"\n  Controllo dell'org {config.get('sf_alias', '')} ({client.sf_instance})")
+    results = orgtools.check_org(client) + (orgtools.check_pack(client, spec) if spec else [])
+    for level, label, detail in results:
+        print(f"  {orgtools.ICON[level]} {label}" + (f": {detail}" if detail else ""))
+    errors = sum(1 for r in results if r[0] == orgtools.ERR)
+    warns = sum(1 for r in results if r[0] == orgtools.WARN)
+    if errors:
+        print(f"\n  ❌ {errors} problemi da risolvere prima di caricare una demo")
+    elif warns:
+        print(f"\n  ✅ L'org è pronta, con {warns} avvisi da controllare")
+    else:
+        print("\n  ✅ L'org è pronta")
+    return 1 if errors else 0
+
+
+def run_reset(spec, config, args):
+    """Cancella i task creati dal pulsante della dashboard sui record della demo (le prove)."""
+    if not orgtools.button_table(spec):
+        print("\n  ℹ️  Questa demo non ha il pulsante che crea task: niente da azzerare.")
+        return 0
+    client = Client(config)
+    client.authenticate()
+    tasks = orgtools.find_tasks(client, spec)
+    if not tasks:
+        print(f"\n  ✅ Nessun task di prova sui record della demo {spec.workspace}: è già pulita.")
+        return 0
+    print(f"\n  Task di prova sui record della demo {spec.workspace}: {len(tasks)}")
+    for t in tasks:
+        print(f"    • {(t.get('What') or {}).get('Name', '?')}: {t.get('Subject')} (scadenza {t.get('ActivityDate')})")
+    if not args.yes and input("\n  Scrivi SI per cancellarli, Invio per annullare: ").strip().upper() != "SI":
+        print("  Annullato: nulla è stato cancellato.")
+        return 0
+    done = orgtools.delete_tasks(client, [t["Id"] for t in tasks])
+    print(f"\n  ✅ Cancellati {done} task su {len(tasks)}")
+    return 0 if done == len(tasks) else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="Tableau Next Demo Builder")
     ap.add_argument("pack", nargs="?", help="cartella del pacchetto, es. industries/fins/wealth_advisor_fsc")
@@ -110,18 +154,28 @@ def main():
                     help="rimuove la demo dall'org (dashboard, viz, modello, workspace, stream)")
     ap.add_argument("--purge-crm", action="store_true",
                     help="con --teardown elimina anche oggetti CRM e permission set (ingestion 'crm')")
-    ap.add_argument("--yes", action="store_true", help="con --teardown non chiede conferma")
+    ap.add_argument("--check", action="store_true",
+                    help="controlla l'org (sola lettura); con un pacchetto anche i requisiti della demo")
+    ap.add_argument("--reset", action="store_true",
+                    help="cancella i task di prova creati dal pulsante della dashboard sui record della demo")
+    ap.add_argument("--yes", action="store_true", help="con --teardown o --reset non chiede conferma")
     args = ap.parse_args()
 
     if args.list:
         list_packs()
         return 0
-    if not args.pack:
+    if not args.pack and not args.check:
         ap.print_help()
         return 1
 
     try:
+        if args.check and not args.pack:
+            return run_check(None, load_config(PROJECT_ROOT, args.org))
         spec = load_spec(Path(args.pack), {"company": args.company, "slug": args.slug})
+        if args.check:
+            return run_check(spec, load_config(PROJECT_ROOT, args.org))
+        if args.reset:
+            return run_reset(spec, load_config(PROJECT_ROOT, args.org), args)
         if args.validate:
             return 0 if validate_only(spec) else 1
         if args.dry_run:
