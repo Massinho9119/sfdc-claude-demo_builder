@@ -47,7 +47,8 @@ Per una demo **nuova** (non ancora tra i pacchetti) usa `/build-next-demo`.
   come demo. La demo Acme da usare è `industries/fins/wealth_advisor_fsc`.
 - **`archivio/`** contiene materiale dismesso (Tableau Pulse, vecchia configurazione con Connected App, script
   standalone originali, impostazioni Claude dell'autore originale). **Non usarlo** e non proporlo, salvo richiesta
-  esplicita dell'utente. Lo script Acme originale lì dentro serve solo a `tests/test_acme_equivalence.py`.
+  esplicita dell'utente. (Lo script Acme originale usato da `tests/test_acme_equivalence.py` è in
+  `tests/fixtures/acme_original_script.py`.)
   Eccezione utile: `archivio/reference_files/` (catalogo grafici, formati, layout di dashboard JSON) è la
   documentazione da consultare se si estende `tableau_next_builder/` con nuovi tipi di grafico o layout.
 
