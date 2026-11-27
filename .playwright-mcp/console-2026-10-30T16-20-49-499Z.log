@@ -1,0 +1,7 @@
+[     912ms] [WARNING] <link rel=preload> must have a valid `as` value @ https://developer.salesforce.com/docs/data/semantic-layer/guide/query-api-in-depth-filtering.html:140
+[    1293ms] [ERROR] Refused to get unsafe header "X-OneTrust-IsBot" @ https://a.sfdcstatic.com/digital/one-trust/core/stable/scripttemplates/otSDKStub.js:1
+[    1420ms] [WARNING] One or more required elements are missing. @ https://developer.salesforce.com/1/bundle/esm/l/en-US/bi/0/module/mi/doc%2FcontentLayout%2Fv%2F1_34_5/s/sha256-eY6_jXtOODplsiisVB_sbwc6zyzK5GLvSX6WU7P3HXw/bundle_doc_contentLayout.js:84
+[    1470ms] [WARNING] One or more required elements are missing. @ https://developer.salesforce.com/1/bundle/esm/l/en-US/bi/0/module/mi/doc%2FcontentLayout%2Fv%2F1_34_5/s/sha256-eY6_jXtOODplsiisVB_sbwc6zyzK5GLvSX6WU7P3HXw/bundle_doc_contentLayout.js:84
+[    1557ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://iis.digital.salesforce.com/services/api/user:0
+[    1639ms] [LOG] Embedded login initialized. @ https://developer.salesforce.com/1/asset/immutable/s/17933470863980000/assets/js/tbid-controller.js:0
+[    2003ms] [WARNING] reCAPTCHA couldn't find user-provided function: onRecaptchaLoad @ https://www.gstatic.com/recaptcha/releases/NhfdZHzre16wrc2m6BxEdu7J/recaptcha__en.js:431

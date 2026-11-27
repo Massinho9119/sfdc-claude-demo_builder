@@ -1,0 +1,1648 @@
+{
+  "agentEnabled": true,
+  "allowUnmapped": false,
+  "apiName": "acme_wealth_advisor",
+  "app": "acme_wealth_advisor",
+  "businessPreferences": "# When users ask about AUM or assets under management, they mean the point-in-time balance as of the most recent month-end, not a sum across time\n\n# Client Count refers to the number of active client relationships as of month-end, not cumulative or historical counts\n\n# When users ask about &#39;churn&#39; or &#39;attrition&#39;, they mean the Client Churn Rate metric, which measures the percentage of clients who closed accounts\n\n# Wallet Share measures the percentage of a client&#39;s total investable assets held at Acme Financial. Values below 30% indicate weak relationship depth\n\n# High Net Worth (HNW) refers to clients with $1M to $5M in assets. Ultra High Net Worth (UHNW) clients have over $5M. Mass Affluent clients have under $1M\n\n# When users ask about &#39;top advisors&#39; or &#39;best performers&#39;, rank by Total AUM descending for the most recent quarter\n\n# Net New Assets measures organic growth from client deposits and withdrawals. Negative values indicate clients are reducing their holdings\n\n# When a user asks about trends without specifying a time period, compare the most recent 3 months to the prior 3 months",
+  "cacheKey": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor",
+  "categories": [],
+  "createdBy": "005gK00008D2WygQAF",
+  "createdDate": "2026-10-16T08:47:15.000Z",
+  "currency": {
+    "useOrgDefault": true
+  },
+  "dataspace": "default",
+  "description": "Wealth management analytics for Acme Financial. Tracks AUM, client churn, wallet share, and advisor performance.",
+  "extProperties": {
+    "properties": {
+      "ERD_LAYOUT_PREFS": {
+        "autoSpread": {
+          "valueType": "Text",
+          "value": "false"
+        },
+        "spread": {
+          "valueType": "Text",
+          "value": "2.3"
+        }
+      },
+      "ERD_LAYOUT": {
+        "nLIgKXyG52hlT8Ey": {
+          "valueType": "Text",
+          "value": "{&quot;x&quot;:50,&quot;y&quot;:-50}"
+        },
+        "ZaclZULDATjm-XmV": {
+          "valueType": "Text",
+          "value": "{&quot;x&quot;:-250,&quot;y&quot;:50}"
+        },
+        "ELJNtlLbGUshVNW9": {
+          "valueType": "Text",
+          "value": "{&quot;x&quot;:350,&quot;y&quot;:50}"
+        }
+      }
+    }
+  },
+  "fieldsOverrides": [],
+  "hasUnmapped": false,
+  "id": "2SMgK000001exOzWAI",
+  "isAiDrafted": false,
+  "isLocked": false,
+  "isPartialSdm": false,
+  "isQueryable": "Queryable",
+  "isUpsertable": true,
+  "label": "Acme Financial — Wealth Advisor",
+  "lastModifiedBy": "005gK00008D2WygQAF",
+  "lastModifiedDate": "2026-10-16T08:48:23.000Z",
+  "lockedActions": {},
+  "queryUnrelatedDataObjects": "Exception",
+  "semanticCalculatedDimensions": [
+    {
+      "apiName": "Activity_Date_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:32.000Z",
+      "dataType": "Date",
+      "description": "Primary time dimension for all metrics. Dates are dynamically shifted so the most recent data always aligns with the current month.",
+      "displayCategory": "Discrete",
+      "expression": "DATEADD(&#39;day&#39;, DATEDIFF(&#39;day&#39;, {MAX([Client_Activity].[Date1])}, DATETRUNC(&#39;month&#39;, TODAY())), [Client_Activity].[Date1])",
+      "filters": [],
+      "id": "1DOgK000003jBX3WAM",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Activity Date",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:32.000Z",
+      "level": "Row",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sortOrder": "None"
+    }
+  ],
+  "semanticCalculatedDimensionsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/calculated-dimensions",
+  "semanticCalculatedMeasurements": [
+    {
+      "aggregationType": "Sum",
+      "apiName": "Total_AUM_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:36.000Z",
+      "dataType": "Currency",
+      "decimalPlace": 0,
+      "description": "Total assets under management as of the most recent month-end. Point-in-time balance metric.",
+      "directionality": "Up",
+      "displayCategory": "Continuous",
+      "expression": "if [Client_Activity].[Date1] = {EXCLUDE :max([Client_Activity].[Date1])} then [Client_Activity].[AUM_Balance] end",
+      "filters": [],
+      "id": "1DOgK000003jBYfWAM",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Total AUM",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:36.000Z",
+      "level": "Row",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sentiment": "SentimentTypeUpIsGood",
+      "shouldTreatNullsAsZeros": false,
+      "sortOrder": "Ascending",
+      "totalAggregationType": "Sum"
+    },
+    {
+      "aggregationType": "Sum",
+      "apiName": "Active_Client_Count_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:40.000Z",
+      "dataType": "Number",
+      "decimalPlace": 0,
+      "description": "Number of active clients as of the most recent month-end. Point-in-time count metric.",
+      "directionality": "Up",
+      "displayCategory": "Continuous",
+      "expression": "if [Client_Activity].[Date1] = {EXCLUDE :max([Client_Activity].[Date1])} then 1 end",
+      "filters": [],
+      "id": "1DOgK000003jBaHWAU",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Active Client Count",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:40.000Z",
+      "level": "Row",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sentiment": "SentimentTypeUpIsGood",
+      "shouldTreatNullsAsZeros": false,
+      "sortOrder": "Ascending",
+      "totalAggregationType": "Sum"
+    },
+    {
+      "aggregationType": "Sum",
+      "apiName": "Total_Net_New_Assets_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:44.000Z",
+      "dataType": "Currency",
+      "decimalPlace": 0,
+      "description": "Total net inflows (deposits minus withdrawals) in a given period. Measures organic growth and client engagement.",
+      "directionality": "Up",
+      "displayCategory": "Continuous",
+      "expression": "[Client_Activity].[Net_New_Assets]",
+      "filters": [],
+      "id": "1DOgK000003jBbtWAE",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Net New Assets",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:44.000Z",
+      "level": "Row",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sentiment": "SentimentTypeUpIsGood",
+      "shouldTreatNullsAsZeros": false,
+      "sortOrder": "Ascending",
+      "totalAggregationType": "Sum"
+    },
+    {
+      "aggregationType": "UserAgg",
+      "apiName": "Churn_Rate_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:48.000Z",
+      "dataType": "Percentage",
+      "decimalPlace": 2,
+      "description": "Percentage of clients who churned (closed accounts) in a given period. Calculated as churned clients divided by active clients.",
+      "directionality": "Down",
+      "displayCategory": "Continuous",
+      "expression": "AVG([Client_Activity].[Churn_Flag])",
+      "filters": [],
+      "id": "1DOgK000003jBdVWAU",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Client Churn Rate",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:48.000Z",
+      "level": "AggregateFunction",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sentiment": "SentimentTypeUpIsBad",
+      "shouldTreatNullsAsZeros": false,
+      "sortOrder": "Ascending",
+      "totalAggregationType": "Sum"
+    },
+    {
+      "aggregationType": "UserAgg",
+      "apiName": "Avg_Wallet_Share_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:52.000Z",
+      "dataType": "Percentage",
+      "decimalPlace": 1,
+      "description": "Average percentage of client total wealth held at this firm. Higher values indicate stronger client relationships and retention.",
+      "directionality": "Up",
+      "displayCategory": "Continuous",
+      "expression": "AVG([Client_Activity].[Wallet_Share])",
+      "filters": [],
+      "id": "1DOgK000003jBgjWAE",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Wallet Share",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:52.000Z",
+      "level": "AggregateFunction",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sentiment": "SentimentTypeUpIsGood",
+      "shouldTreatNullsAsZeros": false,
+      "sortOrder": "Ascending",
+      "totalAggregationType": "Sum"
+    },
+    {
+      "aggregationType": "UserAgg",
+      "apiName": "Revenue_Per_Client_clc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:55.000Z",
+      "dataType": "Currency",
+      "decimalPlace": 0,
+      "description": "Average monthly revenue generated per client. Calculated as total revenue divided by active client count.",
+      "directionality": "Up",
+      "displayCategory": "Continuous",
+      "expression": "SUM([Client_Activity].[Monthly_Revenue]) / COUNTD([Client_Activity].[Client_ID])",
+      "filters": [],
+      "id": "1DOgK000003jBiLWAU",
+      "isOverrideBase": false,
+      "isQueryable": "Queryable",
+      "isVisible": true,
+      "label": "Revenue per Client",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:55.000Z",
+      "level": "AggregateFunction",
+      "overriddenProperties": [],
+      "semanticDataType": "None",
+      "sentiment": "SentimentTypeUpIsGood",
+      "shouldTreatNullsAsZeros": false,
+      "sortOrder": "Ascending",
+      "totalAggregationType": "Sum"
+    }
+  ],
+  "semanticCalculatedMeasurementsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/calculated-measurements",
+  "semanticDataObjects": [
+    {
+      "apiName": "Client_Activity",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:16.000Z",
+      "dataObjectName": "acme_Fact_Client_Activity_c_Home__dll",
+      "dataObjectType": "Dlo",
+      "description": "Monthly client activity snapshot. One row per client per month. Tracks AUM balances, net new assets, revenue, wallet share, and churn events.",
+      "filters": [],
+      "id": "1DOgK000003jBSDWA2",
+      "isQueryable": "Queryable",
+      "label": "Client Activity",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:16.000Z",
+      "overriddenProperties": [],
+      "semanticDimensions": [
+        {
+          "apiName": "Date1",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "date_c__c",
+          "dataType": "Date",
+          "description": "First day of the reporting month.",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62LQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Date",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "Ascending",
+          "storageDataType": "Date"
+        },
+        {
+          "apiName": "Year",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "year_c__c",
+          "dataType": "Number",
+          "description": "Calendar year.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62MQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Year",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "apiName": "Quarter",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "quarter_c__c",
+          "dataType": "Number",
+          "description": "Calendar quarter (1-4).",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62NQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Quarter",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "apiName": "Month_Name",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "month_name_c__c",
+          "dataType": "Text",
+          "description": "Name of the month (e.g., January).",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62OQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Month Name",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Client_ID",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "client_id_c__c",
+          "dataType": "Text",
+          "description": "Unique client identifier. Use to link to client dimension table.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62PQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": false,
+          "label": "Client ID",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Advisor_ID",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "advisor_id_c__c",
+          "dataType": "Text",
+          "description": "Unique advisor identifier. Use to link to advisor dimension table.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62QQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": false,
+          "label": "Advisor ID",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Client_Segment",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "segment_c__c",
+          "dataType": "Text",
+          "description": "Client wealth segment: Mass Affluent (under $1M), High Net Worth ($1M-$5M), or Ultra High Net Worth (over $5M).",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62RQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Client Segment",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Client_Tier",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "tier_c__c",
+          "dataType": "Text",
+          "description": "Service tier: Bronze, Silver, Gold, or Platinum. Reflects relationship depth and fee structure.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62SQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Client Tier",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Region1",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "region_c__c",
+          "dataType": "Text",
+          "description": "Geographic region where the client relationship is managed.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62TQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Region",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        }
+      ],
+      "semanticDimensionsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects/Client_Activity/dimensions",
+      "semanticMeasurements": [
+        {
+          "aggregationType": "None",
+          "apiName": "AUM_Balance",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "aum_c__c",
+          "dataType": "Number",
+          "decimalPlace": 2,
+          "description": "Assets under management as of month-end. Point-in-time snapshot balance.",
+          "directionality": "Up",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62UQAS",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "AUM Balance",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "aggregationType": "None",
+          "apiName": "Net_New_Assets",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "net_new_assets_c__c",
+          "dataType": "Number",
+          "decimalPlace": 2,
+          "description": "Net inflows (deposits minus withdrawals) for the month. Measures organic growth and client engagement.",
+          "directionality": "Up",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62VQAS",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Net New Assets",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "aggregationType": "None",
+          "apiName": "Monthly_Revenue",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "revenue_c__c",
+          "dataType": "Number",
+          "decimalPlace": 2,
+          "description": "Fee revenue generated from this client in the given month. Calculated as AUM times fee rate.",
+          "directionality": "Up",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62WQAS",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Monthly Revenue",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "aggregationType": "None",
+          "apiName": "Wallet_Share",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "wallet_share_c__c",
+          "dataType": "Number",
+          "decimalPlace": 4,
+          "description": "Percentage of client&#39;s total investable assets held at this firm. Measured as a decimal (0.45 = 45%). Higher values indicate stronger client relationships.",
+          "directionality": "Up",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62XQAS",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Wallet Share",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "aggregationType": "None",
+          "apiName": "Churn_Flag",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "churn_flag_c__c",
+          "dataType": "Number",
+          "decimalPlace": 4,
+          "description": "Binary indicator: 1 if the client churned this month, 0 otherwise. Use to calculate churn rate.",
+          "directionality": "Down",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62YQAS",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Churn Flag",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        }
+      ],
+      "semanticMeasurementsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects/Client_Activity/measurements",
+      "shouldIncludeAllFields": false,
+      "tableType": "Standard"
+    },
+    {
+      "apiName": "Clients",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:16.000Z",
+      "dataObjectName": "acme_Dim_Client_c_Home__dll",
+      "dataObjectType": "Dlo",
+      "description": "Client master dimension table. One row per client. Contains client name, segment, tier, region, and onboarding details.",
+      "filters": [],
+      "id": "1DOgK000003jBSEWA2",
+      "isQueryable": "Queryable",
+      "label": "Clients",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:16.000Z",
+      "overriddenProperties": [],
+      "semanticDimensions": [
+        {
+          "apiName": "Client_ID",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "client_id_c__c",
+          "dataType": "Text",
+          "description": "Unique client identifier.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62ZQAS",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": false,
+          "label": "Client ID",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Client_Name",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "client_name_c__c",
+          "dataType": "Text",
+          "description": "Full name of the client. Use for identifying specific clients in reports and insights.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62aQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Client Name",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "Ascending",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Client_Segment",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "segment_c__c",
+          "dataType": "Text",
+          "description": "Client wealth segment: Mass Affluent, High Net Worth, or Ultra High Net Worth.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62bQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Client Segment",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Client_Tier",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "tier_c__c",
+          "dataType": "Text",
+          "description": "Service tier: Bronze, Silver, Gold, or Platinum.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62cQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Client Tier",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Region1",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "region_c__c",
+          "dataType": "Text",
+          "description": "Geographic region.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62dQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Region",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Advisor_ID",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "advisor_id_c__c",
+          "dataType": "Text",
+          "description": "Unique advisor identifier.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62eQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": false,
+          "label": "Advisor ID",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        }
+      ],
+      "semanticDimensionsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects/Clients/dimensions",
+      "semanticMeasurements": [
+        {
+          "aggregationType": "None",
+          "apiName": "Onboarding_Year",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "onboarding_year_c__c",
+          "dataType": "Number",
+          "decimalPlace": 0,
+          "description": "Year the client relationship began.",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62fQAC",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Onboarding Year",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        }
+      ],
+      "semanticMeasurementsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects/Clients/measurements",
+      "shouldIncludeAllFields": false,
+      "tableType": "Standard"
+    },
+    {
+      "apiName": "Advisors",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:16.000Z",
+      "dataObjectName": "acme_Dim_Advisor_c_Home__dll",
+      "dataObjectType": "Dlo",
+      "description": "Advisor master dimension table. One row per wealth advisor. Contains advisor name, region, tenure, and book size.",
+      "filters": [],
+      "id": "1DOgK000003jBSFWA2",
+      "isQueryable": "Queryable",
+      "label": "Advisors",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:16.000Z",
+      "overriddenProperties": [],
+      "semanticDimensions": [
+        {
+          "apiName": "Advisor_ID",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "advisor_id_c__c",
+          "dataType": "Text",
+          "description": "Unique advisor identifier.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62gQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": false,
+          "label": "Advisor ID",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Advisor_Name",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "advisor_name_c__c",
+          "dataType": "Text",
+          "description": "Full name of the wealth advisor. Use for identifying specific advisors in performance reports.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62hQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Advisor Name",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "Ascending",
+          "storageDataType": "Text"
+        },
+        {
+          "apiName": "Region1",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "region_c__c",
+          "dataType": "Text",
+          "description": "Geographic region where the advisor operates.",
+          "displayCategory": "Discrete",
+          "id": "18mgK000000W62iQAC",
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Region",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "sortOrder": "None",
+          "storageDataType": "Text"
+        }
+      ],
+      "semanticDimensionsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects/Advisors/dimensions",
+      "semanticMeasurements": [
+        {
+          "aggregationType": "None",
+          "apiName": "Tenure_Years",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "tenure_years_c__c",
+          "dataType": "Number",
+          "decimalPlace": 0,
+          "description": "Number of years the advisor has been with the firm.",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62jQAC",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Tenure (Years)",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        },
+        {
+          "aggregationType": "None",
+          "apiName": "Book_Size",
+          "createdBy": "005gK00008D2WygQAF",
+          "createdDate": "2026-10-16T08:47:16.000Z",
+          "dataObjectFieldName": "book_size_c__c",
+          "dataType": "Number",
+          "decimalPlace": 0,
+          "description": "Number of client relationships the advisor manages.",
+          "displayCategory": "Continuous",
+          "id": "18mgK000000W62kQAC",
+          "isAggregatable": true,
+          "isPrimaryKey": false,
+          "isQueryable": "Queryable",
+          "isVisible": true,
+          "label": "Book Size",
+          "overriddenProperties": [],
+          "semanticDataType": "None",
+          "shouldTreatNullsAsZeros": false,
+          "sortOrder": "Ascending",
+          "storageDataType": "Number"
+        }
+      ],
+      "semanticMeasurementsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects/Advisors/measurements",
+      "shouldIncludeAllFields": false,
+      "tableType": "Standard"
+    }
+  ],
+  "semanticDataObjectsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/data-objects",
+  "semanticDimensionHierarchies": [],
+  "semanticGroupings": [],
+  "semanticGroupingsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/groupings",
+  "semanticLogicalViews": [],
+  "semanticMetrics": [
+    {
+      "additionalDimensions": [
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Segment",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Tier",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Region1",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Name",
+            "tableApiName": "Clients"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Advisor_Name",
+            "tableApiName": "Advisors"
+          }
+        }
+      ],
+      "aggregationType": "Sum",
+      "apiName": "total_aum_mtc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:59.000Z",
+      "dataDefinedGoals": [],
+      "description": "Total assets under management as of month-end. Rising values indicate growing client balances and successful asset retention.",
+      "filters": [],
+      "id": "1DOgK000003jBjxWAE",
+      "insightsSettings": {
+        "identifyingDimension": {
+          "identifierDimensionReference": {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        },
+        "insightTypes": [
+          {
+            "enabled": true,
+            "type": "TopContributors"
+          },
+          {
+            "enabled": true,
+            "type": "ComparisonToExpectedRangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "TrendChangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "BottomContributors"
+          },
+          {
+            "enabled": true,
+            "type": "TopDrivers"
+          },
+          {
+            "enabled": true,
+            "type": "TopDetractors"
+          },
+          {
+            "enabled": true,
+            "type": "CurrentTrend"
+          },
+          {
+            "enabled": true,
+            "type": "OutlierDetection"
+          }
+        ],
+        "insightsDimensionsReferences": [
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Segment",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Region1",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        ],
+        "pluralNoun": "dollars",
+        "sentiment": "SentimentTypeUpIsGood",
+        "singularNoun": "dollar"
+      },
+      "isCumulative": false,
+      "isGoalEditingBlocked": false,
+      "isQueryable": "Queryable",
+      "label": "Total AUM",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:59.000Z",
+      "measurementReference": {
+        "calculatedFieldApiName": "Total_AUM_clc"
+      },
+      "timeDimensionReference": {
+        "calculatedFieldApiName": "Activity_Date_clc"
+      },
+      "timeGrains": [
+        "Month",
+        "Quarter",
+        "Year"
+      ]
+    },
+    {
+      "additionalDimensions": [
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Segment",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Tier",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Region1",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Name",
+            "tableApiName": "Clients"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Advisor_Name",
+            "tableApiName": "Advisors"
+          }
+        }
+      ],
+      "aggregationType": "Sum",
+      "apiName": "active_client_count_mtc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:48:03.000Z",
+      "dataDefinedGoals": [],
+      "description": "Number of active clients as of month-end. Declining counts indicate churn risk or retention challenges.",
+      "filters": [],
+      "id": "1DOgK000003jBlZWAU",
+      "insightsSettings": {
+        "identifyingDimension": {
+          "identifierDimensionReference": {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        },
+        "insightTypes": [
+          {
+            "enabled": true,
+            "type": "TopContributors"
+          },
+          {
+            "enabled": true,
+            "type": "ComparisonToExpectedRangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "TrendChangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "BottomContributors"
+          },
+          {
+            "enabled": true,
+            "type": "TopDrivers"
+          },
+          {
+            "enabled": true,
+            "type": "TopDetractors"
+          },
+          {
+            "enabled": true,
+            "type": "CurrentTrend"
+          },
+          {
+            "enabled": true,
+            "type": "OutlierDetection"
+          }
+        ],
+        "insightsDimensionsReferences": [
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Segment",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Region1",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        ],
+        "pluralNoun": "clients",
+        "sentiment": "SentimentTypeUpIsGood",
+        "singularNoun": "client"
+      },
+      "isCumulative": false,
+      "isGoalEditingBlocked": false,
+      "isQueryable": "Queryable",
+      "label": "Active Client Count",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:48:03.000Z",
+      "measurementReference": {
+        "calculatedFieldApiName": "Active_Client_Count_clc"
+      },
+      "timeDimensionReference": {
+        "calculatedFieldApiName": "Activity_Date_clc"
+      },
+      "timeGrains": [
+        "Month",
+        "Quarter",
+        "Year"
+      ]
+    },
+    {
+      "additionalDimensions": [
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Segment",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Tier",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Region1",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Name",
+            "tableApiName": "Clients"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Advisor_Name",
+            "tableApiName": "Advisors"
+          }
+        }
+      ],
+      "aggregationType": "Sum",
+      "apiName": "net_new_assets_mtc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:48:07.000Z",
+      "dataDefinedGoals": [],
+      "description": "Net inflows (deposits minus withdrawals). Positive values indicate growing client engagement. Declining values suggest clients are reducing exposure.",
+      "filters": [],
+      "id": "1DOgK000003jBonWAE",
+      "insightsSettings": {
+        "identifyingDimension": {
+          "identifierDimensionReference": {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        },
+        "insightTypes": [
+          {
+            "enabled": true,
+            "type": "TopContributors"
+          },
+          {
+            "enabled": true,
+            "type": "ComparisonToExpectedRangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "TrendChangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "BottomContributors"
+          },
+          {
+            "enabled": true,
+            "type": "TopDrivers"
+          },
+          {
+            "enabled": true,
+            "type": "TopDetractors"
+          },
+          {
+            "enabled": true,
+            "type": "CurrentTrend"
+          },
+          {
+            "enabled": true,
+            "type": "OutlierDetection"
+          }
+        ],
+        "insightsDimensionsReferences": [
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Segment",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Region1",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        ],
+        "pluralNoun": "dollars",
+        "sentiment": "SentimentTypeUpIsGood",
+        "singularNoun": "dollar"
+      },
+      "isCumulative": false,
+      "isGoalEditingBlocked": false,
+      "isQueryable": "Queryable",
+      "label": "Net New Assets",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:48:07.000Z",
+      "measurementReference": {
+        "calculatedFieldApiName": "Total_Net_New_Assets_clc"
+      },
+      "timeDimensionReference": {
+        "calculatedFieldApiName": "Activity_Date_clc"
+      },
+      "timeGrains": [
+        "Month",
+        "Quarter",
+        "Year"
+      ]
+    },
+    {
+      "additionalDimensions": [
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Segment",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Tier",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Region1",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Name",
+            "tableApiName": "Clients"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Advisor_Name",
+            "tableApiName": "Advisors"
+          }
+        }
+      ],
+      "aggregationType": "UserAgg",
+      "apiName": "churn_rate_mtc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:48:10.000Z",
+      "dataDefinedGoals": [],
+      "description": "Percentage of clients who churned. Rising churn indicates dissatisfaction, poor service quality, or competitive losses.",
+      "filters": [],
+      "id": "1DOgK000003jBqPWAU",
+      "insightsSettings": {
+        "identifyingDimension": {
+          "identifierDimensionReference": {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Name",
+              "tableApiName": "Clients"
+            }
+          }
+        },
+        "insightTypes": [
+          {
+            "enabled": true,
+            "type": "TopContributors"
+          },
+          {
+            "enabled": true,
+            "type": "ComparisonToExpectedRangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "TrendChangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "BottomContributors"
+          },
+          {
+            "enabled": true,
+            "type": "TopDrivers"
+          },
+          {
+            "enabled": true,
+            "type": "TopDetractors"
+          },
+          {
+            "enabled": true,
+            "type": "CurrentTrend"
+          },
+          {
+            "enabled": true,
+            "type": "OutlierDetection"
+          }
+        ],
+        "insightsDimensionsReferences": [
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Name",
+              "tableApiName": "Clients"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Segment",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Region1",
+              "tableApiName": "Client_Activity"
+            }
+          }
+        ],
+        "pluralNoun": "basis points",
+        "sentiment": "SentimentTypeUpIsBad",
+        "singularNoun": "basis point"
+      },
+      "isCumulative": false,
+      "isGoalEditingBlocked": false,
+      "isQueryable": "Queryable",
+      "label": "Client Churn Rate",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:48:10.000Z",
+      "measurementReference": {
+        "calculatedFieldApiName": "Churn_Rate_clc"
+      },
+      "timeDimensionReference": {
+        "calculatedFieldApiName": "Activity_Date_clc"
+      },
+      "timeGrains": [
+        "Month",
+        "Quarter",
+        "Year"
+      ]
+    },
+    {
+      "additionalDimensions": [
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Segment",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Tier",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Region1",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Name",
+            "tableApiName": "Clients"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Advisor_Name",
+            "tableApiName": "Advisors"
+          }
+        }
+      ],
+      "aggregationType": "UserAgg",
+      "apiName": "wallet_share_mtc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:48:14.000Z",
+      "dataDefinedGoals": [],
+      "description": "Average percentage of client total wealth held at this firm. Declining wallet share indicates clients are diversifying away from the firm.",
+      "filters": [],
+      "id": "1DOgK000003jBs1WAE",
+      "insightsSettings": {
+        "identifyingDimension": {
+          "identifierDimensionReference": {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Name",
+              "tableApiName": "Clients"
+            }
+          }
+        },
+        "insightTypes": [
+          {
+            "enabled": true,
+            "type": "TopContributors"
+          },
+          {
+            "enabled": true,
+            "type": "ComparisonToExpectedRangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "TrendChangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "BottomContributors"
+          },
+          {
+            "enabled": true,
+            "type": "TopDrivers"
+          },
+          {
+            "enabled": true,
+            "type": "TopDetractors"
+          },
+          {
+            "enabled": true,
+            "type": "CurrentTrend"
+          },
+          {
+            "enabled": true,
+            "type": "OutlierDetection"
+          }
+        ],
+        "insightsDimensionsReferences": [
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Name",
+              "tableApiName": "Clients"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Segment",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Region1",
+              "tableApiName": "Client_Activity"
+            }
+          }
+        ],
+        "pluralNoun": "basis points",
+        "sentiment": "SentimentTypeUpIsGood",
+        "singularNoun": "basis point"
+      },
+      "isCumulative": false,
+      "isGoalEditingBlocked": false,
+      "isQueryable": "Queryable",
+      "label": "Wallet Share",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:48:14.000Z",
+      "measurementReference": {
+        "calculatedFieldApiName": "Avg_Wallet_Share_clc"
+      },
+      "timeDimensionReference": {
+        "calculatedFieldApiName": "Activity_Date_clc"
+      },
+      "timeGrains": [
+        "Month",
+        "Quarter",
+        "Year"
+      ]
+    },
+    {
+      "additionalDimensions": [
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Segment",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Tier",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Region1",
+            "tableApiName": "Client_Activity"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Client_Name",
+            "tableApiName": "Clients"
+          }
+        },
+        {
+          "tableFieldReference": {
+            "fieldApiName": "Advisor_Name",
+            "tableApiName": "Advisors"
+          }
+        }
+      ],
+      "aggregationType": "UserAgg",
+      "apiName": "revenue_per_client_mtc",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:48:17.000Z",
+      "dataDefinedGoals": [],
+      "description": "Average monthly revenue per active client. Tracks monetization effectiveness and fee realization per relationship.",
+      "filters": [],
+      "id": "1DOgK000003jBtdWAE",
+      "insightsSettings": {
+        "identifyingDimension": {
+          "identifierDimensionReference": {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        },
+        "insightTypes": [
+          {
+            "enabled": true,
+            "type": "TopContributors"
+          },
+          {
+            "enabled": true,
+            "type": "ComparisonToExpectedRangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "TrendChangeAlert"
+          },
+          {
+            "enabled": true,
+            "type": "BottomContributors"
+          },
+          {
+            "enabled": true,
+            "type": "TopDrivers"
+          },
+          {
+            "enabled": true,
+            "type": "TopDetractors"
+          },
+          {
+            "enabled": true,
+            "type": "CurrentTrend"
+          },
+          {
+            "enabled": true,
+            "type": "OutlierDetection"
+          }
+        ],
+        "insightsDimensionsReferences": [
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Client_Segment",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Region1",
+              "tableApiName": "Client_Activity"
+            }
+          },
+          {
+            "tableFieldReference": {
+              "fieldApiName": "Advisor_Name",
+              "tableApiName": "Advisors"
+            }
+          }
+        ],
+        "pluralNoun": "dollars",
+        "sentiment": "SentimentTypeUpIsGood",
+        "singularNoun": "dollar"
+      },
+      "isCumulative": false,
+      "isGoalEditingBlocked": false,
+      "isQueryable": "Queryable",
+      "label": "Revenue per Client",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:48:17.000Z",
+      "measurementReference": {
+        "calculatedFieldApiName": "Revenue_Per_Client_clc"
+      },
+      "timeDimensionReference": {
+        "calculatedFieldApiName": "Activity_Date_clc"
+      },
+      "timeGrains": [
+        "Month",
+        "Quarter",
+        "Year"
+      ]
+    }
+  ],
+  "semanticModelFilters": [],
+  "semanticModelInfo": {
+    "definitionsCount": 18,
+    "maxDefinitionCount": 5000,
+    "modelHierarchyDepth": 1
+  },
+  "semanticParameters": [],
+  "semanticParametersUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/parameters",
+  "semanticPredictionModels": [],
+  "semanticRelationships": [
+    {
+      "apiName": "relationship2",
+      "cardinality": "ManyToMany",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:24.000Z",
+      "criteria": [
+        {
+          "joinOperator": "EqualsIgnoreCase",
+          "leftFieldType": "TableField",
+          "leftSemanticFieldApiName": "Client_ID",
+          "rightFieldType": "TableField",
+          "rightSemanticFieldApiName": "Client_ID"
+        }
+      ],
+      "id": "1DOgK000003jBTpWAM",
+      "isEnabled": true,
+      "isQueryable": "Queryable",
+      "joinType": "Auto",
+      "label": "relationship",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:24.000Z",
+      "leftSemanticDefinitionApiName": "Client_Activity",
+      "rightSemanticDefinitionApiName": "Clients"
+    },
+    {
+      "apiName": "relationship3",
+      "cardinality": "ManyToMany",
+      "createdBy": "005gK00008D2WygQAF",
+      "createdDate": "2026-10-16T08:47:28.000Z",
+      "criteria": [
+        {
+          "joinOperator": "EqualsIgnoreCase",
+          "leftFieldType": "TableField",
+          "leftSemanticFieldApiName": "Advisor_ID",
+          "rightFieldType": "TableField",
+          "rightSemanticFieldApiName": "Advisor_ID"
+        }
+      ],
+      "id": "1DOgK000003jBVRWA2",
+      "isEnabled": true,
+      "isQueryable": "Queryable",
+      "joinType": "Auto",
+      "label": "relationship",
+      "lastModifiedBy": "005gK00008D2WygQAF",
+      "lastModifiedDate": "2026-10-16T08:47:28.000Z",
+      "leftSemanticDefinitionApiName": "Client_Activity",
+      "rightSemanticDefinitionApiName": "Advisors"
+    }
+  ],
+  "semanticRelationshipsUrl": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor/relationships",
+  "sourceCreation": "Application",
+  "sourceCreationName": "acme_wealth_advisor",
+  "tags": []
+}

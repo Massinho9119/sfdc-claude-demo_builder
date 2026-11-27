@@ -1,0 +1,235 @@
+- generic [ref=e1]:
+  - link [aria-hidden] [ref=e467] [cursor=pointer]:
+    - /url: javascript:void(0);
+    - text: Skip to Navigation
+  - link [aria-hidden] [ref=e468] [cursor=pointer]:
+    - /url: javascript:void(0);
+    - text: Skip to Main Content
+  - generic [ref=e13]:
+    - toolbar [ref=e15]:
+      - link [ref=e469] [cursor=pointer]:
+        - /url: /lightning/app/standard__AgentforceStudio/n/standard-AgentforceStudio?c__nav=agents
+      - heading [level=1] [ref=e470]: Agentforce Builder
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - heading [level=2] [ref=e471]: What do you want your agent to do?
+        - generic [ref=e39]:
+          - textbox [disabled] [ref=e472]:
+            - /placeholder: Describe the purpose of your agent, or what you’d like it to do...
+          - button [disabled] [ref=e473]
+      - generic [ref=e52]:
+        - heading [level=3] [ref=e474]: Or, start with a template
+        - generic [ref=e54]:
+          - generic [ref=e58]:
+            - generic [ref=e59]: Slack Employee Help
+            - generic [ref=e61]: Help employees get answers to questions in Slack. Summarize findings from your company's Slack history and any added knowledge to get answers, or create a Slack canvas with these findings and share them with others.
+            - generic [ref=e62]:
+              - button [ref=e476] [cursor=pointer]: Select
+              - button [ref=e477] [cursor=pointer]: Details
+          - generic [ref=e71]:
+            - generic [ref=e72]: Compliance Assistance
+            - generic [ref=e74]: Help employees remain compliant with relevant laws, regulations and compliance policies. Retrieve specific regulatory and policy clauses from the internal repository based on business context provided by the user.
+            - generic [ref=e75]:
+              - button [ref=e479] [cursor=pointer]: Select
+              - button [ref=e480] [cursor=pointer]: Details
+          - generic [ref=e84]:
+            - generic [ref=e85]: Salesforce Scheduler
+            - generic [ref=e87]: Intelligently support booking, scheduling, and appointment management needs. Answer common inquiries and escalate complex issues to a call center rep.
+            - generic [ref=e88]:
+              - button [ref=e482] [cursor=pointer]: Select
+              - button [ref=e483] [cursor=pointer]: Details
+          - generic [ref=e97]:
+            - generic [ref=e98]: Billing Employee Assistance
+            - generic [ref=e100]: Deliver accurate and timely billing support with an autonomous AI agent. The Billing Employee Assistance Agent addresses invoice inquiries, clarifies invoice charges, and provides payment plans, recent bill details, account summaries, balances, and upcoming payment information.
+            - generic [ref=e101]:
+              - button [ref=e485] [cursor=pointer]: Select
+              - button [ref=e486] [cursor=pointer]: Details
+          - generic [ref=e110]:
+            - generic [ref=e111]: Agentforce Service Agent
+            - generic [ref=e113]: Deliver personalized customer interactions with an autonomous AI agent. Agentforce Service Agent intelligently supports your customers with common inquiries and escalates complex issues.
+            - generic [ref=e114]:
+              - button [ref=e488] [cursor=pointer]: Select
+              - button [ref=e489] [cursor=pointer]: Details
+          - generic [ref=e123]:
+            - generic [ref=e124]: Field Service Customer Outreach Scheduling
+            - generic [ref=e126]: Support your customers with appointment management needs, answer common inquiries, outreach to customers for appointment management needs, and escalate complex issues.
+            - generic [ref=e127]:
+              - button [ref=e491] [cursor=pointer]: Select
+              - button [ref=e492] [cursor=pointer]: Details
+          - generic [ref=e136]:
+            - generic [ref=e137]: Agentforce for Guided Shopping - B2B
+            - generic [ref=e139]: Deliver personalized customer interactions with an autonomous AI agent. Agentforce for Guided Shopping - B2B intelligently supports your customers with common inquiries related to product and order.
+            - generic [ref=e140]:
+              - button [ref=e494] [cursor=pointer]: Select
+              - button [ref=e495] [cursor=pointer]: Details
+          - generic [ref=e149]:
+            - generic [ref=e150]: Agentforce Customer Service Portal
+            - generic [ref=e152]: Power your help portal with integrated search and chat, a modern UI and dynamic cards.
+            - generic [ref=e153]:
+              - button [ref=e497] [cursor=pointer]: Select
+              - button [ref=e498] [cursor=pointer]: Details
+          - generic [ref=e162]:
+            - generic [ref=e163]: Approval Agent
+            - generic [ref=e165]: Manage the full approval lifecycle. Submit records for approval, recall submissions, retrieve approval submissions, summarize single and multiple approval work items, retrieve approval work item details, review (approve/reject) work items, and summarize related records.
+            - generic [ref=e166]:
+              - button [ref=e500] [cursor=pointer]: Select
+              - button [ref=e501] [cursor=pointer]: Details
+          - generic [ref=e175]:
+            - generic [ref=e176]: Agentforce Employee Agent
+            - generic [ref=e178]: Automate common business tasks and assist users in their flow of work. Agentforce Employee Agent can search knowledge articles and other data sources. Customize it further to meet your employees' business needs.
+            - generic [ref=e179]:
+              - button [ref=e503] [cursor=pointer]: Select
+              - button [ref=e504] [cursor=pointer]: Details
+          - generic [ref=e188]:
+            - generic [ref=e189]: Agentforce for Order Management (Without DRE)
+            - generic [ref=e191]: Deliver intelligent order management (Without DRE) support with an autonomous AI agent. Agentforce for Order Management helps service representatives and customers with order status tracking, cancellations, returns, and fulfillment inquiries.
+            - generic [ref=e192]:
+              - button [ref=e506] [cursor=pointer]: Select
+              - button [ref=e507] [cursor=pointer]: Details
+          - generic [ref=e201]:
+            - generic [ref=e202]: Slack Onboarding
+            - generic [ref=e204]: Help employees get up to speed in Slack when new to the company or starting a new role. Easily find internal points of contact and subject matter experts, and get answers on company policy details.
+            - generic [ref=e205]:
+              - button [ref=e509] [cursor=pointer]: Select
+              - button [ref=e510] [cursor=pointer]: Details
+          - generic [ref=e214]:
+            - generic [ref=e215]: Account Discovery Agent
+            - generic [ref=e217]: Helps sales representatives understand account engagement and identify key stakeholders for opportunities.
+            - generic [ref=e218]:
+              - button [ref=e512] [cursor=pointer]: Select
+              - button [ref=e513] [cursor=pointer]: Details
+          - generic [ref=e227]:
+            - generic [ref=e228]: Agentforce ITSM Service Assistant
+            - generic [ref=e230]: Help your IT Fulfillers resolve IT issues faster with an AI-generated list of suggested resolution steps grounded in your organization's policies and practices.
+            - generic [ref=e231]:
+              - button [ref=e515] [cursor=pointer]: Select
+              - button [ref=e516] [cursor=pointer]: Details
+          - generic [ref=e240]:
+            - generic [ref=e241]: Agentforce Runtime Insights
+            - generic [ref=e243]: Monitor runtime of other agents by querying RAG Quality, Session Tracing, and GenAI Audit data in Data Cloud and provide insights. Covers Session Tracing, Knowledge Quality Monitoring and Agent Health Monitoring for deep dive root cause analysis.
+            - generic [ref=e244]:
+              - button [ref=e518] [cursor=pointer]: Select
+              - button [ref=e519] [cursor=pointer]: Details
+          - generic [ref=e253]:
+            - generic [ref=e254]: Billing Service Assistance
+            - generic [ref=e256]: Deliver clear and accessible billing support to community users with an autonomous AI agent. The Billing Service Assistance Agent explains invoice charges in real time, provides detailed breakdowns of unclear line items, and helps customers resolve common billing questions directly within Experience Cloud.
+            - generic [ref=e257]:
+              - button [ref=e521] [cursor=pointer]: Select
+              - button [ref=e522] [cursor=pointer]: Details
+          - generic [ref=e266]:
+            - generic [ref=e267]: Enterprise AI Harness Agent
+            - generic [ref=e269]: Enterprise AI Harness agent for Discover, Connect, Manage, and Govern.
+            - generic [ref=e270]:
+              - button [ref=e524] [cursor=pointer]: Select
+              - button [ref=e525] [cursor=pointer]: Details
+          - generic [ref=e279]:
+            - generic [ref=e280]: Analytics and Visualization V2
+            - generic [ref=e282]: AI-powered analytics agent that helps users analyze data, generate insights, and answer analytical questions using Tableau and Einstein Analytics capabilities.
+            - generic [ref=e283]:
+              - button [ref=e527] [cursor=pointer]: Select
+              - button [ref=e528] [cursor=pointer]: Details
+          - generic [ref=e292]:
+            - generic [ref=e293]: Agentforce Service Assistant
+            - generic [ref=e295]: Help your customer service representatives resolve cases faster with an AI-generated list of suggested resolution steps grounded in your organization's policies and practices.
+            - generic [ref=e296]:
+              - button [ref=e530] [cursor=pointer]: Select
+              - button [ref=e531] [cursor=pointer]: Details
+          - generic [ref=e305]:
+            - generic [ref=e306]: Data 360 Marketing Agent
+            - generic [ref=e308]: Helps marketing users create and manage segments in Data 360.
+            - generic [ref=e309]:
+              - button [ref=e533] [cursor=pointer]: Select
+              - button [ref=e534] [cursor=pointer]: Details
+          - generic [ref=e318]:
+            - generic [ref=e319]: Field Service Customer-Initiated Scheduling
+            - generic [ref=e321]: Support customers in conversations that were initiated by an inbound message over voice or text channels. Help customers with appointment management needs, answer common inquiries, and escalate complex issues.
+            - generic [ref=e322]:
+              - button [ref=e536] [cursor=pointer]: Select
+              - button [ref=e537] [cursor=pointer]: Details
+          - generic [ref=e331]:
+            - generic [ref=e332]: Slack Customer Insights
+            - generic [ref=e334]: Help employees prepare for customer meetings, in the flow of work in Slack. Employees can get updated account details, create executive briefs in Slack canvases, and share information to collaborate across teams.
+            - generic [ref=e335]:
+              - button [ref=e539] [cursor=pointer]: Select
+              - button [ref=e540] [cursor=pointer]: Details
+          - generic [ref=e344]:
+            - generic [ref=e345]: Field Service Scheduling for Employee
+            - generic [ref=e347]: Support your employees by letting them manage appointments.
+            - generic [ref=e348]:
+              - button [ref=e542] [cursor=pointer]: Select
+              - button [ref=e543] [cursor=pointer]: Details
+          - generic [ref=e357]:
+            - generic [ref=e358]: Field Service Dispatching
+            - generic [ref=e360]: Support Field Service dispatchers in their daily tasks.
+            - generic [ref=e361]:
+              - button [ref=e545] [cursor=pointer]: Select
+              - button [ref=e546] [cursor=pointer]: Details
+          - generic [ref=e370]:
+            - generic [ref=e371]: Agentforce for Scale
+            - generic [ref=e373]: Assist users in investigating their organization's performance and identifying bottlenecks using Scale Test, Scale Center, and Apex Guru.
+            - generic [ref=e374]:
+              - button [ref=e548] [cursor=pointer]: Select
+              - button [ref=e549] [cursor=pointer]: Details
+          - generic [ref=e383]:
+            - generic [ref=e384]: Field Service Mobile Work
+            - generic [ref=e386]: Support Field Service mobile workers in their daily tasks.
+            - generic [ref=e387]:
+              - button [ref=e551] [cursor=pointer]: Select
+              - button [ref=e552] [cursor=pointer]: Details
+          - generic [ref=e396]:
+            - generic [ref=e397]: Content Builder Agent
+            - generic [ref=e399]: Interacts with the user to draft, revise, or translate content for Marketing Cloud from Salesforce CMS in the content builder.
+            - generic [ref=e400]:
+              - button [ref=e554] [cursor=pointer]: Select
+              - button [ref=e555] [cursor=pointer]: Details
+          - generic [ref=e409]:
+            - generic [ref=e410]: Journey Decisioning Agent
+            - generic [ref=e412]: Create targeted campaign messaging that’s tailored to each individual. This agent helps maximize customer engagement.
+            - generic [ref=e413]:
+              - button [ref=e557] [cursor=pointer]: Select
+              - button [ref=e558] [cursor=pointer]: Details
+          - generic [ref=e426]:
+            - generic [ref=e427]: Flow Automation Agent
+            - generic [ref=e429]: Help users summarize flows in Flow Builder.
+            - generic [ref=e430]:
+              - generic:
+                - button [disabled]: In the Works
+          - generic [ref=e438]:
+            - generic [ref=e439]: Agentforce for Guided Shopping - B2B & D2C
+            - generic [ref=e441]: Deliver personalized customer interactions with an autonomous AI agent.
+            - generic [ref=e442]:
+              - generic:
+                - button [disabled]: In the Works
+          - generic [ref=e450]:
+            - generic [ref=e451]: Sales Agent
+            - generic [ref=e453]: Help sales reps through every step of the sales process.
+            - generic [ref=e454]:
+              - generic:
+                - button [disabled]: In the Works
+          - generic [ref=e462]:
+            - generic [ref=e463]: Knowledge Space Agent
+            - generic [ref=e465]: Knowledge Space Agent is responsible to find relevant grounding data and provide a summarized relevant output.
+            - generic [ref=e466]:
+              - generic:
+                - button [disabled]: In the Works
+  - dialog [ref=e927]:
+    - alert [ref=e929]
+    - generic [ref=e930]:
+      - button "Cancel and close" [ref=e932] [cursor=pointer]
+      - generic [ref=e939]:
+        - heading "Name your agent" [active] [level=1] [ref=e942]
+        - generic [ref=e946]:
+          - paragraph [ref=e947]: Give your agent a name so you can start building. You can change this later.
+          - generic [ref=e952]:
+            - generic [ref=e956]:
+              - generic [ref=e957]: "*Agent Name"
+              - textbox "Agent Name" [ref=e959]:
+                - /placeholder: Add a name for your agent...
+            - generic [ref=e963]:
+              - generic [ref=e964]: "*Developer Name"
+              - textbox "Developer Name" [ref=e966]:
+                - /placeholder: Add your agent’s developer name...
+        - generic [ref=e970]:
+          - button "Cancel" [ref=e972] [cursor=pointer]
+          - generic:
+            - button "Let’s Go" [disabled]

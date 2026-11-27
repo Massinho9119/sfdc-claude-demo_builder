@@ -1,0 +1,1239 @@
+{
+  "createdBy": {
+    "id": "005gK00008D2WygQAF",
+    "name": "Massimiliano Palmioli"
+  },
+  "createdDate": "2026-10-16T14:18:38.000Z",
+  "customViews": [],
+  "id": "0TrgK0000009FB7SAM",
+  "label": "Acme Financial — Wealth Advisory Overview v2",
+  "lastModifiedBy": {
+    "id": "005gK00008D2WygQAF",
+    "name": "Massimiliano Palmioli"
+  },
+  "lastModifiedDate": "2026-10-16T15:28:50.000Z",
+  "layouts": [
+    {
+      "columnCount": 48,
+      "id": "0WngK0000007ltRSAQ",
+      "maxWidth": 1200,
+      "name": "default",
+      "pages": [
+        {
+          "id": "0khgK000000A2lJQAS",
+          "label": "Page 1",
+          "name": "page_1",
+          "widgets": [
+            {
+              "colspan": 48,
+              "column": 0,
+              "id": "0WmgK000000HRJxSAO",
+              "name": "container_header",
+              "row": 0,
+              "rowspan": 4
+            },
+            {
+              "colspan": 4,
+              "column": 0,
+              "id": "0WmgK000000HRJySAO",
+              "name": "image_logo",
+              "row": 0,
+              "rowspan": 4
+            },
+            {
+              "colspan": 24,
+              "column": 12,
+              "id": "0WmgK000000HRJzSAO",
+              "name": "text_title",
+              "row": 0,
+              "rowspan": 4
+            },
+            {
+              "colspan": 10,
+              "column": 36,
+              "id": "0WmgK000000HRK0SAO",
+              "name": "text_subtitle",
+              "row": 0,
+              "rowspan": 4
+            },
+            {
+              "colspan": 48,
+              "column": 0,
+              "id": "0WmgK000000HRK1SAO",
+              "name": "container_filters",
+              "row": 4,
+              "rowspan": 3
+            },
+            {
+              "colspan": 10,
+              "column": 2,
+              "id": "0WmgK000000HRK2SAO",
+              "name": "filter_1",
+              "row": 4,
+              "rowspan": 3
+            },
+            {
+              "colspan": 10,
+              "column": 13,
+              "id": "0WmgK000000HRK3SAO",
+              "name": "filter_2",
+              "row": 4,
+              "rowspan": 3
+            },
+            {
+              "colspan": 10,
+              "column": 25,
+              "id": "0WmgK000000HRK4SAO",
+              "name": "filter_3",
+              "row": 4,
+              "rowspan": 3
+            },
+            {
+              "colspan": 10,
+              "column": 36,
+              "id": "0WmgK000000HRK5SAO",
+              "name": "filter_4",
+              "row": 4,
+              "rowspan": 3
+            },
+            {
+              "colspan": 48,
+              "column": 0,
+              "id": "0WmgK000000HRK6SAO",
+              "name": "container_section_1",
+              "row": 7,
+              "rowspan": 15
+            },
+            {
+              "colspan": 30,
+              "column": 2,
+              "id": "0WmgK000000HRK7SAO",
+              "name": "text_s1",
+              "row": 7,
+              "rowspan": 2
+            },
+            {
+              "colspan": 10,
+              "column": 2,
+              "id": "0WmgK000000HRK8SAO",
+              "name": "metric_1",
+              "row": 9,
+              "rowspan": 12
+            },
+            {
+              "colspan": 10,
+              "column": 13,
+              "id": "0WmgK000000HRK9SAO",
+              "name": "metric_2",
+              "row": 9,
+              "rowspan": 12
+            },
+            {
+              "colspan": 10,
+              "column": 24,
+              "id": "0WmgK000000HRKASA4",
+              "name": "metric_3",
+              "row": 9,
+              "rowspan": 12
+            },
+            {
+              "colspan": 11,
+              "column": 35,
+              "id": "0WmgK000000HRKBSA4",
+              "name": "metric_4",
+              "row": 9,
+              "rowspan": 12
+            },
+            {
+              "colspan": 48,
+              "column": 0,
+              "id": "0WmgK000000HRKCSA4",
+              "name": "container_section_2",
+              "row": 22,
+              "rowspan": 19
+            },
+            {
+              "colspan": 14,
+              "column": 2,
+              "id": "0WmgK000000HRKDSA4",
+              "name": "text_s2_1",
+              "row": 22,
+              "rowspan": 2
+            },
+            {
+              "colspan": 14,
+              "column": 17,
+              "id": "0WmgK000000HRKESA4",
+              "name": "text_s2_2",
+              "row": 22,
+              "rowspan": 2
+            },
+            {
+              "colspan": 14,
+              "column": 32,
+              "id": "0WmgK000000HRKFSA4",
+              "name": "text_s2_3",
+              "row": 22,
+              "rowspan": 2
+            },
+            {
+              "colspan": 14,
+              "column": 2,
+              "id": "0WmgK000000HRKGSA4",
+              "name": "visualization_1",
+              "row": 24,
+              "rowspan": 16
+            },
+            {
+              "colspan": 14,
+              "column": 17,
+              "id": "0WmgK000000HRKHSA4",
+              "name": "visualization_2",
+              "row": 24,
+              "rowspan": 16
+            },
+            {
+              "colspan": 14,
+              "column": 32,
+              "id": "0WmgK000000HRKISA4",
+              "name": "visualization_3",
+              "row": 24,
+              "rowspan": 16
+            },
+            {
+              "colspan": 48,
+              "column": 0,
+              "id": "0WmgK000000HRKJSA4",
+              "name": "container_section_3",
+              "row": 41,
+              "rowspan": 19
+            },
+            {
+              "colspan": 34,
+              "column": 2,
+              "id": "0WmgK000000HRKKSA4",
+              "name": "text_s3",
+              "row": 41,
+              "rowspan": 3
+            },
+            {
+              "colspan": 8,
+              "column": 38,
+              "id": "0WmgK000000HRKLSA4",
+              "name": "button_1",
+              "row": 42,
+              "rowspan": 2
+            },
+            {
+              "colspan": 44,
+              "column": 2,
+              "id": "0WmgK000000HRKMSA4",
+              "name": "visualization_4",
+              "row": 44,
+              "rowspan": 14
+            }
+          ]
+        }
+      ],
+      "rowHeight": 20,
+      "style": {
+        "backgroundColor": "#f3f3f3",
+        "cellSpacingX": 4,
+        "cellSpacingY": 4,
+        "gutterColor": "#f3f3f3"
+      }
+    }
+  ],
+  "name": "acme_wealth_advisor_dashboard_v2",
+  "permissions": {
+    "delete": true,
+    "edit": true,
+    "share": true,
+    "view": true
+  },
+  "style": {
+    "widgetStyle": {
+      "backgroundColor": "#ffffff",
+      "borderColor": "#cccccc",
+      "borderEdges": [],
+      "borderRadius": 0,
+      "borderWidth": 1
+    }
+  },
+  "url": "/services/data/v67.0/tableau/dashboards/acme_wealth_advisor_dashboard_v2",
+  "widgets": {
+    "text_s2_2": {
+      "actions": [],
+      "id": "0WdgK000000PPgESAW",
+      "name": "text_s2_2",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "bold": true,
+              "color": "#2e2e2e",
+              "size": "20px"
+            },
+            "insert": "Churn Rate by Segment",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "align": "left"
+            },
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "visualization_2": {
+      "actions": [],
+      "id": "0WdgK000000PPgHSAW",
+      "name": "visualization_2",
+      "parameters": {
+        "legendPosition": "Right",
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "1AKgK00000GlifVWAR",
+        "label": "Churn Rate by Segment",
+        "name": "acme_wealth_advisor_churn_segment",
+        "type": "Visualization"
+      },
+      "status": "Ok",
+      "type": "visualization"
+    },
+    "text_s2_3": {
+      "actions": [],
+      "id": "0WdgK000000PPgFSAW",
+      "name": "text_s2_3",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "bold": true,
+              "color": "#2e2e2e",
+              "size": "20px"
+            },
+            "insert": "AUM by Region",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "align": "left"
+            },
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "visualization_1": {
+      "actions": [],
+      "id": "0WdgK000000PPgGSAW",
+      "name": "visualization_1",
+      "parameters": {
+        "legendPosition": "Right",
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "1AKgK00000GlidtWAB",
+        "label": "AUM Trend",
+        "name": "acme_wealth_advisor_aum_trend",
+        "type": "Visualization"
+      },
+      "status": "Ok",
+      "type": "visualization"
+    },
+    "text_s2_1": {
+      "actions": [],
+      "id": "0WdgK000000PPgDSAW",
+      "name": "text_s2_1",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "bold": true,
+              "color": "#2e2e2e",
+              "size": "20px"
+            },
+            "insert": "AUM Trend",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "align": "left"
+            },
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "container_section_1": {
+      "actions": [],
+      "id": "0WdgK000000PPg6SAG",
+      "name": "container_section_1",
+      "parameters": {
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "status": "Ok",
+      "type": "container"
+    },
+    "container_header": {
+      "actions": [],
+      "id": "0WdgK000000PPfxSAG",
+      "name": "container_header",
+      "parameters": {
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#014486",
+          "borderEdges": [
+            "bottom"
+          ],
+          "borderRadius": 0,
+          "borderWidth": 1
+        }
+      },
+      "status": "Ok",
+      "type": "container"
+    },
+    "container_section_2": {
+      "actions": [],
+      "id": "0WdgK000000PPgCSAW",
+      "name": "container_section_2",
+      "parameters": {
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "status": "Ok",
+      "type": "container"
+    },
+    "container_section_3": {
+      "actions": [],
+      "id": "0WdgK000000PPgJSAW",
+      "name": "container_section_3",
+      "parameters": {
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#c9c9c9",
+          "borderEdges": [],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "status": "Ok",
+      "type": "container"
+    },
+    "visualization_4": {
+      "actions": [],
+      "id": "0WdgK000000PPgMSAW",
+      "name": "visualization_4",
+      "parameters": {
+        "legendPosition": "Right",
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "1AKgK00000GmbC9WAJ",
+        "label": "Client Action List",
+        "name": "acme_wealth_advisor_client_table",
+        "type": "Visualization"
+      },
+      "status": "Ok",
+      "type": "visualization"
+    },
+    "text_s1": {
+      "actions": [],
+      "id": "0WdgK000000PPg7SAG",
+      "name": "text_s1",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "bold": true,
+              "color": "#2e2e2e",
+              "size": "20px"
+            },
+            "insert": "Key Metrics",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "align": "left"
+            },
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "visualization_3": {
+      "actions": [],
+      "id": "0WdgK000000PPgISAW",
+      "name": "visualization_3",
+      "parameters": {
+        "legendPosition": "Right",
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "1AKgK00000GmrlZWAR",
+        "label": "AUM by Region",
+        "name": "acme_wealth_advisor_aum_region",
+        "type": "Visualization"
+      },
+      "status": "Ok",
+      "type": "visualization"
+    },
+    "text_s3": {
+      "actions": [],
+      "id": "0WdgK000000PPgKSAW",
+      "name": "text_s3",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "bold": true,
+              "color": "#002775",
+              "size": "20px"
+            },
+            "insert": "Client Action List",
+            "rules": []
+          },
+          {
+            "insert": "\n",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "color": "#002775",
+              "italic": true,
+              "size": "16px"
+            },
+            "insert": "Click a client name to open the CRM record, or select one or more clients and press the button to create a follow-up task",
+            "rules": []
+          },
+          {
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "text_title": {
+      "actions": [],
+      "id": "0WdgK000000PPfzSAG",
+      "name": "text_title",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "bold": true,
+              "size": "20px"
+            },
+            "insert": "Acme Financial | Wealth Advisory",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "align": "center"
+            },
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "button_1": {
+      "actions": [
+        {
+          "actionType": "flow",
+          "eventType": "click",
+          "id": "2U9gK00000AQSyzSAH",
+          "parameters": {
+            "attributes": {
+              "clientName": {
+                "inputData": {
+                  "inputType": "dynamic",
+                  "selectionType": "selection",
+                  "widgetField": "{&quot;displayCategory&quot;:&quot;Discrete&quot;,&quot;fieldName&quot;:&quot;Client_Name&quot;,&quot;id&quot;:&quot;1HbgK000000hNivSAE&quot;,&quot;objectName&quot;:&quot;Clients&quot;,&quot;role&quot;:&quot;Dimension&quot;,&quot;type&quot;:&quot;Field&quot;,&quot;disambiguationIndex&quot;:0}",
+                  "widgetId": "visualization_4"
+                },
+                "inputDataType": "String"
+              },
+              "clientRecordId": {
+                "inputData": {
+                  "inputType": "dynamic",
+                  "selectionType": "selection",
+                  "widgetField": "{&quot;displayCategory&quot;:&quot;Discrete&quot;,&quot;fieldName&quot;:&quot;Client_Record_Id&quot;,&quot;id&quot;:&quot;1HbgK000000hNj2SAE&quot;,&quot;objectName&quot;:&quot;Clients&quot;,&quot;role&quot;:&quot;Dimension&quot;,&quot;type&quot;:&quot;Field&quot;,&quot;disambiguationIndex&quot;:0}",
+                  "widgetId": "visualization_4"
+                },
+                "inputDataType": "String"
+              }
+            },
+            "flowName": "Create_Client_Follow_Up_Task",
+            "showDialog": true
+          }
+        }
+      ],
+      "id": "0WdgK000000PPgLSAW",
+      "name": "button_1",
+      "parameters": {
+        "alignmentX": "center",
+        "alignmentY": "center",
+        "fontSize": 14,
+        "text": "Create Follow-up Task",
+        "widgetStyle": {
+          "backgroundColor": "#002775",
+          "borderColor": "#5C5C5C",
+          "borderEdges": [],
+          "borderRadius": 32,
+          "borderWidth": 1,
+          "fontColor": "#FFFFFF",
+          "textStyle": [
+            "bold"
+          ]
+        }
+      },
+      "status": "Ok",
+      "type": "button"
+    },
+    "filter_2": {
+      "actions": [],
+      "id": "0WdgK000000PPg3SAG",
+      "label": "Client Tier",
+      "name": "filter_2",
+      "parameters": {
+        "filterOption": {
+          "dataType": "Text",
+          "fieldName": "Client_Tier",
+          "objectName": "Client_Activity",
+          "selectionType": "multiple"
+        },
+        "isLabelHidden": false,
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "viewType": "list",
+        "widgetStyle": {
+          "backgroundColor": "#eef4ff",
+          "borderColor": "#5c5c5c",
+          "borderEdges": [],
+          "borderRadius": 0,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "2SMgK000001exOzWAI",
+        "label": "Acme Financial — Wealth Advisor",
+        "name": "acme_wealth_advisor",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "filter"
+    },
+    "filter_1": {
+      "actions": [],
+      "id": "0WdgK000000PPg2SAG",
+      "initialValues": {
+        "details": {
+          "fieldName": "Activity_Date_clc",
+          "operator": "CurrentYearToDate",
+          "values": []
+        }
+      },
+      "label": "Date Range",
+      "name": "filter_1",
+      "parameters": {
+        "filterOption": {
+          "dataType": "Date",
+          "fieldName": "Activity_Date_clc",
+          "selectionType": "multiple"
+        },
+        "isLabelHidden": false,
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "viewType": "list",
+        "widgetStyle": {
+          "backgroundColor": "#eef4ff",
+          "borderColor": "#5c5c5c",
+          "borderEdges": [],
+          "borderRadius": 0,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "2SMgK000001exOzWAI",
+        "label": "Acme Financial — Wealth Advisor",
+        "name": "acme_wealth_advisor",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "filter"
+    },
+    "container_filters": {
+      "actions": [],
+      "id": "0WdgK000000PPg1SAG",
+      "name": "container_filters",
+      "parameters": {
+        "widgetStyle": {
+          "backgroundColor": "#eef4ff",
+          "borderColor": "#014486",
+          "borderEdges": [],
+          "borderRadius": 16,
+          "borderWidth": 1
+        }
+      },
+      "status": "Ok",
+      "type": "container"
+    },
+    "filter_4": {
+      "actions": [],
+      "id": "0WdgK000000PPg5SAG",
+      "label": "Client",
+      "name": "filter_4",
+      "parameters": {
+        "filterOption": {
+          "dataType": "Text",
+          "fieldName": "Client_Name",
+          "objectName": "Clients",
+          "selectionType": "multiple"
+        },
+        "isLabelHidden": false,
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "viewType": "list",
+        "widgetStyle": {
+          "backgroundColor": "#eef4ff",
+          "borderColor": "#5c5c5c",
+          "borderEdges": [],
+          "borderRadius": 0,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "2SMgK000001exOzWAI",
+        "label": "Acme Financial — Wealth Advisor",
+        "name": "acme_wealth_advisor",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "filter"
+    },
+    "text_subtitle": {
+      "actions": [],
+      "id": "0WdgK000000PPg0SAG",
+      "name": "text_subtitle",
+      "parameters": {
+        "conditionalFormattingRules": [],
+        "content": [
+          {
+            "attributes": {
+              "size": "20px"
+            },
+            "insert": "Welcome, ",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "bold": true,
+              "color": "#001e5b",
+              "size": "20px"
+            },
+            "insert": "Sarah Mitchell",
+            "rules": []
+          },
+          {
+            "attributes": {
+              "align": "right"
+            },
+            "insert": "\n",
+            "rules": []
+          }
+        ],
+        "receiveFilterSource": {
+          "filterMode": "all",
+          "publishers": [],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "verticalAlignment": "center"
+      },
+      "status": "Ok",
+      "type": "text"
+    },
+    "filter_3": {
+      "actions": [],
+      "id": "0WdgK000000PPg4SAG",
+      "label": "Advisor",
+      "name": "filter_3",
+      "parameters": {
+        "filterOption": {
+          "dataType": "Text",
+          "fieldName": "Advisor_Name",
+          "objectName": "Advisors",
+          "selectionType": "multiple"
+        },
+        "isLabelHidden": false,
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "receiveParameterSource": {
+          "parameterMode": "all",
+          "publishers": []
+        },
+        "viewType": "list",
+        "widgetStyle": {
+          "backgroundColor": "#eef4ff",
+          "borderColor": "#5c5c5c",
+          "borderEdges": [],
+          "borderRadius": 0,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "2SMgK000001exOzWAI",
+        "label": "Acme Financial — Wealth Advisor",
+        "name": "acme_wealth_advisor",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "filter"
+    },
+    "image_logo": {
+      "actions": [],
+      "id": "0WdgK000000PPfySAG",
+      "name": "image_logo",
+      "parameters": {
+        "alignmentX": "center",
+        "alignmentY": "center",
+        "altText": "",
+        "imageScale": "fitToWidth",
+        "opacity": 100,
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#5c5c5c",
+          "borderEdges": [],
+          "borderRadius": 0,
+          "borderWidth": 1
+        }
+      },
+      "source": {
+        "id": "03SgK000002CCSTUA4",
+        "label": "TIL_Logo",
+        "name": "TIL_Logo",
+        "type": "Image",
+        "url": "https://th1790587602899.file.force.com/file-asset-public/TIL_Logo?oid=00DgK00000bR7BN&amp;v=1"
+      },
+      "status": "Ok",
+      "type": "image"
+    },
+    "metric_4": {
+      "actions": [],
+      "id": "0WdgK000000PPgBSAW",
+      "name": "metric_4",
+      "parameters": {
+        "metricOption": {
+          "layout": {
+            "componentVisibility": {
+              "comparison": true,
+              "insights": false,
+              "details": false,
+              "title": true,
+              "value": true,
+              "chart": true,
+              "goals": true
+            }
+          },
+          "sdmApiName": "acme_wealth_advisor",
+          "sdmId": "2SMgK000001exOzWAI"
+        },
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1,
+          "textColor": "#2e2e2e"
+        }
+      },
+      "source": {
+        "id": "1DOgK000003jBs1WAE",
+        "label": "Wallet Share",
+        "name": "wallet_share_mtc",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "metric"
+    },
+    "metric_3": {
+      "actions": [],
+      "id": "0WdgK000000PPgASAW",
+      "name": "metric_3",
+      "parameters": {
+        "metricOption": {
+          "layout": {
+            "componentVisibility": {
+              "comparison": true,
+              "insights": false,
+              "details": false,
+              "title": true,
+              "value": true,
+              "chart": true,
+              "goals": true
+            }
+          },
+          "sdmApiName": "acme_wealth_advisor",
+          "sdmId": "2SMgK000001exOzWAI"
+        },
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1,
+          "textColor": "#2e2e2e"
+        }
+      },
+      "source": {
+        "id": "1DOgK000003jBqPWAU",
+        "label": "Client Churn Rate",
+        "name": "churn_rate_mtc",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "metric"
+    },
+    "metric_2": {
+      "actions": [],
+      "id": "0WdgK000000PPg9SAG",
+      "name": "metric_2",
+      "parameters": {
+        "metricOption": {
+          "layout": {
+            "componentVisibility": {
+              "comparison": true,
+              "insights": false,
+              "details": false,
+              "title": true,
+              "value": true,
+              "chart": true,
+              "goals": true
+            }
+          },
+          "sdmApiName": "acme_wealth_advisor",
+          "sdmId": "2SMgK000001exOzWAI"
+        },
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1,
+          "textColor": "#2e2e2e"
+        }
+      },
+      "source": {
+        "id": "1DOgK000003jBonWAE",
+        "label": "Net New Assets",
+        "name": "net_new_assets_mtc",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "metric"
+    },
+    "metric_1": {
+      "actions": [],
+      "id": "0WdgK000000PPg8SAG",
+      "name": "metric_1",
+      "parameters": {
+        "metricOption": {
+          "layout": {
+            "componentVisibility": {
+              "comparison": true,
+              "insights": false,
+              "details": false,
+              "title": true,
+              "value": true,
+              "chart": true,
+              "goals": false
+            }
+          },
+          "sdmApiName": "acme_wealth_advisor",
+          "sdmId": "2SMgK000001exOzWAI"
+        },
+        "receiveFilterSource": {
+          "filterMode": "exclude",
+          "publishers": [
+            {
+              "widgetId": "visualization_4"
+            }
+          ],
+          "widgetIds": []
+        },
+        "widgetStyle": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#C9C9C9",
+          "borderEdges": [
+            "all"
+          ],
+          "borderRadius": 16,
+          "borderWidth": 1,
+          "textColor": "#2e2e2e"
+        }
+      },
+      "source": {
+        "id": "1DOgK000003jBjxWAE",
+        "label": "Total AUM",
+        "name": "total_aum_mtc",
+        "type": "SemanticModel"
+      },
+      "status": "Ok",
+      "type": "metric"
+    }
+  },
+  "workspaceIdOrApiName": "acme_wealth_advisor"
+}

@@ -1,0 +1,235 @@
+- generic [active]:
+  - generic [ref=f14e2]:
+    - generic [ref=f14e3]:
+      - link "Skip to Navigation" [ref=f14e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f14e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f14e6]:
+        - generic [ref=f14e12]:
+          - combobox "Search Setup" [ref=f14e13]
+          - generic: Search Setup
+        - navigation "Global Header" [ref=f14e15]:
+          - list [ref=f14e18]:
+            - listitem [ref=f14e19]:
+              - group [ref=f14e20]:
+                - button "This item doesn't support favorites" [ref=f14e22] [cursor=pointer]:
+                  - generic [ref=f14e23]:
+                    - tooltip "This item doesn't support favorites"
+                - button "Favorites list" [disabled] [ref=f14e31]:
+                  - generic:
+                    - tooltip "Favorites list"
+            - listitem [ref=f14e32]:
+              - button [ref=f14e38] [cursor=pointer]:
+                - generic [ref=f14e39]:
+                  - tooltip "Global Actions"
+            - listitem [ref=f14e46]:
+              - button [ref=f14e48] [cursor=pointer]:
+                - generic [ref=f14e49]:
+                  - tooltip "Guidance Center"
+            - listitem [ref=f14e56]:
+              - button [ref=f14e58] [cursor=pointer]:
+                - generic [ref=f14e59]:
+                  - tooltip "Salesforce Help"
+            - listitem [ref=f14e66]:
+              - button [ref=f14e72] [cursor=pointer]:
+                - generic [ref=f14e73]:
+                  - tooltip "Setup"
+            - listitem [ref=f14e80]:
+              - button [ref=f14e83] [cursor=pointer]:
+                - generic [ref=f14e84]:
+                  - tooltip "Notifications"
+            - listitem [ref=f14e93]:
+              - button [ref=f14e96] [cursor=pointer]:
+                - generic [ref=f14e97]:
+                  - tooltip "View profile"
+    - generic [ref=f14e101]:
+      - generic:
+        - generic [ref=f14e102]:
+          - generic [ref=f14e105]:
+            - navigation "App" [ref=f14e106]:
+              - button "App Launcher" [ref=f14e108] [cursor=pointer]
+            - generic "Data Cloud Setup" [ref=f14e121]
+          - navigation "Workspaces" [ref=f14e123]:
+            - tablist "Workspace tabs for Data Cloud Setup" [ref=f14e124]:
+              - generic [ref=f14e126]: Press Spacebar to reorder tabs.
+              - tab "Home" [selected] [ref=f14e127] [cursor=pointer]
+              - status [ref=f14e129] [cursor=pointer]
+              - tab "Object Manager" [ref=f14e130] [cursor=pointer]
+              - button "Object Manager List" [ref=f14e136] [cursor=pointer]
+              - status [ref=f14e144]
+        - generic [ref=f14e146]:
+          - generic [ref=f14e148]:
+            - generic [ref=f14e153]:
+              - generic [ref=f14e154]:
+                - generic: Quick Find
+                - searchbox "Quick Find" [ref=f14e163]
+              - tree "Setup Tree" [ref=f14e164]:
+                - treeitem "Data Cloud Setup Home" [level=1] [ref=f14e165]:
+                  - generic "Data Cloud Setup Home" [ref=f14e166]:
+                    - link "Data Cloud Setup Home" [ref=f14e167] [cursor=pointer]:
+                      - /url: /lightning/setup/SetupOneHome/home
+                - treeitem "Feature Management" [level=1] [ref=f14e168]:
+                  - heading "Feature Management" [level=4] [ref=f14e169]
+                - treeitem "Data Spaces" [level=1] [ref=f14e170]:
+                  - generic "Data Spaces" [ref=f14e171]:
+                    - link "Data Spaces" [ref=f14e172] [cursor=pointer]:
+                      - /url: /lightning/setup/CdpDataSpaces/home
+                - treeitem "Feature Manager" [level=1] [ref=f14e173]:
+                  - generic "Feature Manager" [ref=f14e174]:
+                    - link "Feature Manager" [ref=f14e175] [cursor=pointer]:
+                      - /url: /lightning/setup/BetaFeaturesSetup/home
+                - treeitem "Admin Tools" [level=1] [ref=f14e176]:
+                  - generic "Admin Tools" [ref=f14e177]:
+                    - button "Expand" [ref=f14e178] [cursor=pointer]
+                    - link "Admin Tools" [ref=f14e184] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Developer Tools" [level=1] [ref=f14e185]:
+                  - generic "Developer Tools" [ref=f14e186]:
+                    - button "Expand" [ref=f14e187] [cursor=pointer]
+                    - link "Developer Tools" [ref=f14e193] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Clean Rooms" [level=1] [ref=f14e194]:
+                  - generic "Clean Rooms" [ref=f14e195]:
+                    - button "Expand" [ref=f14e196] [cursor=pointer]
+                    - link "Clean Rooms" [ref=f14e202] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Salesforce Integrations" [level=1] [ref=f14e203]:
+                  - heading "Salesforce Integrations" [level=4] [ref=f14e204]
+                - treeitem "Data Cloud One" [level=1] [ref=f14e205]:
+                  - generic "Data Cloud One" [ref=f14e206]:
+                    - link "Data Cloud One" [ref=f14e207] [cursor=pointer]:
+                      - /url: /lightning/setup/RemoteConnectionsSetup/home
+                - treeitem "Salesforce CRM" [level=1] [ref=f14e208]:
+                  - generic "Salesforce CRM" [ref=f14e209]:
+                    - link "Salesforce CRM" [ref=f14e210] [cursor=pointer]:
+                      - /url: /lightning/setup/SfdcSetup/home
+                - treeitem "Hierarchy Ingestion" [level=1] [ref=f14e211]:
+                  - generic "Hierarchy Ingestion" [ref=f14e212]:
+                    - link "Hierarchy Ingestion" [ref=f14e213] [cursor=pointer]:
+                      - /url: /lightning/setup/HierarchyIngestion/home
+                - treeitem "Data 360 Org Allowlist" [level=1] [ref=f14e214]:
+                  - generic "Data 360 Org Allowlist" [ref=f14e215]:
+                    - link "Data 360 Org Allowlist" [ref=f14e216] [cursor=pointer]:
+                      - /url: /lightning/setup/DcToDcAllowlist/home
+                - treeitem "Marketing" [level=1] [ref=f14e217]:
+                  - generic "Marketing" [ref=f14e218]:
+                    - button "Expand" [ref=f14e219] [cursor=pointer]
+                    - link "Marketing" [ref=f14e225] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Commerce Cloud" [level=1] [ref=f14e226]:
+                  - generic "Commerce Cloud" [ref=f14e227]:
+                    - button "Expand" [ref=f14e228] [cursor=pointer]
+                    - link "Commerce Cloud" [ref=f14e234] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "External Integrations" [level=1] [ref=f14e235]:
+                  - heading "External Integrations" [level=4] [ref=f14e236]
+                - treeitem "External Activation Platforms" [level=1] [ref=f14e237]:
+                  - generic "External Activation Platforms" [ref=f14e238]:
+                    - link "External Activation Platforms" [ref=f14e239] [cursor=pointer]:
+                      - /url: /lightning/setup/ExternalActivationPlatform/home
+                - treeitem "Websites & Mobile Apps" [level=1] [ref=f14e240]:
+                  - generic "Websites & Mobile Apps" [ref=f14e241]:
+                    - link "Websites & Mobile Apps" [ref=f14e242] [cursor=pointer]:
+                      - /url: /lightning/setup/StreamingAppSetup/home
+                - treeitem "Ingestion API" [level=1] [ref=f14e243]:
+                  - generic "Ingestion API" [ref=f14e244]:
+                    - link "Ingestion API" [ref=f14e245] [cursor=pointer]:
+                      - /url: /lightning/setup/IngestionApiSetup/home
+                - treeitem "Other Connectors" [level=1] [ref=f14e246]:
+                  - generic "Other Connectors" [ref=f14e247]:
+                    - link "Other Connectors" [ref=f14e248] [cursor=pointer]:
+                      - /url: /lightning/setup/ConnectorsFrameworkSetup/home
+                - treeitem "Staging Area" [level=1] [ref=f14e249]:
+                  - generic "Staging Area" [ref=f14e250]:
+                    - link "Staging Area" [ref=f14e251] [cursor=pointer]:
+                      - /url: /lightning/setup/StagingAreaSetup/home
+            - button "Setup Navigation" [expanded] [ref=f14e253] [cursor=pointer]
+          - main [ref=f14e259]:
+            - tabpanel [ref=f14e260]:
+              - tabpanel [ref=f14e263]:
+                - generic [ref=f14e268]:
+                  - generic [ref=f14e270]:
+                    - generic [ref=f14e277]:
+                      - generic [ref=f14e278]:
+                        - link "Setup" [ref=f14e279] [cursor=pointer]:
+                          - /url: /lightning/setup/SetupOneHome/home
+                        - generic [aria-hidden] [ref=f14e280]: ">"
+                        - text: Agentforce Studio
+                      - heading "Agentforce Agents" [level=1] [ref=f14e282]
+                    - list [ref=f14e285]:
+                      - listitem
+                      - listitem [ref=f14e286]:
+                        - button "New Agent" [ref=f14e291] [cursor=pointer]
+                  - generic [ref=f14e297]:
+                    - generic [ref=f14e299]:
+                      - generic [ref=f14e300]:
+                        - generic [ref=f14e301]: GPT-4o is being deprecated in Legacy agents
+                        - generic [ref=f14e304]:
+                          - text: "Action needed: OpenAI is retiring GPT-4o, the model that powers this builder’s reasoning engine, in March 2027. You must upgrade your agent to the new Agentforce Builder (recommended), or change its reasoning model to OpenAI GPT-5.6 Luna before then. Thoroughly test your agent to ensure continued functionality and expected behavior."
+                          - link "See the release note for instructions on changing the reasoning model" [ref=f14e305] [cursor=pointer]:
+                            - /url: https://help.salesforce.com/s/articleView?id=release-notes.rn_einstein_models_legacy_builder_model_change.htm
+                          - text: .
+                        - link "Go to Agentforce Studio" [ref=f14e307] [cursor=pointer]:
+                          - /url: /lightning/app/standard__AgentforceStudio/n/standard-AgentforceStudio?c__nav=agents
+                          - text: Try the new builder
+                      - img "Agentforce Studio Landscape" [ref=f14e315]
+                    - generic [ref=f14e319]:
+                      - generic: Navigation Mode
+                      - treegrid [ref=f14e324]:
+                        - rowgroup:
+                          - row "Agent Name Type Description Created By Active Last Modified Actions":
+                            - columnheader "Agent Name":
+                              - generic [ref=f14e326]:
+                                - 'button "Sort by: Agent Name" [ref=f14e327] [cursor=pointer]':
+                                  - generic [ref=f14e328]: "Sort by:"
+                                  - generic "Agent Name" [ref=f14e329]
+                                - generic [ref=f14e330]: "Sorted: None"
+                                - button "Show Agent Name column actions" [ref=f14e332] [cursor=pointer]
+                                - slider "Agent Name column width" [ref=f14e338]: "250"
+                            - columnheader "Type":
+                              - generic [ref=f14e343]:
+                                - generic "Type" [ref=f14e344]
+                                - button "Show Type column actions" [ref=f14e346] [cursor=pointer]
+                                - slider "Type column width" [ref=f14e352]: "50"
+                            - columnheader "Description":
+                              - generic [ref=f14e356]:
+                                - 'button "Sort by: Description" [ref=f14e357] [cursor=pointer]':
+                                  - generic [ref=f14e358]: "Sort by:"
+                                  - generic "Description" [ref=f14e359]
+                                - generic [ref=f14e360]: "Sorted: None"
+                                - button "Show Description column actions" [ref=f14e362] [cursor=pointer]
+                                - slider "Description column width" [ref=f14e368]: "320"
+                            - columnheader "Created By":
+                              - generic [ref=f14e373]:
+                                - generic "Created By" [ref=f14e374]
+                                - button "Show Created By column actions" [ref=f14e376] [cursor=pointer]
+                                - slider "Created By column width" [ref=f14e382]: "50"
+                            - columnheader "Active":
+                              - generic [ref=f14e387]:
+                                - generic "Active" [ref=f14e388]
+                                - slider "Active column width" [ref=f14e389]: "50"
+                            - columnheader "Last Modified":
+                              - generic [ref=f14e394]:
+                                - generic "Last Modified" [ref=f14e395]
+                                - button "Show Last Modified column actions" [ref=f14e397] [cursor=pointer]
+                                - slider "Last Modified column width" [ref=f14e403]: "50"
+                            - columnheader "Actions":
+                              - generic [ref=f14e408]:
+                                - generic "Actions"
+                        - rowgroup [ref=f14e409]:
+                          - row [level=1] [ref=f14e410]:
+                            - rowheader [ref=f14e411]:
+                              - generic [ref=f14e413]:
+                                - button "Expand Data 360 Data Q&A Agent" [ref=f14e415] [cursor=pointer]
+                                - link "Data 360 Data Q&A Agent" [ref=f14e423] [cursor=pointer]:
+                                  - /url: /lightning/setup/EinsteinCopilot/0XxgK000002T8QrSAK/edit
+                            - gridcell "AgentforceEmployeeAgent" [ref=f14e424]
+                            - gridcell "Help users answer natural language questions and perform data analysis grounded in Data 360 data. Customize it further to meet your team's business needs." [ref=f14e428]
+                            - gridcell "Massimiliano Palmioli" [ref=f14e432]
+                            - gridcell "True" [ref=f14e436]
+                            - gridcell "Oct 30, 2026" [ref=f14e445]
+                            - gridcell [ref=f14e449]:
+                              - button "Show actions" [ref=f14e455] [cursor=pointer]
+  - generic:
+    - status

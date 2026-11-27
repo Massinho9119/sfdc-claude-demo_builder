@@ -1,0 +1,460 @@
+- generic [ref=f4e12]:
+  - link "Skip to main content" [ref=f4e13] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - navigation "App Launcher" [ref=f4e16]:
+        - button "App Launcher" [ref=f4e18] [cursor=pointer]
+      - generic [ref=f4e32]:
+        - tablist [ref=f4e33]:
+          - tab [ref=f4e35]:
+            - generic "home" [ref=f4e37]
+        - tablist "acme_wealth_advisor_fsc" [ref=f4e43]:
+          - generic [ref=f4e44]:
+            - listitem [ref=f4e45]:
+              - generic "acme_wealth_advisor_fsc" [ref=f4e47]
+            - button "See assets" [ref=f4e49] [cursor=pointer]
+          - tab "Acme Financial — Wealth Advisory (FSC), Dashboard" [selected] [ref=f4e55]:
+            - generic [ref=f4e56]:
+              - listitem [ref=f4e57] [cursor=pointer]:
+                - generic [ref=f4e58]:
+                  - generic "dashboard" [ref=f4e59]
+                  - generic "Acme Financial — Wealth Advisory (FSC)" [ref=f4e65]
+              - button "Close" [ref=f4e67] [cursor=pointer]
+      - list [ref=f4e74]:
+        - listitem [ref=f4e75]:
+          - button "Agentforce" [ref=f4e77] [cursor=pointer]
+        - listitem [ref=f4e83]:
+          - button "Guidance Center" [ref=f4e85] [cursor=pointer]
+        - listitem [ref=f4e90]:
+          - button "Help" [ref=f4e92] [cursor=pointer]
+        - listitem [ref=f4e97]:
+          - button [ref=f4e104] [cursor=pointer]:
+            - tooltip "Setup" [ref=f4e112]
+        - listitem [ref=f4e113]:
+          - button [ref=f4e117] [cursor=pointer]:
+            - tooltip "Notifications" [ref=f4e126]
+        - listitem
+        - listitem [ref=f4e128]:
+          - button [ref=f4e131] [cursor=pointer]:
+            - img "Massimiliano Palmioli" [ref=f4e147]
+  - main [ref=f4e160]:
+    - region [ref=f4e162]:
+      - generic [ref=f4e173]:
+        - generic [ref=f4e174]: You are now in preview mode.
+        - generic [ref=f4e177]:
+          - generic [ref=f4e180]:
+            - heading "Acme Financial — Wealth Advisory (FSC)" [level=1] [ref=f4e186]
+            - generic [ref=f4e187]:
+              - status
+              - generic [ref=f4e192]:
+                - generic [ref=f4e194]:
+                  - generic [ref=f4e198]:
+                    - button "Share" [ref=f4e200] [cursor=pointer]
+                    - generic [ref=f4e201]: Clicking this will open a modal to select users
+                  - button "Default Dashboard Preview Width" [ref=f4e206] [cursor=pointer]:
+                    - text: Default
+                    - generic [ref=f4e211]: Dashboard Preview Width
+                  - generic [ref=f4e215]:
+                    - button "Edit" [ref=f4e217] [cursor=pointer]
+                    - generic [ref=f4e218]: Clicking this will switch into a mode to edit the current Dashboard configuration
+                - generic [ref=f4e225]:
+                  - generic:
+                    - button "Save" [disabled]
+                  - generic [ref=f4e226]: Clicking this will save the current Dashboard configuration
+                - button "More Actions" [ref=f4e229] [cursor=pointer]
+          - generic [ref=f4e250]:
+            - region [ref=f4e256]
+            - region [ref=f4e262]
+            - region [ref=f4e268]
+            - region [ref=f4e274]
+            - region [ref=f4e280]
+            - img "acme_logo" [ref=f4e286]:
+              - img "acme_logo" [ref=f4e287]
+            - generic "Acme Financial | Wealth Advisory" [ref=f4e293]:
+              - paragraph [ref=f4e298]:
+                - strong [ref=f4e299]: Acme Financial | Wealth Advisory
+            - generic "Welcome, Sarah Mitchell" [ref=f4e306]:
+              - paragraph [ref=f4e311]:
+                - text: Welcome,
+                - strong [ref=f4e312]: Sarah Mitchell
+            - generic [ref=f4e322]:
+              - text: Date Range
+              - button "Date Range Current Year to Date" [ref=f4e323] [cursor=pointer]:
+                - generic [ref=f4e324]: Current Year to Date
+                - generic "Open List" [ref=f4e325]
+            - generic [ref=f4e340]:
+              - text: Client Tier
+              - button "Client Tier All" [ref=f4e341] [cursor=pointer]:
+                - generic [ref=f4e342]: All
+                - generic "Open List" [ref=f4e343]
+            - generic [ref=f4e358]:
+              - text: Advisor
+              - button "Advisor All" [ref=f4e359] [cursor=pointer]:
+                - generic [ref=f4e360]: All
+                - generic "Open List" [ref=f4e361]
+            - generic [ref=f4e376]:
+              - text: Client
+              - button "Client All" [ref=f4e377] [cursor=pointer]:
+                - generic [ref=f4e378]: All
+                - generic "Open List" [ref=f4e379]
+            - generic "Key Metrics" [ref=f4e391]:
+              - paragraph [ref=f4e396]:
+                - strong [ref=f4e397]: Key Metrics
+            - article "Total AUM" [ref=f4e406]:
+              - generic [ref=f4e408]:
+                - generic [ref=f4e410]:
+                  - heading [level=2] [ref=f4e412]:
+                    - link "Total AUM" [ref=f4e413] [cursor=pointer]
+                  - generic [ref=f4e415]:
+                    - generic [ref=f4e416]: $558.99M
+                    - list "Metric Comparison Data" [ref=f4e426]:
+                      - listitem [ref=f4e427]:
+                        - generic [ref=f4e428]:
+                          - generic [ref=f4e429]: "-3.7% (unfavorable)"
+                          - text: "-3.7%"
+                        - generic [ref=f4e430]:
+                          - generic [ref=f4e431]: ($21.67M) vs. prior year to date (Jan 1, 2025-Nov 5, 2025)
+                          - text: ($21.67M) vs. prior year to date
+                - generic [ref=f4e439]:
+                  - region
+            - article "Net New Assets" [ref=f4e451]:
+              - generic [ref=f4e453]:
+                - generic [ref=f4e455]:
+                  - heading [level=2] [ref=f4e457]:
+                    - link "Net New Assets" [ref=f4e458] [cursor=pointer]
+                  - generic [ref=f4e460]:
+                    - generic [ref=f4e461]: $82.36M
+                    - generic [ref=f4e468]: 85.7% of $96M Target met | 2 months left
+                - generic [ref=f4e477]:
+                  - region
+            - article "Client Churn Rate" [ref=f4e489]:
+              - generic [ref=f4e491]:
+                - generic [ref=f4e493]:
+                  - heading [level=2] [ref=f4e495]:
+                    - link "Client Churn Rate" [ref=f4e496] [cursor=pointer]
+                  - generic [ref=f4e498]:
+                    - generic [ref=f4e499]: 2.61%
+                    - generic [ref=f4e506]: 2 months left
+                - generic [ref=f4e515]:
+                  - region
+            - article "Wallet Share" [ref=f4e527]:
+              - generic [ref=f4e529]:
+                - generic [ref=f4e531]:
+                  - heading [level=2] [ref=f4e533]:
+                    - link "Wallet Share" [ref=f4e534] [cursor=pointer]
+                  - generic [ref=f4e536]:
+                    - generic [ref=f4e537]: 39.4%
+                    - generic [ref=f4e544]: 2 months left
+                - generic [ref=f4e553]:
+                  - region
+            - article "Accounts Closed" [ref=f4e565]:
+              - generic [ref=f4e567]:
+                - generic [ref=f4e569]:
+                  - heading [level=2] [ref=f4e571]:
+                    - link "Accounts Closed" [ref=f4e572] [cursor=pointer]
+                  - generic [ref=f4e574]:
+                    - generic [ref=f4e575]: "47"
+                    - list "Metric Comparison Data" [ref=f4e585]:
+                      - listitem [ref=f4e586]:
+                        - generic [ref=f4e587]:
+                          - generic [ref=f4e588]: +17.5% (unfavorable)
+                          - text: +17.5%
+                        - generic [ref=f4e589]:
+                          - generic [ref=f4e590]: (7) vs. prior year to date (Jan 1, 2025-Nov 5, 2025)
+                          - text: (7) vs. prior year to date
+                - generic [ref=f4e598]:
+                  - region
+            - generic "AUM Trend" [ref=f4e608]:
+              - paragraph [ref=f4e613]:
+                - strong [ref=f4e614]: AUM Trend
+            - generic "Churn Rate by Segment" [ref=f4e621]:
+              - paragraph [ref=f4e626]:
+                - strong [ref=f4e627]: Churn Rate by Segment
+            - generic "AUM by Region" [ref=f4e634]:
+              - paragraph [ref=f4e639]:
+                - strong [ref=f4e640]: AUM by Region
+            - generic [ref=f4e657]:
+              - region
+            - generic [ref=f4e677]:
+              - region
+            - generic [ref=f4e697]:
+              - region
+            - generic "Client Action List Click a name to open it in the CRM, or select a row to create a task" [ref=f4e707]:
+              - generic [ref=f4e711]:
+                - paragraph [ref=f4e712]:
+                  - strong [ref=f4e713]: Client Action List
+                - paragraph [ref=f4e714]:
+                  - emphasis [ref=f4e715]: Click a name to open it in the CRM, or select a row to create a task
+            - button "Create Follow-up Task. Press Enter to run action. Action includes Salesforce Flow TNB_acme_wealth_advisor_fsc_Follow_Up." [ref=f4e722] [cursor=pointer]:
+              - generic [ref=f4e723]: Create Follow-up Task
+            - generic [ref=f4e743]:
+              - region
+  - generic:
+    - dialog "Agentforce":
+      - generic [ref=f4e752]:
+        - generic [ref=f4e755]:
+          - generic [ref=f4e759]:
+            - generic:
+              - button [ref=f4e893]:
+                - heading "Tableau Next Concierge" [level=2] [ref=f4e894]
+              - generic: Select
+          - button "Clear history" [ref=f4e901] [cursor=pointer]
+          - button "Pin the Panel" [ref=f4e766] [cursor=pointer]
+          - button "Close" [ref=f4e773] [cursor=pointer]
+        - button "Expanded View" [ref=f4e781] [cursor=pointer]
+        - generic [ref=f4e806]:
+          - generic [ref=f4e908]:
+            - region "Chat History" [ref=f4e911]:
+              - list [ref=f4e912]:
+                - generic [ref=f4e913]:
+                  - listitem [ref=f4e914]:
+                    - generic [ref=f4e915]:
+                      - generic [ref=f4e920]:
+                        - generic:
+                          - generic:
+                            - img "Agentforce Avatar"
+                      - paragraph [ref=f4e942]: Hi! I'm an AI agent for analytics. You can ask me questions about your data and I'll answer with insights and relevant visualizations. I'll also show you how I arrived at those results.
+                  - listitem [ref=f4e944]:
+                    - generic [ref=f4e945]:
+                      - generic [ref=f4e950]:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - img "My Avatar"
+                      - generic [ref=f4e951]: Show me how Hannah Reyes' wallet share and net new assets have changed over the last 12 months.
+                  - listitem [ref=f4e963]:
+                    - generic [ref=f4e964]:
+                      - generic [ref=f4e969]:
+                        - generic:
+                          - generic:
+                            - img "Agentforce Avatar"
+                      - generic [ref=f4e1000]:
+                        - generic [ref=f4e1017]:
+                          - generic [ref=f4e1021]:
+                            - paragraph [ref=f4e1022]:
+                              - text: I wasn't able to find any advisor named
+                              - strong [ref=f4e1023]: Hannah Reyes
+                              - text: "in the data — that name doesn't appear to exist in the system. Would you like me to search for a different advisor instead? Here are the advisors currently available:"
+                            - heading "Available Advisors" [level=2] [ref=f4e1024]
+                            - list [ref=f4e1025]:
+                              - listitem [ref=f4e1026]:
+                                - strong [ref=f4e1027]: Chen
+                                - list [ref=f4e1028]:
+                                  - listitem [ref=f4e1029]: Lucia Chen
+                                  - listitem [ref=f4e1030]: Rachel Chen
+                              - listitem [ref=f4e1031]:
+                                - strong [ref=f4e1032]: Delgado
+                                - list [ref=f4e1033]:
+                                  - listitem [ref=f4e1034]: Andrew Delgado
+                                  - listitem [ref=f4e1035]: Marcus Delgado
+                              - listitem [ref=f4e1036]:
+                                - strong [ref=f4e1037]: Sinclair
+                                - list [ref=f4e1038]:
+                                  - listitem [ref=f4e1039]: Natalie Sinclair
+                                  - listitem [ref=f4e1040]: Victor Sinclair
+                              - listitem [ref=f4e1041]:
+                                - strong [ref=f4e1042]: Other Advisors
+                                - list [ref=f4e1043]:
+                                  - listitem [ref=f4e1044]: Daniel Holloway
+                                  - listitem [ref=f4e1045]: Julia Harper
+                                  - listitem [ref=f4e1046]: Megan Kowalski
+                                  - listitem [ref=f4e1047]: Natalie Thompson
+                                  - listitem [ref=f4e1048]: Vanessa Fischer
+                                  - listitem [ref=f4e1049]: William Vance Just let me know which advisor you'd like to look into, and I'll pull up their wallet share and net new assets trend right away!
+                          - button "Sources" [ref=f4e1052] [cursor=pointer]:
+                            - generic "Expandable Section" [ref=f4e1059]: Sources
+                        - generic [ref=f4e1063]:
+                          - radiogroup "Give Feedback..." [ref=f4e1064]:
+                            - radio "Like" [ref=f4e1070]
+                            - generic [ref=f4e1071]:
+                              - radio "Dislike" [ref=f4e1076]
+                              - generic: Inaccurate
+                              - generic: Incomplete
+                              - generic: Biased, toxic, or harmful
+                              - generic: Inappropriate tone or style
+                              - generic: Other
+                              - generic:
+                                - generic: Cancel
+                                - generic: Submit
+                          - radio "Copy" [ref=f4e1082]
+                  - listitem [ref=f4e1083]:
+                    - generic [ref=f4e1084]:
+                      - generic [ref=f4e1089]:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - img "My Avatar"
+                      - generic [ref=f4e1090]: Show me the monthly wallet share and net new assets for the client Hannah Reyes over the last 12 months.
+                  - listitem [ref=f4e1102]:
+                    - generic [ref=f4e1103]:
+                      - generic [ref=f4e1108]:
+                        - generic:
+                          - generic:
+                            - img "Agentforce Avatar"
+                      - generic [ref=f4e1136]:
+                        - generic [ref=f4e1153]:
+                          - generic [ref=f4e1154]:
+                            - generic [ref=f4e1157]:
+                              - paragraph [ref=f4e1158]: Here's Hannah Reyes' monthly wallet share and net new assets over the last 12 completed fiscal months.
+                              - heading "Key Observations" [level=2] [ref=f4e1159]
+                              - paragraph [ref=f4e1160]:
+                                - strong [ref=f4e1161]: Wallet Share — Declining Trend
+                              - list [ref=f4e1162]:
+                                - listitem [ref=f4e1163]:
+                                  - text: Held steady at
+                                  - strong [ref=f4e1164]: 45%
+                                  - text: from November 2025 through May 2026
+                                - listitem [ref=f4e1165]:
+                                  - text: Has been sliding since June 2026, dropping to
+                                  - strong [ref=f4e1166]: ~37%
+                                  - text: by October 2026
+                                - listitem [ref=f4e1167]:
+                                  - text: Still above the 30% threshold that signals a weak relationship, but the downward trajectory warrants attention
+                                  - strong [ref=f4e1168]: Net New Assets — Turning Negative
+                                - listitem [ref=f4e1169]:
+                                  - text: Strong inflows through mid-2026, peaking at
+                                  - strong [ref=f4e1170]: $71.9K
+                                  - text: in May 2026
+                                - listitem [ref=f4e1171]:
+                                  - text: Turned negative in
+                                  - strong [ref=f4e1172]: August 2026
+                                  - text: (–$7.4K) and continued declining, reaching
+                                  - strong [ref=f4e1173]: –$40.8K
+                                  - text: by October 2026
+                                - listitem [ref=f4e1174]: This reversal suggests Hannah is actively reducing her holdings at Acme Financial
+                              - heading "What This Means" [level=2] [ref=f4e1175]
+                              - paragraph [ref=f4e1176]: The combination of a shrinking wallet share and negative net new assets over the last few months is a meaningful signal — Hannah may be moving assets to a competing institution. This could be a good time for her advisor to schedule a proactive check-in.
+                              - blockquote [ref=f4e1177]:
+                                - paragraph [ref=f4e1178]:
+                                  - emphasis [ref=f4e1179]: "Note: Wallet share is shown as a monthly average; net new assets reflects the monthly sum of inflows minus outflows, covering the last 12 completed fiscal months."
+                            - generic [ref=f4e1180]:
+                              - generic "Net New Assets and Wallet Share for Hannah Reyes" [ref=f4e1182]
+                              - group "Chart or table view" [ref=f4e1183]:
+                                - generic [ref=f4e1185]:
+                                  - radio "Chart" [checked] [ref=f4e1186]
+                                  - generic [ref=f4e1187] [cursor=pointer]: Chart
+                                - generic [ref=f4e1189]:
+                                  - radio "Table" [ref=f4e1190]
+                                  - generic [ref=f4e1191] [cursor=pointer]: Table
+                              - generic [ref=f4e1203]:
+                                - region
+                              - generic [ref=f4e1209]: Download as CSV
+                          - button "Sources" [ref=f4e1219] [cursor=pointer]:
+                            - generic "Expandable Section" [ref=f4e1226]: Sources
+                        - generic [ref=f4e1230]:
+                          - radiogroup "Give Feedback..." [ref=f4e1231]:
+                            - radio "Like" [ref=f4e1237]
+                            - generic [ref=f4e1238]:
+                              - radio "Dislike" [ref=f4e1243]
+                              - generic: Inaccurate
+                              - generic: Incomplete
+                              - generic: Biased, toxic, or harmful
+                              - generic: Inappropriate tone or style
+                              - generic: Other
+                              - generic:
+                                - generic: Cancel
+                                - generic: Submit
+                          - radio "Copy" [ref=f4e1249]
+                  - listitem [ref=f4e1253]:
+                    - generic [ref=f4e1254]:
+                      - generic [ref=f4e1259]:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - img "My Avatar"
+                      - generic [ref=f4e1260]: What is the asset allocation of the client Hannah Reyes by asset class, and how does her cash share compare with other High Net Worth clients?
+                  - listitem [ref=f4e1272]:
+                    - generic [ref=f4e1273]:
+                      - generic [ref=f4e1278]:
+                        - generic:
+                          - generic:
+                            - img "Agentforce Avatar"
+                      - generic [ref=f4e1308]:
+                        - generic [ref=f4e1325]:
+                          - generic [ref=f4e1326]:
+                            - generic [ref=f4e1329]:
+                              - paragraph [ref=f4e1330]: Here's how Hannah Reyes' portfolio is allocated across asset classes, and how her cash position compares to other High Net Worth clients.
+                              - 'heading "Hannah Reyes — Portfolio Allocation (Total: ~$2.1M)" [level=2] [ref=f4e1331]'
+                              - list [ref=f4e1332]:
+                                - listitem [ref=f4e1333]:
+                                  - strong [ref=f4e1334]: Fixed Income
+                                  - text: leads at
+                                  - strong [ref=f4e1335]: 32.46%
+                                  - text: — notably higher than the HNW peer average of 20.15%
+                                - listitem [ref=f4e1336]:
+                                  - strong [ref=f4e1337]: Cash
+                                  - text: sits at
+                                  - strong [ref=f4e1338]: 25.53%
+                                  - text: — meaningfully below the HNW peer average of
+                                  - strong [ref=f4e1339]: 33.47%
+                                - listitem [ref=f4e1340]:
+                                  - strong [ref=f4e1341]: Equities
+                                  - text: at
+                                  - strong [ref=f4e1342]: 23.07%
+                                  - text: — also below the peer average of 30.12%
+                                - listitem [ref=f4e1343]:
+                                  - strong [ref=f4e1344]: Funds & ETFs
+                                  - text: at
+                                  - strong [ref=f4e1345]: 10.39%
+                                  - text: and
+                                  - strong [ref=f4e1346]: Alternatives
+                                  - text: at
+                                  - strong [ref=f4e1347]: 8.55%
+                                  - text: are broadly in line with peers
+                              - heading "Cash Share Comparison" [level=2] [ref=f4e1348]
+                              - list [ref=f4e1349]:
+                                - listitem [ref=f4e1350]:
+                                  - text: Hannah's cash allocation (
+                                  - strong [ref=f4e1351]: 25.53%
+                                  - text: ) is roughly
+                                  - strong [ref=f4e1352]: 8 percentage points lower
+                                  - text: than the HNW peer average (
+                                  - strong [ref=f4e1353]: 33.47%
+                                  - text: ), suggesting she is more deployed into fixed income rather than holding liquidity
+                                - listitem [ref=f4e1354]:
+                                  - text: Her overweight to
+                                  - strong [ref=f4e1355]: Fixed Income
+                                  - text: (+12 pts vs. peers) and underweight to
+                                  - strong [ref=f4e1356]: Equities
+                                  - text: (-7 pts vs. peers) point to a more conservative, yield-oriented positioning relative to her segment
+                            - generic [ref=f4e1357]:
+                              - 'generic "Asset Allocation by Class: Hannah Reyes vs. HNW" [ref=f4e1359]'
+                              - group "Chart or table view" [ref=f4e1360]:
+                                - generic [ref=f4e1362]:
+                                  - radio "Chart" [checked] [ref=f4e1363]
+                                  - generic [ref=f4e1364] [cursor=pointer]: Chart
+                                - generic [ref=f4e1366]:
+                                  - radio "Table" [ref=f4e1367]
+                                  - generic [ref=f4e1368] [cursor=pointer]: Table
+                              - generic [ref=f4e1378]:
+                                - generic [ref=f4e1382]:
+                                  - region
+                                - generic [ref=f4e1388]:
+                                  - region
+                              - generic [ref=f4e1394]: Download as CSV
+                          - button "Sources" [ref=f4e1404] [cursor=pointer]:
+                            - generic "Expandable Section" [ref=f4e1411]: Sources
+                        - generic [ref=f4e1415]:
+                          - radiogroup "Give Feedback..." [ref=f4e1416]:
+                            - radio "Like" [ref=f4e1422]
+                            - generic [ref=f4e1423]:
+                              - radio "Dislike" [ref=f4e1428]
+                              - generic: Inaccurate
+                              - generic: Incomplete
+                              - generic: Biased, toxic, or harmful
+                              - generic: Inappropriate tone or style
+                              - generic: Other
+                              - generic:
+                                - generic: Cancel
+                                - generic: Submit
+                          - radio "Copy" [ref=f4e1434]
+            - generic [ref=f4e985]: Agentforce Avatar responded Putting your answer together now
+          - generic [ref=f4e825]:
+            - textbox "Chat message input, describe your task or ask a question" [active] [ref=f4e826]:
+              - /placeholder: Describe your task or ask a question…
+            - generic [ref=f4e827]:
+              - button "Send" [disabled]

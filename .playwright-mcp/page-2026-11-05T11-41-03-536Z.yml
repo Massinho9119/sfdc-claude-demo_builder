@@ -1,0 +1,208 @@
+- generic [active]:
+  - generic [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "Skip to Navigation" [ref=f3e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f3e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f3e6]:
+        - button "Search" [ref=f3e11]: Search...
+        - navigation "Global Header" [ref=f3e16]:
+          - list [ref=f3e19]:
+            - listitem [ref=f3e20]:
+              - group [ref=f3e21]:
+                - button "Add favorite" [ref=f3e23] [cursor=pointer]:
+                  - generic [ref=f3e24]:
+                    - tooltip "Add favorite"
+                - button [ref=f3e32] [cursor=pointer]:
+                  - generic [ref=f3e33]:
+                    - tooltip "Favorites list"
+            - listitem [ref=f3e40]:
+              - button "Global Actions" [ref=f3e42]
+            - listitem [ref=f3e49]:
+              - button [ref=f3e51] [cursor=pointer]:
+                - generic [ref=f3e52]:
+                  - tooltip "Salesforce Help"
+            - listitem [ref=f3e59]:
+              - button [ref=f3e65] [cursor=pointer]:
+                - generic [ref=f3e66]:
+                  - tooltip "Setup"
+            - listitem [ref=f3e73]:
+              - button [ref=f3e76] [cursor=pointer]:
+                - generic [ref=f3e77]:
+                  - tooltip "Notifications"
+            - listitem [ref=f3e86]:
+              - button [ref=f3e89] [cursor=pointer]:
+                - generic [ref=f3e90]:
+                  - tooltip "View profile"
+    - generic [ref=f3e94]:
+      - generic [ref=f3e97]:
+        - generic [ref=f3e99]:
+          - navigation "App" [ref=f3e100]:
+            - button "App Launcher" [ref=f3e102] [cursor=pointer]
+          - heading "Acme Wealth" [level=1] [ref=f3e114]
+        - navigation "Global" [ref=f3e118]:
+          - list [ref=f3e119]:
+            - listitem [ref=f3e120] [cursor=pointer]:
+              - link "Accounts" [ref=f3e121]:
+                - /url: /lightning/o/Account/home
+              - button "Accounts List" [ref=f3e126]
+            - listitem [ref=f3e134]:
+              - link "Financial Accounts" [ref=f3e135] [cursor=pointer]:
+                - /url: /lightning/o/acme_Financial_Account__c/home
+              - button "Financial Accounts List" [ref=f3e140] [cursor=pointer]
+            - listitem [ref=f3e148]:
+              - link "Financial Goals" [ref=f3e149] [cursor=pointer]:
+                - /url: /lightning/o/acme_Financial_Goal__c/home
+              - button "Financial Goals List" [ref=f3e154] [cursor=pointer]
+            - listitem [ref=f3e162]:
+              - link "Financial Holdings" [ref=f3e163] [cursor=pointer]:
+                - /url: /lightning/o/acme_Financial_Holding__c/home
+              - button "Financial Holdings List" [ref=f3e168] [cursor=pointer]
+            - listitem [ref=f3e176]:
+              - button "Show more navigation items" [ref=f3e178] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f3e179]: More
+            - listitem [ref=f3e187]:
+              - button "Edit nav items" [ref=f3e189] [cursor=pointer]
+      - main [ref=f3e196]:
+        - generic [ref=f3e215]:
+          - generic [ref=f3e222]:
+            - generic [ref=f3e223]:
+              - img "Hannah Reyes" [ref=f3e224]
+              - generic [ref=f3e225]:
+                - generic [ref=f3e226]: Hannah Reyes
+                - generic [ref=f3e227]: High Net Worth, Philadelphia, PA
+            - generic [ref=f3e228]:
+              - generic [ref=f3e229]:
+                - generic [ref=f3e236]: "Customer ID:"
+                - generic [ref=f3e237]: CLI0097
+              - generic [ref=f3e238]:
+                - generic [ref=f3e245]: "Email:"
+                - generic [ref=f3e246]: hannah.reyes@example.com
+              - generic [ref=f3e247]:
+                - generic [ref=f3e254]: "Phone:"
+                - generic [ref=f3e255]: (215) 555-6773
+              - generic [ref=f3e256]:
+                - generic [ref=f3e263]: "City:"
+                - generic [ref=f3e264]: Philadelphia
+            - generic [ref=f3e265]:
+              - generic [ref=f3e266]:
+                - generic [ref=f3e273]: "DOB:"
+                - generic [ref=f3e274]: Jan 1, 1973
+              - generic [ref=f3e275]:
+                - generic [ref=f3e282]: "Age:"
+                - generic [ref=f3e283]: "53"
+              - generic [ref=f3e284]:
+                - generic [ref=f3e291]: "Risk Profile:"
+                - generic [ref=f3e292]: Growth
+            - generic [ref=f3e293]:
+              - generic [ref=f3e294]:
+                - generic [ref=f3e301]: "Tier:"
+                - generic [ref=f3e302]: Gold
+              - generic [ref=f3e303]:
+                - generic [ref=f3e310]: "Segment:"
+                - generic [ref=f3e311]: High Net Worth
+              - generic [ref=f3e312]:
+                - generic [ref=f3e319]: "AUM:"
+                - generic [ref=f3e320]: $2.1M
+              - generic [ref=f3e321]:
+                - generic [ref=f3e329]: "Net Worth:"
+                - generic [ref=f3e330]: $6M
+            - generic [ref=f3e331]:
+              - generic [ref=f3e333]:
+                - generic [ref=f3e334]: Wallet Share
+                - generic [ref=f3e335]: 35%
+              - generic [ref=f3e339]:
+                - generic [ref=f3e340]: Churn Risk
+                - generic [ref=f3e341]: 94%
+              - generic [ref=f3e345]:
+                - generic [ref=f3e346]: Engagement Score
+                - generic [ref=f3e347]: 19%
+          - generic [ref=f3e352]:
+            - generic [ref=f3e355]:
+              - generic [ref=f3e362]:
+                - generic [ref=f3e363]:
+                  - generic [ref=f3e364]:
+                    - generic:
+                      - generic: Person Account
+                      - heading "Hannah Reyes" [level=1]
+                  - generic [ref=f3e375]:
+                    - button "Slack" [ref=f3e381] [cursor=pointer]
+                    - button "Follow" [ref=f3e386] [cursor=pointer]
+                  - generic [ref=f3e396]:
+                    - generic "Edit" [ref=f3e397]:
+                      - button "Edit" [ref=f3e402] [cursor=pointer]
+                    - generic "Change Owner" [ref=f3e403]:
+                      - button "Change Owner" [ref=f3e408] [cursor=pointer]
+                    - button "Show more actions" [ref=f3e410] [cursor=pointer]
+                - generic [ref=f3e416]:
+                  - generic [ref=f3e418]:
+                    - paragraph [ref=f3e419]: Title
+                    - paragraph
+                  - generic [ref=f3e421]:
+                    - button [ref=f3e422] [cursor=pointer]:
+                      - paragraph [ref=f3e423]: Phone (2)
+                    - list [ref=f3e431]:
+                      - paragraph [ref=f3e435]:
+                        - link [disabled] [ref=f3e439]:
+                          - generic "Click to dial disabled" [ref=f3e440]
+                          - text: (215) 555-6773
+              - generic [ref=f3e448]:
+                - heading "Tabs" [level=2] [ref=f3e449]
+                - tablist "Tabs" [ref=f3e451]:
+                  - tab "Overview" [selected] [ref=f3e452] [cursor=pointer]
+                  - tab "Details" [ref=f3e453] [cursor=pointer]
+                - tabpanel "Overview" [ref=f3e456]:
+                  - generic [ref=f3e457]:
+                    - article "Financial Accounts" [ref=f3e461]:
+                      - generic [ref=f3e467]:
+                        - heading [level=2] [ref=f3e478]:
+                          - link "Financial Accounts" [ref=f3e479] [cursor=pointer]:
+                            - /url: /lightning/cmp/force__dynamicRelatedListViewAll?force__flexipageId=acme_Client_Account_Page&force__cmpId=lst_dynamicRelatedList1&force__recordId=001gK00001iivThQAI
+                        - generic [ref=f3e484]:
+                          - article [ref=f3e488]
+                          - generic [ref=f3e490]:
+                            - status
+                    - article "Financial Goals" [ref=f3e496]:
+                      - generic [ref=f3e502]:
+                        - heading [level=2] [ref=f3e513]:
+                          - link "Financial Goals" [ref=f3e514] [cursor=pointer]:
+                            - /url: /lightning/cmp/force__dynamicRelatedListViewAll?force__flexipageId=acme_Client_Account_Page&force__cmpId=lst_dynamicRelatedList2&force__recordId=001gK00001iivThQAI
+                        - generic [ref=f3e519]:
+                          - article [ref=f3e523]
+                          - generic [ref=f3e525]:
+                            - status
+            - generic [ref=f3e535]:
+              - heading "Activity Publisher" [level=2] [ref=f3e536]
+              - group [ref=f3e538]:
+                - generic [ref=f3e540]:
+                  - button "Email" [ref=f3e541] [cursor=pointer]
+                  - button "More Email Actions" [ref=f3e550] [cursor=pointer]
+              - heading "Activity Timeline" [level=2] [ref=f3e556]
+              - generic [ref=f3e558]:
+                - link "Skip to the bottom of the activity timeline" [ref=f3e559] [cursor=pointer]:
+                  - /url: javascript:void(0);
+                - generic [ref=f3e561]:
+                  - generic [ref=f3e562]: "Filters: All time • All activities • All types"
+                  - button "Timeline Settings" [ref=f3e564] [cursor=pointer]
+                - generic [ref=f3e572]:
+                  - button "Refresh" [ref=f3e573] [cursor=pointer]
+                  - text: •
+                  - button "Expand All. Show details for activities in the timeline." [ref=f3e574] [cursor=pointer]: Expand All
+                  - text: •
+                  - button "View All" [ref=f3e575] [cursor=pointer]
+                - generic [ref=f3e577]:
+                  - heading [level=3] [ref=f3e578]:
+                    - button "Upcoming & Overdue" [expanded] [ref=f3e579] [cursor=pointer]
+                  - generic [ref=f3e584]:
+                    - generic:
+                      - list
+                    - generic [ref=f3e585]: No activities to show. Get started by sending an email, scheduling a task, and more.
+                - status [ref=f3e588]:
+                  - generic [ref=f3e589]: information
+                  - paragraph [ref=f3e599]: To change what's shown, try changing your filters.
+                - button "Show All Activities" [ref=f3e601] [cursor=pointer]
+                - link "Skip to the top of the activity timeline" [ref=f3e602] [cursor=pointer]:
+                  - /url: javascript:void(0);
+  - generic:
+    - status

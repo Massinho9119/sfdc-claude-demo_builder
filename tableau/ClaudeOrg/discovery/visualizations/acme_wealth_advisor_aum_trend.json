@@ -1,0 +1,307 @@
+{
+  "createdBy": {
+    "id": "005gK00008D2WygQAF",
+    "name": "Massimiliano Palmioli"
+  },
+  "createdDate": "2026-10-16T08:48:30.000Z",
+  "dataSource": {
+    "id": "2SMgK000001exOzWAI",
+    "label": "Acme Financial — Wealth Advisor",
+    "name": "acme_wealth_advisor",
+    "type": "SemanticModel",
+    "url": "/services/data/v67.0/ssot/semantic/models/acme_wealth_advisor"
+  },
+  "description": "Auto-generated: AUM Trend",
+  "fields": {
+    "F1": {
+      "displayCategory": "Continuous",
+      "fieldName": "Total_AUM_clc",
+      "function": "Sum",
+      "id": "1HbgK000000hMIDSA2",
+      "label": "Total AUM",
+      "role": "Measure",
+      "type": "Field"
+    },
+    "F2": {
+      "displayCategory": "Continuous",
+      "fieldName": "Activity_Date_clc",
+      "id": "1HbgK000000hMIESA2",
+      "label": "Month",
+      "role": "Dimension",
+      "type": "Field"
+    }
+  },
+  "id": "1AKgK00000GlidtWAB",
+  "interactions": [],
+  "label": "AUM Trend",
+  "lastModifiedBy": {
+    "id": "005gK00008D2WygQAF",
+    "name": "Massimiliano Palmioli"
+  },
+  "lastModifiedDate": "2026-10-16T08:48:30.000Z",
+  "name": "acme_wealth_advisor_aum_trend",
+  "permissions": {
+    "delete": true,
+    "edit": true,
+    "share": true,
+    "view": true
+  },
+  "sourceVersion": {
+    "major": 66,
+    "minor": 0
+  },
+  "view": {
+    "id": "1HagK000000ZcSDSA0",
+    "isOriginal": true,
+    "label": "AUM Trend View",
+    "name": "acme_wealth_advisor_aum_trend_AUM_Trend_View",
+    "viewSpecification": {
+      "sortOrders": {
+        "columns": [],
+        "fields": {},
+        "rows": []
+      }
+    }
+  },
+  "visualSpecification": {
+    "columns": [
+      "F2"
+    ],
+    "forecasts": {},
+    "layout": "Vizql",
+    "legends": {},
+    "marks": {
+      "fields": {},
+      "headers": {
+        "encodings": [],
+        "isAutomatic": true,
+        "stack": {
+          "isAutomatic": true,
+          "isStacked": false
+        },
+        "type": "Text"
+      },
+      "panes": {
+        "encodings": [],
+        "isAutomatic": false,
+        "stack": {
+          "isAutomatic": false,
+          "isStacked": false
+        },
+        "type": "Line"
+      }
+    },
+    "measureValues": [],
+    "referenceLines": {},
+    "rows": [
+      "F1"
+    ],
+    "style": {
+      "axis": {
+        "fields": {
+          "F1": {
+            "isVisible": true,
+            "isZeroLineVisible": true,
+            "range": {
+              "includeZero": true,
+              "type": "Auto"
+            },
+            "scale": {
+              "format": {
+                "numberFormatInfo": {
+                  "decimalPlaces": 0,
+                  "displayUnits": "Auto",
+                  "includeThousandSeparator": true,
+                  "negativeValuesFormat": "Auto",
+                  "prefix": "",
+                  "suffix": "",
+                  "type": "NumberShort"
+                }
+              }
+            },
+            "ticks": {
+              "majorTicks": {
+                "type": "Auto"
+              },
+              "minorTicks": {
+                "type": "Auto"
+              }
+            },
+            "titleText": "AUM"
+          },
+          "F2": {
+            "isVisible": true,
+            "isZeroLineVisible": false,
+            "range": {
+              "includeZero": false,
+              "type": "Auto"
+            },
+            "scale": {
+              "format": {
+                "dateTemplate": ""
+              }
+            },
+            "ticks": {
+              "majorTicks": {
+                "type": "Auto"
+              },
+              "minorTicks": {
+                "type": "Auto"
+              }
+            }
+          }
+        }
+      },
+      "encodings": {
+        "fields": {
+          "F1": {
+            "defaults": {
+              "format": {
+                "numberFormatInfo": {
+                  "decimalPlaces": 0,
+                  "displayUnits": "Auto",
+                  "includeThousandSeparator": true,
+                  "negativeValuesFormat": "Auto",
+                  "prefix": "",
+                  "suffix": "",
+                  "type": "Currency"
+                }
+              }
+            }
+          }
+        }
+      },
+      "fieldLabels": {
+        "columns": {
+          "showDividerLine": false,
+          "showLabels": true
+        },
+        "rows": {
+          "showDividerLine": false,
+          "showLabels": true
+        }
+      },
+      "fit": "Standard",
+      "fonts": {
+        "actionableHeaders": {
+          "color": "#0250D9",
+          "size": 13
+        },
+        "axisTickLabels": {
+          "color": "#2E2E2E",
+          "size": 13
+        },
+        "fieldLabels": {
+          "color": "#2E2E2E",
+          "size": 13
+        },
+        "headers": {
+          "color": "#2E2E2E",
+          "size": 13
+        },
+        "legendLabels": {
+          "color": "#2E2E2E",
+          "size": 13
+        },
+        "markLabels": {
+          "color": "#2E2E2E",
+          "size": 13
+        },
+        "marks": {
+          "color": "#2E2E2E",
+          "size": 13
+        }
+      },
+      "headers": {
+        "columns": {
+          "mergeRepeatedCells": true,
+          "showIndex": false
+        },
+        "fields": {},
+        "rows": {
+          "mergeRepeatedCells": true,
+          "showIndex": false
+        }
+      },
+      "lines": {
+        "axisLine": {
+          "color": "#C9C9C9"
+        },
+        "fieldLabelDividerLine": {
+          "color": "#C9C9C9"
+        },
+        "separatorLine": {
+          "color": "#C9C9C9"
+        },
+        "zeroLine": {
+          "color": "#C9C9C9"
+        }
+      },
+      "marks": {
+        "fields": {},
+        "headers": {
+          "color": {
+            "color": ""
+          },
+          "isAutomaticSize": true,
+          "label": {
+            "canOverlapLabels": false,
+            "marksToLabel": {
+              "type": "All"
+            },
+            "showMarkLabels": false
+          },
+          "range": {
+            "reverse": true
+          },
+          "size": {
+            "isAutomatic": true,
+            "type": "Pixel",
+            "value": 13
+          }
+        },
+        "panes": {
+          "color": {
+            "color": ""
+          },
+          "isAutomaticSize": false,
+          "isStackingAxisCentered": false,
+          "label": {
+            "canOverlapLabels": false,
+            "marksToLabel": {
+              "type": "All"
+            },
+            "showMarkLabels": false
+          },
+          "range": {
+            "reverse": false
+          },
+          "size": {
+            "isAutomatic": false,
+            "type": "Pixel",
+            "value": 4
+          }
+        }
+      },
+      "referenceLines": {},
+      "shading": {
+        "backgroundColor": "#FFFFFF",
+        "banding": {
+          "rows": {
+            "color": "#E5E5E5"
+          }
+        }
+      },
+      "showDataPlaceholder": false,
+      "title": {
+        "isVisible": true
+      }
+    }
+  },
+  "workspace": {
+    "id": "1DygK0000009K7ZSAU",
+    "label": "acme_wealth_advisor",
+    "name": "acme_wealth_advisor",
+    "url": "/services/data/v67.0/tableau/workspaces/acme_wealth_advisor"
+  }
+}

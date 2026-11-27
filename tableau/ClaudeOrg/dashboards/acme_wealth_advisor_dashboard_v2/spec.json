@@ -1,0 +1,131 @@
+{
+  "org": "ClaudeOrg",
+  "workspace": "acme_wealth_advisor",
+  "name": "acme_wealth_advisor_dashboard_v2",
+  "label": "Acme Financial — Wealth Advisory Overview v2",
+  "model": "acme_wealth_advisor",
+  "header": {
+    "logo": "TIL_Logo",
+    "title": "Acme Financial | Wealth Advisory",
+    "subtitle": [
+      {
+        "text": "Welcome, ",
+        "bold": false
+      },
+      {
+        "text": "Sarah Mitchell",
+        "bold": true,
+        "color": "#001e5b"
+      }
+    ]
+  },
+  "filters": [
+    {
+      "id": "date",
+      "field": "Client_Activity.Date1",
+      "label": "Date Range",
+      "dataType": "Date",
+      "initial": {
+        "operator": "CurrentYearToDate"
+      }
+    },
+    {
+      "field": "Client_Activity.Client_Tier",
+      "label": "Client Tier"
+    },
+    {
+      "field": "Advisors.Advisor_Name",
+      "label": "Advisor"
+    },
+    {
+      "field": "Clients.Client_Name",
+      "label": "Client"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Key Metrics",
+      "height": 12,
+      "items": [
+        {
+          "metric": "total_aum_mtc",
+          "show": {
+            "chart": true,
+            "insights": false,
+            "goals": false
+          }
+        },
+        {
+          "metric": "net_new_assets_mtc",
+          "show": {
+            "chart": true,
+            "insights": false,
+            "goals": true
+          }
+        },
+        {
+          "metric": "churn_rate_mtc",
+          "show": {
+            "chart": true,
+            "insights": false,
+            "goals": true
+          }
+        },
+        {
+          "metric": "wallet_share_mtc",
+          "show": {
+            "chart": true,
+            "insights": false,
+            "goals": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Explore — click a mark to filter the dashboard",
+      "height": 16,
+      "items": [
+        {
+          "visualization": "acme_wealth_advisor_aum_trend",
+          "title": "AUM Trend"
+        },
+        {
+          "visualization": "acme_wealth_advisor_churn_segment",
+          "title": "Churn Rate by Segment"
+        },
+        {
+          "visualization": "acme_wealth_advisor_aum_region",
+          "title": "AUM by Region"
+        }
+      ]
+    },
+    {
+      "title": "Client Action List",
+      "hint": "Click a client name to open the CRM record, or select one or more clients and press the button to create a follow-up task",
+      "height": 15,
+      "buttons": [
+        {
+          "text": "Create Follow-up Task",
+          "flow": "Create_Client_Follow_Up_Task",
+          "inputs": {
+            "clientRecordId": {
+              "selectionOf": "clients",
+              "field": "Clients.Client_Record_Id"
+            },
+            "clientName": {
+              "selectionOf": "clients",
+              "field": "Clients.Client_Name"
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "clients",
+          "visualization": "acme_wealth_advisor_client_table",
+          "selectionFiltersOthers": false
+        }
+      ]
+    }
+  ]
+}

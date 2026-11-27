@@ -1,0 +1,50 @@
+[
+  {
+    "assetsCount": 6,
+    "createdBy": {
+      "id": "005gK00008D2WygQAF",
+      "name": "Massimiliano Palmioli"
+    },
+    "createdDate": "2026-10-16T08:47:08.000Z",
+    "description": "Demo workspace for Acme Financial Wealth Advisor.",
+    "id": "1DygK0000009K7ZSAU",
+    "label": "acme_wealth_advisor",
+    "lastModifiedBy": {
+      "id": "005gK00008D2WygQAF",
+      "name": "Massimiliano Palmioli"
+    },
+    "lastModifiedDate": "2026-10-16T08:48:46.000Z",
+    "name": "acme_wealth_advisor",
+    "permissions": {
+      "delete": true,
+      "edit": true,
+      "share": true,
+      "view": true
+    },
+    "url": "/services/data/v67.0/tableau/workspaces/acme_wealth_advisor"
+  },
+  {
+    "assetsCount": 6,
+    "createdBy": {
+      "id": "005gK00008D2WygQAF",
+      "name": "Massimiliano Palmioli"
+    },
+    "createdDate": "2026-10-15T14:54:37.000Z",
+    "description": "Demo workspace for Everlane Home &amp; Lifestyle Regional Retail Director.",
+    "id": "1DygK0000009JZhSAM",
+    "label": "everlane_regional_retail_director",
+    "lastModifiedBy": {
+      "id": "005gK00008D2WygQAF",
+      "name": "Massimiliano Palmioli"
+    },
+    "lastModifiedDate": "2026-10-15T14:55:23.000Z",
+    "name": "everlane_regional_retail_director",
+    "permissions": {
+      "delete": true,
+      "edit": true,
+      "share": true,
+      "view": true
+    },
+    "url": "/services/data/v67.0/tableau/workspaces/everlane_regional_retail_director"
+  }
+]

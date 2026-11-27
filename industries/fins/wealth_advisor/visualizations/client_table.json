@@ -1,0 +1,618 @@
+{
+ "dataSource": {
+  "name": "{{model}}",
+  "type": "SemanticModel"
+ },
+ "fields": {
+  "F1": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:clients.client_name}}",
+   "label": "Client",
+   "objectName": "{{sdo:clients}}",
+   "role": "Dimension",
+   "type": "Field"
+  },
+  "F2": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:clients.segment}}",
+   "label": "Segment",
+   "objectName": "{{sdo:clients}}",
+   "role": "Dimension",
+   "type": "Field"
+  },
+  "F3": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:clients.tier}}",
+   "label": "Tier",
+   "objectName": "{{sdo:clients}}",
+   "role": "Dimension",
+   "type": "Field"
+  },
+  "F4": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:advisors.advisor_name}}",
+   "label": "Advisor",
+   "objectName": "{{sdo:advisors}}",
+   "role": "Dimension",
+   "type": "Field"
+  },
+  "F5": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:clients.region}}",
+   "label": "Region",
+   "objectName": "{{sdo:clients}}",
+   "role": "Dimension",
+   "type": "Field"
+  },
+  "F6": {
+   "displayCategory": "Discrete",
+   "fieldName": "Total_AUM_clc",
+   "function": "Sum",
+   "label": "AUM",
+   "role": "Measure",
+   "type": "Field"
+  },
+  "F7": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:fact.net_new_assets}}",
+   "function": "Sum",
+   "label": "Net New Assets",
+   "objectName": "{{sdo:fact}}",
+   "role": "Measure",
+   "type": "Field"
+  },
+  "F9": {
+   "displayCategory": "Discrete",
+   "fieldName": "{{fld:clients.@record_id}}",
+   "label": "CRM Id",
+   "objectName": "{{sdo:clients}}",
+   "role": "Dimension",
+   "type": "Field"
+  }
+ },
+ "interactions": [
+  {
+   "actionType": "navigate",
+   "eventType": "click",
+   "parameters": {
+    "destination": {
+     "target": "{\"url\":[\"{{record_url:clients}}\",{\"field\":{\"type\":\"Field\",\"displayCategory\":\"Discrete\",\"role\":\"Dimension\",\"objectName\":\"{{sdo:clients}}\",\"fieldName\":\"{{fld:clients.@record_id}}\",\"disambiguationIndex\":0},\"sourceType\":\"selection\",\"source\":\"default\"},\"/view\"]}",
+     "type": "url"
+    },
+    "field": "{\"type\":\"Field\",\"displayCategory\":\"Discrete\",\"role\":\"Dimension\",\"objectName\":\"{{sdo:clients}}\",\"fieldName\":\"{{fld:clients.client_name}}\",\"disambiguationIndex\":0}",
+    "label": "Open client in CRM"
+   }
+  }
+ ],
+ "label": "{{label}}",
+ "name": "{{name}}",
+ "view": {
+  "label": "{{label}} View",
+  "name": "{{name}}_default",
+  "viewSpecification": {
+   "filter": {
+    "filters": []
+   },
+   "sortOrders": {
+    "columns": [],
+    "fields": {},
+    "rows": []
+   }
+  }
+ },
+ "visualSpecification": {
+  "groups": [],
+  "layout": "Table",
+  "legends": {},
+  "marks": {
+   "fields": {
+    "F6": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F7": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F9": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F1": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F2": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F3": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F4": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    },
+    "F5": {
+     "encodings": [],
+     "isAutomatic": false,
+     "stack": {
+      "isAutomatic": true,
+      "isStacked": false
+     },
+     "type": "Text"
+    }
+   },
+   "headers": {
+    "encodings": [],
+    "isAutomatic": false,
+    "stack": {
+     "isAutomatic": true,
+     "isStacked": false
+    },
+    "type": "Text"
+   },
+   "panes": {
+    "encodings": [],
+    "isAutomatic": false,
+    "stack": {
+     "isAutomatic": true,
+     "isStacked": false
+    },
+    "type": "Text"
+   }
+  },
+  "rows": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F9"
+  ],
+  "style": {
+   "encodings": {
+    "fields": {
+     "F6": {
+      "defaults": {
+       "format": {
+        "numberFormatInfo": {
+         "decimalPlaces": 0,
+         "displayUnits": "Auto",
+         "includeThousandSeparator": true,
+         "negativeValuesFormat": "Auto",
+         "prefix": "",
+         "suffix": "",
+         "type": "Currency"
+        }
+       }
+      }
+     },
+     "F7": {
+      "defaults": {
+       "format": {
+        "numberFormatInfo": {
+         "decimalPlaces": 0,
+         "displayUnits": "Auto",
+         "includeThousandSeparator": true,
+         "negativeValuesFormat": "Auto",
+         "prefix": "",
+         "suffix": "",
+         "type": "Currency"
+        }
+       }
+      }
+     }
+    }
+   },
+   "fieldLabels": {
+    "columns": {
+     "backgroundColor": "#002775",
+     "showDividerLine": false,
+     "showLabels": true
+    },
+    "groups": {
+     "backgroundColor": "#E5E5E5",
+     "showDividerLine": true,
+     "showLabels": true
+    },
+    "rows": {
+     "backgroundColor": "#002775",
+     "showDividerLine": true,
+     "showLabels": true
+    }
+   },
+   "fit": "RowHeadersWidth",
+   "fonts": {
+    "actionableHeaders": {
+     "color": "#0250D9",
+     "size": 13
+    },
+    "axisTickLabels": {
+     "color": "#2E2E2E",
+     "size": 13
+    },
+    "fieldLabels": {
+     "color": "#FFFFFF",
+     "size": 13
+    },
+    "headers": {
+     "color": "#2E2E2E",
+     "size": 13
+    },
+    "legendLabels": {
+     "color": "#2E2E2E",
+     "size": 13
+    },
+    "markLabels": {
+     "color": "#2E2E2E",
+     "size": 13
+    },
+    "marks": {
+     "color": "#2E2E2E",
+     "size": 13
+    }
+   },
+   "headers": {
+    "columns": {
+     "mergeRepeatedCells": false,
+     "showIndex": false,
+     "sizing": {
+      "fieldHeight": {}
+     }
+    },
+    "fields": {
+     "F6": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F7": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F9": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F1": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F2": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F3": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F4": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     },
+     "F5": {
+      "hiddenValues": [],
+      "isVisible": true,
+      "showMissingValues": false,
+      "textDirection": "Horizontal"
+     }
+    },
+    "groups": {
+     "mergeRepeatedCells": true,
+     "sizing": {
+      "fieldWidth": {},
+      "height": 0,
+      "indexWidth": 0
+     }
+    },
+    "rows": {
+     "mergeRepeatedCells": false,
+     "showIndex": false,
+     "sizing": {
+      "fieldWidth": {}
+     }
+    }
+   },
+   "lines": {
+    "axisLine": {
+     "color": "#D8DDE6"
+    },
+    "fieldLabelDividerLine": {
+     "color": "#D8DDE6"
+    },
+    "separatorLine": {
+     "color": "#D8DDE6"
+    },
+    "zeroLine": {
+     "color": "#D8DDE6"
+    }
+   },
+   "marks": {
+    "fields": {
+     "F6": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F7": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F8": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F12": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F1": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F2": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F3": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     },
+     "F5": {
+      "color": {
+       "color": "#2E2E2E"
+      },
+      "isAutomaticSize": true,
+      "label": {
+       "canOverlapLabels": false,
+       "marksToLabel": {
+        "type": "All"
+       },
+       "showMarkLabels": false,
+       "textDirection": "Horizontal"
+      },
+      "range": {
+       "reverse": true
+      },
+      "size": {
+       "isAutomatic": true,
+       "type": "Pixel",
+       "value": 13
+      }
+     }
+    },
+    "headers": {
+     "color": {
+      "color": "#444444"
+     },
+     "isAutomaticSize": true,
+     "label": {
+      "canOverlapLabels": false,
+      "marksToLabel": {
+       "type": "All"
+      },
+      "showMarkLabels": true,
+      "textDirection": "Horizontal"
+     },
+     "range": {
+      "reverse": true
+     },
+     "size": {
+      "isAutomatic": true,
+      "type": "Pixel",
+      "value": 14
+     }
+    },
+    "panes": {
+     "color": {
+      "color": ""
+     },
+     "isAutomaticSize": true,
+     "label": {
+      "canOverlapLabels": false,
+      "marksToLabel": {
+       "type": "All"
+      },
+      "showMarkLabels": true,
+      "textDirection": "Horizontal"
+     },
+     "range": {
+      "reverse": true
+     },
+     "size": {
+      "isAutomatic": true,
+      "type": "Pixel",
+      "value": 14
+     }
+    }
+   },
+   "shading": {
+    "backgroundColor": "#FFFFFF",
+    "banding": {}
+   },
+   "title": {
+    "isVisible": true
+   }
+  }
+ },
+ "workspace": {
+  "name": "{{workspace}}"
+ }
+}

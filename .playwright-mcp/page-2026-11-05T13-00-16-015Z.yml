@@ -1,0 +1,172 @@
+- generic [ref=f5e12]:
+  - link "Skip to main content" [ref=f5e13] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f5e14]:
+    - generic [ref=f5e15]:
+      - navigation "App Launcher" [ref=f5e16]:
+        - button "App Launcher" [ref=f5e18] [cursor=pointer]
+      - generic [ref=f5e32]:
+        - tablist [ref=f5e33]:
+          - tab [ref=f5e35]:
+            - generic "home" [ref=f5e37]
+        - tablist "acme_wealth_advisor" [ref=f5e43]:
+          - generic [ref=f5e44]:
+            - listitem [ref=f5e45]:
+              - generic "acme_wealth_advisor" [ref=f5e47]
+            - button "See assets" [ref=f5e49] [cursor=pointer]
+          - tab "Acme Financial — Wealth Advisory Overview v2, Dashboard" [ref=f5e55]:
+            - listitem [ref=f5e57]:
+              - generic "dashboard" [ref=f5e59]
+          - tab "Acme Financial — Wealth Advisory Overview, Dashboard" [ref=f5e65]:
+            - listitem [ref=f5e67]:
+              - generic "dashboard" [ref=f5e69]
+        - button "More" [ref=f5e76] [cursor=pointer]
+      - list [ref=f5e83]:
+        - listitem [ref=f5e84]:
+          - button "Agentforce" [ref=f5e86] [cursor=pointer]
+        - listitem [ref=f5e92]:
+          - button "Guidance Center" [ref=f5e94] [cursor=pointer]
+        - listitem [ref=f5e99]:
+          - button "Help" [ref=f5e101] [cursor=pointer]
+        - listitem [ref=f5e106]:
+          - button [ref=f5e113] [cursor=pointer]:
+            - tooltip "Setup" [ref=f5e121]
+        - listitem [ref=f5e122]:
+          - button [ref=f5e126] [cursor=pointer]:
+            - tooltip "Notifications" [ref=f5e135]
+        - listitem
+        - listitem [ref=f5e137]:
+          - button [ref=f5e140] [cursor=pointer]:
+            - img "Massimiliano Palmioli" [ref=f5e156]
+  - main [ref=f5e169]:
+    - region [ref=f5e171]:
+      - generic [ref=f5e183]:
+        - generic [ref=f5e191]:
+          - heading "acme_wealth_advisor_fsc" [level=1] [ref=f5e197]
+          - generic [ref=f5e198]:
+            - status
+            - generic [ref=f5e203]:
+              - generic [ref=f5e205]:
+                - generic [ref=f5e209]:
+                  - button "Share" [ref=f5e211] [cursor=pointer]
+                  - generic [ref=f5e212]: Clicking this will open a modal to select users
+                - button "Add Add Asset" [ref=f5e217] [cursor=pointer]:
+                  - text: Add
+                  - generic [ref=f5e222]: Add Asset
+              - button "More Actions" [ref=f5e225] [cursor=pointer]
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - status
+        - generic [ref=f5e235]:
+          - generic [ref=f5e239]:
+            - heading "7 Assets" [level=2] [ref=f5e243]
+            - generic [ref=f5e249]:
+              - generic [ref=f5e251]:
+                - generic [ref=f5e256]:
+                  - generic: Last Modified By Filter
+                  - combobox "Last Modified By Filter" [ref=f5e262] [cursor=pointer]:
+                    - generic [ref=f5e263]: All users
+                  - status
+                - generic [ref=f5e276]:
+                  - generic [ref=f5e277]: Search
+                  - searchbox "Search" [ref=f5e279]
+                - 'button "Sort by: Modified (newest)" [ref=f5e287] [cursor=pointer]'
+                - button "Refresh list" [ref=f5e298] [cursor=pointer]
+              - group [ref=f5e310]:
+                - generic [ref=f5e312]:
+                  - button "Card View" [ref=f5e314] [cursor=pointer]
+                  - button "List View" [ref=f5e321] [cursor=pointer]
+          - generic [ref=f5e328]:
+            - generic [ref=f5e333]:
+              - generic [ref=f5e334]: Dashboards(1)
+              - article "Dashboard Acme Financial — Wealth Advisory (FSC) Modified Oct 30, 2026" [ref=f5e345]:
+                - generic [ref=f5e347]:
+                  - generic "Dashboard" [ref=f5e352]
+                  - generic [ref=f5e362]:
+                    - link "Acme Financial — Wealth Advisory (FSC)" [ref=f5e371] [cursor=pointer]:
+                      - /url: /tableau/dashboard/acme_wealth_advisor_fsc_dashboard/edit
+                    - generic [ref=f5e374]:
+                      - text: Modified
+                      - generic [ref=f5e375]: Oct 30, 2026
+                  - button "Show menu" [ref=f5e380] [cursor=pointer]
+                - img "Massimiliano Palmioli" [ref=f5e401]
+            - generic [ref=f5e408]:
+              - generic [ref=f5e409]: Visualizations(5)
+              - generic [ref=f5e416]:
+                - article "Visualization Client Action List Modified Oct 30, 2026" [ref=f5e420]:
+                  - generic [ref=f5e422]:
+                    - generic "Visualization" [ref=f5e427]
+                    - generic [ref=f5e437]:
+                      - link "Client Action List" [ref=f5e446] [cursor=pointer]:
+                        - /url: /tableau/visualization/acme_wealth_advisor_fsc_client_table/edit
+                      - generic [ref=f5e449]:
+                        - text: Modified
+                        - generic [ref=f5e450]: Oct 30, 2026
+                    - button "Show menu" [ref=f5e455] [cursor=pointer]
+                  - img "Massimiliano Palmioli" [ref=f5e476]
+                - article "Visualization Balance by Account Type Modified Oct 30, 2026" [ref=f5e480]:
+                  - generic [ref=f5e482]:
+                    - generic "Visualization" [ref=f5e487]
+                    - generic [ref=f5e497]:
+                      - link "Balance by Account Type" [ref=f5e506] [cursor=pointer]:
+                        - /url: /tableau/visualization/acme_wealth_advisor_fsc_balance_by_type/edit
+                      - generic [ref=f5e509]:
+                        - text: Modified
+                        - generic [ref=f5e510]: Oct 30, 2026
+                    - button "Show menu" [ref=f5e515] [cursor=pointer]
+                  - img "Massimiliano Palmioli" [ref=f5e536]
+                - article "Visualization AUM by Region Modified Oct 30, 2026" [ref=f5e540]:
+                  - generic [ref=f5e542]:
+                    - generic "Visualization" [ref=f5e547]
+                    - generic [ref=f5e557]:
+                      - link "AUM by Region" [ref=f5e566] [cursor=pointer]:
+                        - /url: /tableau/visualization/acme_wealth_advisor_fsc_aum_region/edit
+                      - generic [ref=f5e569]:
+                        - text: Modified
+                        - generic [ref=f5e570]: Oct 30, 2026
+                    - button "Show menu" [ref=f5e575] [cursor=pointer]
+                  - img "Massimiliano Palmioli" [ref=f5e596]
+                - article "Visualization Churn Rate by Segment Modified Oct 30, 2026" [ref=f5e600]:
+                  - generic [ref=f5e602]:
+                    - generic "Visualization" [ref=f5e607]
+                    - generic [ref=f5e617]:
+                      - link "Churn Rate by Segment" [ref=f5e626] [cursor=pointer]:
+                        - /url: /tableau/visualization/acme_wealth_advisor_fsc_churn_segment/edit
+                      - generic [ref=f5e629]:
+                        - text: Modified
+                        - generic [ref=f5e630]: Oct 30, 2026
+                    - button "Show menu" [ref=f5e635] [cursor=pointer]
+                  - img "Massimiliano Palmioli" [ref=f5e656]
+                - article "Visualization AUM Trend Modified Oct 30, 2026" [ref=f5e660]:
+                  - generic [ref=f5e662]:
+                    - generic "Visualization" [ref=f5e667]
+                    - generic [ref=f5e677]:
+                      - link "AUM Trend" [ref=f5e686] [cursor=pointer]:
+                        - /url: /tableau/visualization/acme_wealth_advisor_fsc_aum_trend/edit
+                      - generic [ref=f5e689]:
+                        - text: Modified
+                        - generic [ref=f5e690]: Oct 30, 2026
+                    - button "Show menu" [ref=f5e695] [cursor=pointer]
+                  - img "Massimiliano Palmioli" [ref=f5e716]
+            - generic [ref=f5e723]:
+              - generic [ref=f5e724]: Semantic Models(1)
+              - article "Semantic Model Acme Financial — Wealth Advisor FSC Modified Oct 30, 2026" [ref=f5e735]:
+                - generic [ref=f5e737]:
+                  - generic "Semantic Model" [ref=f5e742]
+                  - generic [ref=f5e752]:
+                    - link "Acme Financial — Wealth Advisor FSC" [ref=f5e761] [cursor=pointer]:
+                      - /url: /tableau/sdm/acme_wealth_advisor_fsc/view
+                    - generic [ref=f5e764]:
+                      - text: Modified
+                      - generic [ref=f5e765]: Oct 30, 2026
+                  - button "Show menu" [ref=f5e770] [cursor=pointer]
+                - generic [ref=f5e777]:
+                  - button "Referenced asset" [ref=f5e788] [cursor=pointer]
+                  - img "Massimiliano Palmioli" [ref=f5e806]
+            - generic [ref=f5e809]: Data Transforms(0)
+            - generic [ref=f5e819]: Data Objects(0)
+            - generic [ref=f5e829]: Data Connections(0)

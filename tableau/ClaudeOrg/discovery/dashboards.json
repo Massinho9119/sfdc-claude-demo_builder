@@ -1,0 +1,23 @@
+[
+  {
+    "createdBy": {
+      "id": "005gK00008D2WygQAF",
+      "name": "Massimiliano Palmioli"
+    },
+    "createdDate": "2026-10-16T08:48:44.000Z",
+    "customViews": [],
+    "description": "Auto-generated dashboard for Acme Financial Wealth Advisor demo.",
+    "id": "0TrgK0000009EGfSAM",
+    "label": "Acme Financial — Wealth Advisory Overview",
+    "lastModifiedBy": {
+      "id": "005gK00008D2WygQAF",
+      "name": "Massimiliano Palmioli"
+    },
+    "lastModifiedDate": "2026-10-16T10:26:27.000Z",
+    "layouts": [],
+    "name": "acme_wealth_advisor_dashboard",
+    "url": "/services/data/v67.0/tableau/dashboards/acme_wealth_advisor_dashboard",
+    "widgets": {},
+    "workspaceIdOrApiName": "acme_wealth_advisor"
+  }
+]

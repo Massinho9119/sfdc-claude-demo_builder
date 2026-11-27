@@ -1,0 +1,20 @@
+
+  Demo: NorthStar Health Network — ED Operations   (workspace nshn_ed_operations)
+    Dashboard:        1
+    Visualizzazioni:  4
+    Semantic model:   sì
+    Workspace:        sì
+    Data stream+DLO:  demo_nshn_dim_hospital_crm, demo_nshn_fact_ed_activity_crm
+    Oggetti CRM:      mantenuti (riusati dalla prossima build; --purge-crm per eliminarli)
+  [16:41:22] ✅ Dashboard NorthStar Health Network — ED Operations: eliminata
+  [16:41:23] ✅ Visualizzazione ED Wait Time Trend: eliminata
+  [16:41:24] ✅ Visualizzazione Patient Satisfaction by Hospital: eliminata
+  [16:41:25] ✅ Visualizzazione Visit Volume by Day of Week: eliminata
+  [16:41:26] ✅ Visualizzazione Bed Turnover by Region: eliminata
+  [16:41:29] ✅ Semantic model: eliminato
+  [16:41:30] ✅ Workspace: eliminato
+  [16:41:32] ✅ Stream demo_nshn_dim_hospital_crm: eliminato con il DLO
+  [16:41:35] ✅ Stream demo_nshn_fact_ed_activity_crm: eliminato con il DLO
+  ⏳ Attendo l'eliminazione degli stream      ⏳ Attendo l'eliminazione degli stream      ⏳ Attendo l'eliminazione degli stream      [16:42:06] ✅ Eliminazione stream propagata
+
+  ✅ Teardown completato

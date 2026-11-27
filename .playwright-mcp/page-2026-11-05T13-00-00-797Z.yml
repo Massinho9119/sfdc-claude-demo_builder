@@ -1,0 +1,48 @@
+- generic [ref=f4e12]:
+  - link "Skip to main content" [ref=f4e13] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - navigation "App Launcher" [ref=f4e16]:
+        - button "App Launcher" [ref=f4e18] [cursor=pointer]
+      - generic [ref=f4e32]:
+        - tablist [ref=f4e33]:
+          - tab [ref=f4e35]:
+            - generic "home" [ref=f4e37]
+        - tablist "acme_wealth_advisor" [ref=f4e43]:
+          - generic [ref=f4e44]:
+            - listitem [ref=f4e45]:
+              - generic "acme_wealth_advisor" [ref=f4e47]
+            - button "See assets" [ref=f4e49] [cursor=pointer]
+          - tab "Acme Financial — Wealth Advisory Overview v2, Dashboard" [ref=f4e55]:
+            - listitem [ref=f4e57]:
+              - generic "dashboard" [ref=f4e59]
+          - tab "Acme Financial — Wealth Advisory Overview, Dashboard" [ref=f4e65]:
+            - listitem [ref=f4e67]:
+              - generic "dashboard" [ref=f4e69]
+        - tablist "acme_wealth_advisor_fsc" [ref=f4e75]:
+          - generic [ref=f4e76]:
+            - listitem [ref=f4e77]:
+              - generic "acme_wealth_advisor_fsc" [ref=f4e79]
+            - button "See assets" [ref=f4e81] [cursor=pointer]
+        - button "More" [ref=f4e88] [cursor=pointer]
+      - list [ref=f4e95]:
+        - listitem [ref=f4e96]:
+          - button "Guidance Center" [ref=f4e98] [cursor=pointer]
+        - listitem [ref=f4e103]:
+          - button "Help" [ref=f4e105] [cursor=pointer]
+        - listitem [ref=f4e110]:
+          - button [ref=f4e117] [cursor=pointer]:
+            - tooltip "Setup" [ref=f4e125]
+        - listitem [ref=f4e126]:
+          - button [ref=f4e130] [cursor=pointer]:
+            - tooltip "Notifications" [ref=f4e139]
+        - listitem
+        - listitem [ref=f4e141]:
+          - button [ref=f4e144] [cursor=pointer]:
+            - img "Massimiliano Palmioli" [ref=f4e160]
+  - main [ref=f4e173]:
+    - generic [ref=f4e177]:
+      - img [aria-hidden] [ref=f4e180]:
+        - figure [ref=f4e181]
+      - heading "The page you’re looking for doesn’t exist. Ask your Salesforce admin for help." [level=3] [ref=f4e192]

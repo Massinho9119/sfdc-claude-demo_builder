@@ -1,0 +1,457 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Acme Financial — Wealth Advisor in stile Financial Services Cloud
+# Oggetti custom che imitano FSC: Client (Person Account), Financial_Account,
+# Financial_Holding, Financial_Goal + storico mensile Client_Activity
+# Storia: churn dei clienti High Net Worth in aumento, conti chiusi, liquidità in crescita
+# Build:  python build_demo.py industries/fins/wealth_advisor_fsc --org <alias>
+# ─────────────────────────────────────────────────────────────────────────────
+
+demo:
+  company: Acme Financial
+  use_case: Wealth Advisor FSC
+  persona: Head of Wealth Advisory
+  industry: FINS
+  story: Client churn rising in high-value segment
+  slug: acme
+  history_months: 24
+  signal: {onset_months: -6, duration_months: 6}
+  seed: 42
+
+# ── Tabelle ──────────────────────────────────────────────────────────────────
+# Il primo campo di ogni tabella è la chiave primaria.
+tables:
+  fact:
+    object: Client_Activity
+    label: Client Activity
+    description: "Monthly client activity snapshot. One row per client per month. Tracks AUM balances, net new assets, revenue, wallet share, churn events and closed financial accounts."
+    fields:
+      record_id: {type: Text}
+      date:
+        type: Date
+        dimension: {label: Date, description: "First day of the reporting month."}
+      month_key: {type: Number}
+      year:
+        type: Number
+        dimension: {label: Year, description: "Calendar year."}
+      quarter:
+        type: Number
+        dimension: {label: Quarter, description: "Calendar quarter (1-4)."}
+      month_name:
+        type: Text
+        dimension: {label: Month Name, description: "Name of the month (e.g. January)."}
+      client_id:
+        type: Text
+        dimension: {label: Client ID, description: "Unique client identifier. Links to the client table.", visible: false}
+      advisor_id:
+        type: Text
+        dimension: {label: Advisor ID, description: "Unique advisor identifier. Links to the advisor table.", visible: false}
+      segment:
+        type: Text
+        dimension: {label: Client Segment, description: "Client wealth segment: Mass Affluent (under $1M), High Net Worth ($1M-$5M), or Ultra High Net Worth (over $5M)."}
+      tier:
+        type: Text
+        dimension: {label: Client Tier, description: "Service tier: Bronze, Silver, Gold, or Platinum. Reflects relationship depth and fee structure."}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region where the client relationship is managed."}
+      aum:
+        type: Number
+        measure: {label: AUM Balance, description: "Assets under management as of month-end. Point-in-time snapshot balance.", direction: Up}
+      net_new_assets:
+        type: Number
+        measure: {label: Net New Assets, description: "Net inflows (deposits minus withdrawals) for the month. Measures organic growth and client engagement.", direction: Up}
+      revenue:
+        type: Number
+        measure: {label: Monthly Revenue, description: "Fee revenue generated from this client in the given month. Calculated as AUM times fee rate.", direction: Up}
+      wallet_share:
+        type: Number
+        measure: {label: Wallet Share, description: "Percentage of the client total investable assets held at this firm. Stored as a decimal (0.45 = 45%). Higher values indicate stronger client relationships.", decimals: 4, direction: Up}
+      churn_flag:
+        type: Number
+        measure: {label: Churn Flag, description: "Binary indicator: 1 if the client churned this month, 0 otherwise. Use to calculate churn rate.", decimals: 4, direction: Down}
+      accounts_closed:
+        type: Number
+        measure: {label: Accounts Closed, description: "Number of financial accounts the client closed in the month. Rising closures signal clients moving assets to a competitor.", decimals: 0, direction: Down}
+
+  clients:
+    object: Client
+    # Clienti = Person Account standard dell'org (record etichettati TNB_Demo__c = workspace).
+    # I campi in crm_fields usano i campi standard; gli altri diventano Account.acme_<campo>__c
+    crm_object: PersonAccount
+    crm_fields:
+      client_name: Name          # calcolato da Nome + Cognome
+      first_name: FirstName
+      last_name: LastName
+      email: PersonEmail
+      phone: Phone
+      city: PersonMailingCity
+      state: PersonMailingState
+      birthdate: PersonBirthdate
+    label: Clients
+    label_singular: Client
+    description: "Client master table, stored as Salesforce person accounts. One row per client. Contains name, contact details, segment, tier, region, risk profile, advisor and current risk scores."
+    record_id: {label: CRM Id}   # Id del record CRM: link al cliente e pulsante "crea task" nella tabella
+    fields:
+      client_id:
+        type: Text
+        dimension: {label: Client ID, description: "Unique client identifier.", visible: false}
+      client_name:
+        type: Text
+        dimension: {label: Client Name, description: "Full name of the client. Use to identify specific clients in reports and insights.", sort: Ascending}
+      first_name: {type: Text}
+      last_name: {type: Text}
+      email: {type: Text}
+      phone: {type: Text}
+      city:
+        type: Text
+        dimension: {label: Client City, description: "City where the client lives."}
+      state: {type: Text}
+      birthdate: {type: Date}
+      current_aum: {type: Number}
+      wallet_share_now: {type: Number}
+      net_worth: {type: Number}
+      churn_risk_score:
+        type: Number
+        measure: {label: Churn Risk Score, description: "Current likelihood that the client leaves the firm, from 0 (loyal) to 100 (about to leave). High for clients who closed accounts or reduced assets in the last 6 months.", decimals: 0, direction: Down}
+      engagement_score:
+        type: Number
+        measure: {label: Engagement Score, description: "Current engagement of the client with the advisor and the firm, from 0 (disengaged) to 100 (highly engaged).", decimals: 0, direction: Up}
+      segment:
+        type: Text
+        dimension: {label: Client Segment, description: "Client wealth segment: Mass Affluent, High Net Worth, or Ultra High Net Worth."}
+      tier:
+        type: Text
+        dimension: {label: Client Tier, description: "Service tier: Bronze, Silver, Gold, or Platinum."}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region."}
+      risk_profile:
+        type: Text
+        dimension: {label: Risk Profile, description: "Investment risk tolerance of the client: Conservative, Moderate, Growth, or Aggressive."}
+      advisor_id:
+        type: Text
+        dimension: {label: Advisor ID, description: "Unique advisor identifier.", visible: false}
+      onboarding_year:
+        type: Number
+        measure: {label: Onboarding Year, description: "Year the client relationship began.", decimals: 0}
+
+  advisors:
+    object: Advisor
+    icon: "Custom84: Presenter"
+    label: Advisors
+    description: "Advisor master table. One row per wealth advisor. Contains advisor name, region, tenure and book size."
+    fields:
+      advisor_id:
+        type: Text
+        dimension: {label: Advisor ID, description: "Unique advisor identifier.", visible: false}
+      advisor_name:
+        type: Text
+        dimension: {label: Advisor Name, description: "Full name of the wealth advisor. Use to identify specific advisors in performance reports.", sort: Ascending}
+      region:
+        type: Text
+        dimension: {label: Advisor Region, description: "Geographic region where the advisor operates."}
+      tenure_years:
+        type: Number
+        measure: {label: Tenure (Years), description: "Number of years the advisor has been with the firm.", decimals: 0}
+      book_size:
+        type: Number
+        measure: {label: Book Size, description: "Number of client relationships the advisor manages.", decimals: 0}
+
+  accounts:
+    object: Financial_Account
+    icon: "Custom16: Bank"
+    label: Financial Accounts
+    description: "Financial accounts held by clients, modeled on the Financial Services Cloud financial account. One row per account with type, status and current balance."
+    fields:
+      account_id:
+        type: Text
+        dimension: {label: Financial Account ID, description: "Unique financial account identifier.", visible: false}
+      client_id:
+        type: Text
+        dimension: {label: Account Client ID, description: "Identifier of the client who owns the account. Links to the client table.", visible: false}
+      account_name:
+        type: Text
+        dimension: {label: Financial Account Name, description: "Name of the financial account: client name followed by the account type.", sort: Ascending}
+      account_type:
+        type: Text
+        dimension: {label: Account Type, description: "Type of financial account: Brokerage, Managed Portfolio, Retirement, Cash Management, or Trust."}
+      account_status:
+        type: Text
+        dimension: {label: Account Status, description: "Current status of the financial account: Open or Closed."}
+      open_date:
+        type: Date
+        dimension: {label: Account Open Date, description: "Date the financial account was opened."}
+      close_date:
+        type: Text
+        dimension: {label: Account Close Date, description: "Date the financial account was closed, in year-month-day format. Empty for open accounts."}
+      balance:
+        type: Number
+        measure: {label: Account Balance, description: "Current balance of the financial account in dollars. Closed accounts have a balance of zero.", decimals: 0, direction: Up}
+
+  holdings:
+    object: Financial_Holding
+    icon: "Custom43: Jewel"
+    label: Financial Holdings
+    description: "Positions held inside open financial accounts, modeled on the Financial Services Cloud financial holding. One row per account and asset class with current market value."
+    fields:
+      holding_id:
+        type: Text
+        dimension: {label: Holding ID, description: "Unique financial holding identifier.", visible: false}
+      holding_name: {type: Text}   # nome del record nel CRM, es. "Equities - Client A1 - Brokerage"
+      account_id:
+        type: Text
+        dimension: {label: Holding Account ID, description: "Identifier of the financial account that contains the holding. Links to the financial account table.", visible: false}
+      asset_class:
+        type: Text
+        dimension: {label: Asset Class, description: "Asset class of the holding: Equities, Fixed Income, Funds and ETFs, Alternatives, or Cash."}
+      market_value:
+        type: Number
+        measure: {label: Market Value, description: "Current market value of the holding in dollars.", decimals: 0, direction: Up}
+
+  goals:
+    object: Financial_Goal
+    icon: "Custom48: Trophy"
+    label: Financial Goals
+    description: "Financial goals of clients, modeled on the Financial Services Cloud financial goal. One row per goal with type, status, target amount and amount reached."
+    fields:
+      goal_id:
+        type: Text
+        dimension: {label: Goal ID, description: "Unique financial goal identifier.", visible: false}
+      goal_name: {type: Text}   # nome del record nel CRM, es. "Client A1 - Retirement"
+      client_id:
+        type: Text
+        dimension: {label: Goal Client ID, description: "Identifier of the client who owns the goal. Links to the client table.", visible: false}
+      goal_type:
+        type: Text
+        dimension: {label: Goal Type, description: "Type of financial goal: Retirement, Education, Home Purchase, or Wealth Transfer."}
+      goal_status:
+        type: Text
+        dimension: {label: Goal Status, description: "Progress status of the goal: On Track, At Risk, or Off Track."}
+      target_amount:
+        type: Number
+        measure: {label: Goal Target Amount, description: "Amount in dollars the client wants to reach for this goal.", decimals: 0, direction: Up}
+      current_amount:
+        type: Number
+        measure: {label: Goal Current Amount, description: "Amount in dollars already accumulated toward the goal.", decimals: 0, direction: Up}
+
+# ── App CRM ──────────────────────────────────────────────────────────────────
+# I record vivono nell'app Lightning della demo: schede, pagine record e collegamenti tra oggetti.
+# Il link "Client Name" della tabella apre il cliente dentro questa app.
+crm_app:
+  label: Acme Wealth
+  color: "#0B5CAB"
+  tabs: [clients, accounts, goals, holdings, advisors]
+  # Scheda laterale del cliente (stile Customer 360) nella pagina del Person Account
+  profile_card:
+    table: clients
+    subtitle: [segment, city, state]
+    # Foto della cliente della storia, presa dalle immagini già presenti nell'org (static resource SDO).
+    # Se l'org non ha questa risorsa, la scheda mostra le iniziali.
+    photos:
+      Hannah Reyes: /resource/SDO_Service_ContactImageResources/ContactImageResources/Female2.png
+    sections:
+      - items:
+          - {field: client_id, label: Customer ID, icon: identity}
+          - {field: email, label: Email, icon: email}
+          - {field: phone, label: Phone, icon: call}
+          - {field: city, label: City, icon: location}
+      - items:
+          - {field: birthdate, label: DOB, icon: event, format: date}
+          - {field: birthdate, label: Age, icon: user, format: age}
+          - {field: risk_profile, label: Risk Profile, icon: lock}
+      - items:
+          - {field: tier, label: Tier, icon: favorite}
+          - {field: segment, label: Segment, icon: groups}
+          - {field: current_aum, label: AUM, icon: moneybag, format: currency}
+          - {field: net_worth, label: Net Worth, icon: currency, format: currency}
+      - bars:
+          - {field: wallet_share_now, label: Wallet Share, max: 1, format: percent}
+          - {field: churn_risk_score, label: Churn Risk, max: 100, format: percent}
+          - {field: engagement_score, label: Engagement Score, max: 100, format: percent}
+
+# ── Semantic model ───────────────────────────────────────────────────────────
+model:
+  description: "Wealth management analytics for {company}, modeled on Financial Services Cloud. Tracks AUM, client churn, wallet share, financial accounts, holdings and goals."
+  time_dimension:
+    field: fact.date
+    api_name: Activity_Date_clc
+    label: Activity Date
+  relationships:
+    - [fact.client_id, clients.client_id]
+    - [fact.advisor_id, advisors.advisor_id]
+    - [accounts.client_id, clients.client_id]
+    - [holdings.account_id, accounts.account_id]
+    - [goals.client_id, clients.client_id]
+  business_preferences:
+    - When users ask about AUM or assets under management, they mean the point-in-time balance as of the most recent month-end, not a sum across time
+    - When users ask about 'churn' or 'attrition', they mean the Client Churn Rate metric, which measures the percentage of clients who left
+    - Wallet Share measures the percentage of a client's total investable assets held at {company}. Values below 30% indicate weak relationship depth
+    - High Net Worth (HNW) refers to clients with $1M to $5M in assets. Ultra High Net Worth (UHNW) clients have over $5M. Mass Affluent clients have under $1M
+    - When users ask about 'top advisors' or 'best performers', rank by Total AUM descending for the most recent quarter
+    - Net New Assets measures organic growth from client deposits and withdrawals. Negative values indicate clients are reducing their holdings
+    - Account Balance and Market Value are current values. When users ask about balances by account type or asset class, use the current values without a time filter
+    - A goal is off track when its Goal Status is Off Track. 'Goals at risk' means Goal Status At Risk or Off Track
+    - When a user asks about trends without specifying a time period, compare the most recent 3 months to the prior 3 months
+
+# ── Metriche ─────────────────────────────────────────────────────────────────
+metric_defaults:
+  time_grains: [Month, Quarter, Year]
+  additional_dimensions: [fact.segment, fact.tier, fact.region, clients.client_name, clients.risk_profile, advisors.advisor_name]
+  identifying_dimension: advisors.advisor_name
+  insights_dimensions: [fact.segment, fact.region, advisors.advisor_name]
+
+metrics:
+  total_aum:
+    label: Total AUM
+    kind: snapped
+    field: fact.aum
+    calc_api_name: Total_AUM_clc
+    data_type: Currency
+    decimals: 0
+    direction: Up
+    calc_description: Total assets under management as of the most recent month-end. Point-in-time balance metric.
+    description: Total assets under management as of month-end. Rising values indicate growing client balances and successful asset retention.
+    noun: [dollar, dollars]
+    concierge_note: Ask 'current AUM' or 'AUM this month'
+
+  net_new_assets:
+    label: Net New Assets
+    kind: flow
+    field: fact.net_new_assets
+    calc_api_name: Total_Net_New_Assets_clc
+    data_type: Currency
+    decimals: 0
+    direction: Up
+    calc_description: Total net inflows (deposits minus withdrawals) in a given period. Measures organic growth and client engagement.
+    description: Net inflows (deposits minus withdrawals). Positive values indicate growing client engagement. Declining values suggest clients are reducing exposure.
+    noun: [dollar, dollars]
+    concierge_note: Any time period works
+
+  churn_rate:
+    label: Client Churn Rate
+    kind: rate
+    expression: AVG({fact.churn_flag})
+    calc_api_name: Churn_Rate_clc
+    data_type: Percentage
+    decimals: 2
+    direction: Down
+    calc_description: Percentage of clients who churned in a given period. Calculated as churned clients divided by active clients.
+    description: Percentage of clients who churned. Rising churn indicates dissatisfaction, poor service quality, or competitive losses.
+    noun: [basis point, basis points]
+    identifying_dimension: clients.client_name
+    insights_dimensions: [clients.client_name, fact.segment, fact.region]
+    concierge_note: Compare periods
+
+  wallet_share:
+    label: Wallet Share
+    kind: average
+    field: fact.wallet_share
+    calc_api_name: Wallet_Share_clc
+    data_type: Percentage
+    decimals: 1
+    direction: Up
+    calc_description: Average percentage of client total wealth held at this firm. Higher values indicate stronger client relationships and retention.
+    description: Average percentage of client total wealth held at this firm. Declining wallet share indicates clients are diversifying away from the firm.
+    noun: [basis point, basis points]
+    identifying_dimension: clients.client_name
+    insights_dimensions: [clients.client_name, fact.segment, fact.region]
+    concierge_note: Use 'current' or compare periods
+
+  accounts_closed:
+    label: Accounts Closed
+    kind: flow
+    field: fact.accounts_closed
+    calc_api_name: Total_Accounts_Closed_clc
+    decimals: 0
+    direction: Down
+    calc_description: Total number of financial accounts closed by clients in a given period.
+    description: Number of financial accounts closed by clients. Rising closures are an early sign that clients are moving assets to a competitor.
+    noun: [account, accounts]
+    identifying_dimension: clients.client_name
+    insights_dimensions: [clients.client_name, fact.segment, fact.region]
+    concierge_note: Any time period works
+
+# ── Visualizzazioni ──────────────────────────────────────────────────────────
+visualizations:
+  - key: aum_trend
+    label: AUM Trend
+    chart: trend
+    metric: total_aum
+    axis_title: AUM
+    decimals: 0
+    number_format: Currency
+    talking_points: [Shows declining AUM in recent months, HNW segment drives the decline]
+
+  - key: churn_segment
+    label: Churn Rate by Segment
+    chart: template
+    template: visualizations/churn_segment.json
+    talking_points: [HNW churn about 4.4% this year vs 2% before the signal, Click a bar to filter the whole dashboard]
+
+  - key: aum_region
+    label: AUM by Region
+    chart: template
+    template: visualizations/aum_region.json
+    talking_points: [Share of total AUM by region, Click a slice to focus on one region]
+
+  - key: client_table
+    label: Client Action List
+    chart: template
+    template: visualizations/client_table.json
+    talking_points: [Click a client name to open the CRM record, Select a client and create a follow-up task]
+
+# ── Dashboard ────────────────────────────────────────────────────────────────
+dashboard:
+  layout: sections
+  title: "{company} | Wealth Advisory"
+  label: "{company} — Wealth Advisory (FSC)"
+  logo: logo.png
+  welcome: Sarah Mitchell
+  date_filter: {label: Date Range, operator: CurrentYearToDate}
+  filters:
+    - {field: fact.tier, label: Client Tier}
+    - {field: advisors.advisor_name, label: Advisor}
+    - {field: clients.client_name, label: Client}
+  tiles: [total_aum, net_new_assets, churn_rate, wallet_share, accounts_closed]
+  tile_height: 12
+  visualizations: [aum_trend, churn_segment, aum_region]
+  table:
+    visualization: client_table
+    title: Client Action List
+    hint: Click a name to open it in the CRM, or select a row to create a task
+    height: 14
+    button: {text: Create Follow-up Task, table: clients, name_field: clients.client_name}
+
+# ── Goal e soglie ────────────────────────────────────────────────────────────
+goals:
+  - metric: net_new_assets
+    operator: GreaterThan
+    value: 96000000
+  - metric: churn_rate
+    operator: LessThan
+    value: 0.02
+    thresholds:
+      - {name: Alert, operator: GreaterThan, value: 0.03, color: Red}
+  - metric: wallet_share
+    operator: GreaterThan
+    value: 0.42
+
+# ── Concierge ────────────────────────────────────────────────────────────────
+concierge:
+  questions:
+    - Which advisors have the highest churn rate this quarter?
+    - Show me AUM by client segment for the last 6 months
+    - How many accounts were closed by High Net Worth clients this quarter?
+    - Which account types had the most closures this year?
+    - Show me total market value by asset class
+    - Which clients have financial goals off track?
+    - Which clients have declining wallet share?
+    - Show me net new assets by advisor this year
+    - Compare churn rate between regions
+    - Show me the top 5 clients by AUM
+    - What percentage of total market value is held in cash for each client segment?
+    - Which High Net Worth clients have a churn risk score of 70 or higher? Show their current AUM and advisor, and tell me the total assets at risk.
+    - Why are the High Net Worth clients with a churn risk score of 70 or higher at risk? Compare them with the other High Net Worth clients on engagement score, wallet share, closed financial accounts and off-track goals, and explain the main drivers.
+    - Show me the monthly wallet share and net new assets for the client Hannah Reyes over the last 12 months.
+    - List the financial accounts of the client Hannah Reyes with account type, status, balance and close date. What does it tell us?
+  bonus_question: Which advisors are underperforming in retention?

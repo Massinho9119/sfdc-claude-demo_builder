@@ -1,0 +1,221 @@
+- generic [active] [ref=f7e1]:
+  - generic:
+    - status
+  - link "Skip to Navigation" [ref=f7e2] [cursor=pointer]:
+    - /url: javascript:void(0);
+  - link "Skip to Main Content" [ref=f7e3] [cursor=pointer]:
+    - /url: javascript:void(0);
+  - generic [ref=f7e13]:
+    - generic "Keyboard Shortcuts" [ref=f7e14]: This canvas supports keyboard shortcuts. Press Ctrl+F6 to navigate forward between page regions, or Shift+Ctrl+F6 to navigate backward. Press Ctrl+M on Windows or Command+Shift+M on Mac to toggle whether the Tab key moves focus out of the canvas.
+    - generic [ref=f7e15]:
+      - toolbar [ref=f7e16]:
+        - link "Go back to Agentforce Studio" [ref=f7e17] [cursor=pointer]:
+          - /url: /lightning/app/standard__AgentforceStudio/n/standard-AgentforceStudio?c__nav=agents
+        - heading "Agentforce Builder" [level=1] [ref=f7e34]
+        - generic [ref=f7e37]:
+          - generic [ref=f7e38]: Tableau Next Concierge
+          - button "Version 1 (Active)" [ref=f7e43] [cursor=pointer]
+      - generic [ref=f7e57]:
+        - generic [ref=f7e58]: Version 1 saved
+        - button "New Version" [ref=f7e60] [cursor=pointer]
+        - button "Deactivate" [ref=f7e62] [cursor=pointer]
+        - button "Show menu" [ref=f7e64] [cursor=pointer]
+    - main [ref=f7e73]:
+      - generic [ref=f7e74]:
+        - region "Left panel" [ref=f7e75]:
+          - generic [ref=f7e78]:
+            - generic "Explorer" [ref=f7e79]:
+              - heading "Explorer" [level=2] [ref=f7e80]
+              - button "Hide Explorer" [ref=f7e83] [cursor=pointer]
+            - generic [ref=f7e91]:
+              - generic [ref=f7e92]:
+                - generic [ref=f7e95]:
+                  - generic [ref=f7e96]: Search
+                  - searchbox "Search" [ref=f7e98]
+                - generic:
+                  - button "Add Resource" [disabled]
+              - tree [ref=f7e103]:
+                - treeitem "File Agent Definition" [level=1] [selected] [ref=f7e105] [cursor=pointer]:
+                  - generic "Agent Definition" [ref=f7e116]
+                - generic [ref=f7e117]:
+                  - treeitem "Folder Settings" [expanded] [level=1] [ref=f7e118] [cursor=pointer]:
+                    - generic [ref=f7e120]:
+                      - button [ref=f7e122]
+                      - generic "Settings" [ref=f7e128]
+                  - group [ref=f7e129]:
+                    - treeitem "File Agent Settings" [level=2] [ref=f7e131] [cursor=pointer]:
+                      - generic "Agent Settings" [ref=f7e142]
+                    - treeitem "File System Messages" [level=2] [ref=f7e144] [cursor=pointer]:
+                      - generic "System Messages" [ref=f7e155]
+                    - treeitem "File Agent-Level Instructions" [level=2] [ref=f7e157] [cursor=pointer]:
+                      - generic "Agent-Level Instructions" [ref=f7e168]
+                    - treeitem "File Language Settings" [level=2] [ref=f7e170] [cursor=pointer]:
+                      - generic "Language Settings" [ref=f7e181]
+                - generic [ref=f7e182]:
+                  - treeitem "Folder Subagents" [expanded] [level=1] [ref=f7e183] [cursor=pointer]:
+                    - generic [ref=f7e185]:
+                      - button [ref=f7e187]
+                      - generic "Subagents" [ref=f7e193]
+                  - group [ref=f7e194]:
+                    - treeitem "File Agent Router" [level=2] [ref=f7e196] [cursor=pointer]:
+                      - generic [ref=f7e198]:
+                        - button [ref=f7e200]
+                        - generic "Agent Router" [ref=f7e216]
+                    - treeitem "File Data Analysis" [level=2] [ref=f7e218] [cursor=pointer]:
+                      - generic [ref=f7e220]:
+                        - button [ref=f7e222]
+                        - generic "Data Analysis" [ref=f7e238]
+                    - treeitem "File Data Alert Management" [level=2] [ref=f7e240] [cursor=pointer]:
+                      - generic [ref=f7e242]:
+                        - button [ref=f7e244]
+                        - generic "Data Alert Management" [ref=f7e260]
+                - treeitem "Folder Variables" [level=1] [ref=f7e262] [cursor=pointer]:
+                  - generic [ref=f7e264]:
+                    - button [ref=f7e266]
+                    - generic "Variables" [ref=f7e272]
+                - generic [ref=f7e273]:
+                  - treeitem "Folder Connections" [expanded] [level=1] [ref=f7e274] [cursor=pointer]:
+                    - generic [ref=f7e276]:
+                      - button [ref=f7e278]
+                      - generic "Connections" [ref=f7e284]
+                  - group
+                - treeitem "Folder Data" [level=1] [ref=f7e286] [cursor=pointer]:
+                  - generic [ref=f7e288]:
+                    - button [ref=f7e290]
+                    - generic "Data" [ref=f7e296]
+        - separator "Resize left panel" [ref=f7e297]
+        - generic [ref=f7e331]:
+          - generic [ref=f7e332]:
+            - tablist [ref=f7e336]:
+              - tab "Preview" [ref=f7e340] [cursor=pointer]
+              - generic [ref=f7e352]:
+                - tab "Agent Definition" [selected] [ref=f7e353] [cursor=pointer]
+                - button "Close Agent Definition tab" [ref=f7e366] [cursor=pointer]
+            - group "Show Code View Preference" [ref=f7e374]:
+              - button "Canvas" [pressed] [ref=f7e378] [cursor=pointer]
+              - button "Script" [ref=f7e389] [cursor=pointer]
+          - article [ref=f7e400]:
+            - generic [ref=f7e402]:
+              - generic [ref=f7e414]:
+                - generic [ref=f7e417]:
+                  - generic "Agent Summary" [ref=f7e418]
+                  - heading "Agent Summary" [level=1] [ref=f7e426]
+                - generic [ref=f7e427]:
+                  - tree "Agent topology":
+                    - generic [ref=f7e433] [cursor=pointer]
+                    - generic [ref=f7e436] [cursor=pointer]
+                    - generic:
+                      - generic:
+                        - treeitem "Tableau Next Concierge, AI Agent, Help people see and understand data with conversational analytics. Analytics and Visualization generates natural language insights, visualizations, and proactive alerts." [expanded] [level=1]:
+                          - generic [aria-hidden] [ref=f7e439] [cursor=pointer]: −
+                          - generic:
+                            - generic:
+                              - generic: Tableau Next Concierge
+                              - generic: AI Agent
+                            - button "Node actions" [ref=f7e441] [cursor=pointer]: ⋮
+                          - generic: Help people see and understand data with conversational analytics. Analytics and Visualization gene…
+                          - generic:
+                            - generic: Subagents (2)
+                            - generic: Route To (2)
+                    - generic:
+                      - generic:
+                        - treeitem "Agent Router, Start Agent, Welcome the user and determine the appropriate subagent based on user input" [level=2]:
+                          - generic:
+                            - generic:
+                              - generic: Agent Router
+                              - generic: Start Agent
+                            - button "Node actions" [ref=f7e443] [cursor=pointer]: ⋮
+                          - generic: Welcome the user and determine the appropriate subagent based on user input
+                    - generic:
+                      - generic:
+                        - treeitem "Data Analysis, Subagent, Answer an analytical question in the context of a dashboard, visualization, metric, or semantic data model" [level=3]:
+                          - generic:
+                            - generic:
+                              - generic: Data Analysis
+                              - generic: Subagent
+                            - button "Node actions" [ref=f7e445] [cursor=pointer]: ⋮
+                          - generic: Answer an analytical question in the context of a dashboard, visualization, metric, or semantic dat…
+                          - generic: Actions (1)
+                    - generic:
+                      - generic:
+                        - treeitem "Data Alert Management, Subagent, Create and manage data alerts" [level=3]:
+                          - generic:
+                            - generic:
+                              - generic: Data Alert Management
+                              - generic: Subagent
+                            - button "Node actions" [ref=f7e447] [cursor=pointer]: ⋮
+                          - generic: Create and manage data alerts
+                          - generic: Actions (1)
+                  - status [ref=f7e448]
+                  - generic [ref=f7e449]:
+                    - generic "Drag to move" [ref=f7e450]
+                    - generic [ref=f7e452] [cursor=pointer]
+                    - generic [ref=f7e453]:
+                      - button "Card Settings" [ref=f7e454] [cursor=pointer]
+                      - button "Zoom in" [ref=f7e458] [cursor=pointer]
+                      - button "Zoom out" [ref=f7e461] [cursor=pointer]
+                      - button "Reset & fit to screen" [ref=f7e464] [cursor=pointer]
+                      - generic [ref=f7e468]: 67%
+              - separator "Horizontal split divider"
+              - article [ref=f7e474]:
+                - generic [ref=f7e478]:
+                  - tablist "Debug panel tabs" [ref=f7e483]:
+                    - tab "Problems" [selected] [ref=f7e484] [cursor=pointer]
+                  - generic [ref=f7e487]:
+                    - button "Enlarge panel" [ref=f7e489] [cursor=pointer]
+                    - button "Expand panel" [ref=f7e496] [cursor=pointer]
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - tablist "Message filters" [ref=f7e502]:
+                                    - tab "All All" [ref=f7e503] [cursor=pointer]:
+                                      - generic [ref=f7e504]: All
+                                      - generic [ref=f7e511]: All
+                                    - tab "Errors 0 Errors" [selected] [ref=f7e512] [cursor=pointer]:
+                                      - generic [ref=f7e513]: Errors
+                                      - generic [ref=f7e520]: 0 Errors
+                                    - tab "Warnings 0 Warnings" [ref=f7e527] [cursor=pointer]:
+                                      - generic [ref=f7e528]: Warnings
+                                      - generic [ref=f7e535]: 0 Warnings
+                                    - tab "Info 12 Info" [ref=f7e536] [cursor=pointer]:
+                                      - generic [ref=f7e537]: Info
+                                      - generic [ref=f7e544]: 12 Info
+                                  - tabpanel "Errors 0 Errors":
+                                    - generic [ref=f7e545]: No errors detected
+        - separator "Resize right panel" [ref=f7e301]
+        - region "Right panel" [ref=f7e302]:
+          - generic [ref=f7e305]:
+            - generic "Agent Optimizer" [ref=f7e306]:
+              - heading "Agent Optimizer" [level=2] [ref=f7e307]
+              - generic [ref=f7e308]:
+                - button "Reset Chat" [ref=f7e312] [cursor=pointer]
+                - button "Hide Agent Optimizer" [ref=f7e319] [cursor=pointer]
+            - generic [ref=f7e563]:
+              - generic [ref=f7e569]:
+                - heading "Let's chat!" [level=2] [ref=f7e571]
+                - generic [ref=f7e572]: Hi, I'm your Agent Optimizer. How can I help you?
+                - generic [ref=f7e576]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - list
+              - generic [ref=f7e586]:
+                - textbox "Chat message input, describe your task or ask a question" [ref=f7e587]:
+                  - /placeholder: Ask for help or describe what you'd like to build...
+                - generic [ref=f7e588]:
+                  - button "Send" [disabled]
+  - generic [ref=f7e589]:
+    - alert
+    - alert

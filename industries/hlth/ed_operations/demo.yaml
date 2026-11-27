@@ -1,0 +1,207 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# NorthStar Health Network — ED Operations   (pacchetto HLTH)
+# Storia: tempi di attesa in Pronto Soccorso in aumento, soddisfazione in calo
+# Build:  python build_demo.py industries/hlth/ed_operations --org <alias>
+# Porting di Demo Scripts/northstar_health_network_ed_operations_next_demo.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+demo:
+  company: NorthStar Health Network
+  use_case: ED Operations
+  persona: Hospital Operations Director
+  industry: HLTH
+  story: ED wait times rising, patient satisfaction falling
+  slug: nshn
+  history_months: 24
+  signal: {onset_months: -6, duration_months: 6}
+  seed: 42
+
+# ── Tabelle ──────────────────────────────────────────────────────────────────
+# Il primo campo di ogni tabella è la chiave primaria.
+tables:
+  fact:
+    object: Fact_ED_Activity
+    label: ED Activity
+    description: "Daily emergency department activity. One row per hospital per day. Tracks wait times, satisfaction scores, visit volumes, bed turnover times, and staff hours."
+    fields:
+      record_id: {type: Text}
+      date:
+        type: Date
+        dimension: {label: Date, description: "Calendar date of emergency department activity, recorded daily for each hospital location"}
+      hospital_id:
+        type: Text
+        dimension: {label: Hospital ID, description: "Unique identifier for each hospital location within the network", visible: false}
+      wait_time_minutes:
+        type: Number
+        measure: {label: Wait Time (minutes), description: "Average number of minutes patients spend in emergency department from arrival to seeing a provider", decimals: 1, direction: Down}
+      satisfaction_score:
+        type: Number
+        measure: {label: Satisfaction Score, description: "Patient experience rating on a scale from one to five, where five indicates highest satisfaction", decimals: 2, direction: Up}
+      visit_count:
+        type: Number
+        measure: {label: Visit Count, description: "Total number of patient visits to the emergency department during the recorded period", decimals: 0, direction: Up}
+      bed_turnover_minutes:
+        type: Number
+        measure: {label: Bed Turnover (minutes), description: "Average time in minutes required to clean and prepare an emergency department bed for the next patient", decimals: 1, direction: Down}
+      staff_hours:
+        type: Number
+        measure: {label: Staff Hours, description: "Total hours worked by emergency department staff including doctors, nurses, and support personnel", decimals: 1}
+      day_of_week:
+        type: Text
+        dimension: {label: Day of Week, description: "Day name such as Monday or Saturday, used to analyze weekly patterns in emergency department visits"}
+      shift:
+        type: Text
+        dimension: {label: Shift, description: "Time period of day as Morning, Evening, or Night when emergency department activity occurred"}
+
+  hospitals:
+    object: Dim_Hospital
+    label: Hospital
+    description: "Hospital dimension. One row per hospital location. Contains hospital name, region, hospital type, and bed count."
+    fields:
+      hospital_id:
+        type: Text
+        dimension: {label: Hospital ID, description: "Unique identifier for each hospital location within the network", visible: false}
+      hospital_name:
+        type: Text
+        dimension: {label: Hospital Name, description: "Full name of the hospital location such as NorthStar Memorial or Riverside Medical Center"}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region where the hospital is located such as Northeast, Central, West, or South"}
+      hospital_type:
+        type: Text
+        dimension: {label: Hospital Type, description: "Classification of hospital by setting as Urban, Suburban, or Rural based on population density"}
+      bed_count:
+        type: Number
+        measure: {label: Bed Count, description: "Total number of licensed beds available at the hospital location", decimals: 0}
+
+# ── Semantic model ───────────────────────────────────────────────────────────
+model:
+  description: "Emergency Department operations analytics for {company}. Tracks wait times, patient satisfaction, visit volume, bed turnover, and staffing levels."
+  time_dimension:
+    field: fact.date
+    api_name: Activity_Date_clc
+    label: Activity Date
+    description: "Date of emergency department activity"
+  relationships:
+    - [fact.hospital_id, hospitals.hospital_id]
+  business_preferences:
+    - "When users ask about 'wait time' or 'ED wait', they mean the Average ED Wait Time metric: minutes from patient arrival to seeing a provider. Higher values are worse"
+    - "When users ask about 'satisfaction' or 'patient experience', they mean the Patient Satisfaction Score metric on a 1-5 scale, where 5 is best"
+    - "Bed turnover means the time in minutes to clean and prepare an ED bed for the next patient. Higher values indicate housekeeping bottlenecks"
+    - "Wait time, satisfaction and bed turnover are averages: never sum them across days or hospitals"
+    - "Visit volume means the sum of Visit Count. Weekends (Saturday and Sunday) are normally about 15% busier than weekdays"
+    - "When users name a hospital (for example 'Memorial'), match it to Hospital Name such as NorthStar Memorial"
+    - "When a user asks about trends without specifying a time period, compare the most recent 3 months to the prior 3 months"
+
+# ── Metriche ─────────────────────────────────────────────────────────────────
+# Lo script originale usa calc UserAgg AVG(...): qui kind 'average' (media di riga),
+# equivalente nel risultato e utilizzabile anche nelle viz e in Concierge.
+metric_defaults:
+  time_grains: [Month, Quarter, Year]
+  additional_dimensions: [fact.day_of_week, fact.shift, hospitals.hospital_name, hospitals.region]
+  identifying_dimension: hospitals.hospital_name
+  insights_dimensions: [hospitals.hospital_name, hospitals.region]
+
+metrics:
+  avg_ed_wait_time:
+    label: Average ED Wait Time
+    kind: average
+    field: fact.wait_time_minutes
+    calc_api_name: Avg_Wait_Time_clc
+    data_type: Number
+    decimals: 1
+    direction: Down
+    calc_description: "Average wait time from patient arrival to provider assignment"
+    description: "Average wait time from patient arrival to provider assignment in minutes. Rising values indicate operational strain."
+    noun: [minute, minutes]
+    concierge_note: "Ask 'current average ED wait time' or compare to 6 months ago"
+
+  avg_satisfaction_score:
+    label: Patient Satisfaction Score
+    kind: average
+    field: fact.satisfaction_score
+    calc_api_name: Avg_Satisfaction_clc
+    data_type: Number
+    decimals: 2
+    direction: Up
+    calc_description: "Average patient satisfaction score (1-5 scale)"
+    description: "Average patient satisfaction rating on 1-5 scale. Declining scores indicate care quality concerns."
+    noun: [point, points]
+    concierge_note: "Ask how it changed over the past 6 months"
+
+  avg_bed_turnover:
+    label: Bed Turnover Time
+    kind: average
+    field: fact.bed_turnover_minutes
+    calc_api_name: Avg_Bed_Turnover_clc
+    data_type: Number
+    decimals: 1
+    direction: Down
+    calc_description: "Average bed turnover time in minutes"
+    description: "Average time to prepare bed for next patient in minutes. Rising values indicate housekeeping bottlenecks."
+    noun: [minute, minutes]
+    concierge_note: "Compare by region"
+
+# ── Visualizzazioni ──────────────────────────────────────────────────────────
+visualizations:
+  - key: wait_trend
+    label: ED Wait Time Trend
+    chart: trend
+    measure: {field: fact.wait_time_minutes, agg: Avg, label: Avg Wait Time}
+    axis_title: Wait Time (min)
+    decimals: 1
+    talking_points:
+      - "Wait times flat for 18 months, then a steady climb starting 6 months ago"
+      - "Now about 30% above baseline across the network"
+
+  - key: satisfaction_hospital
+    label: Patient Satisfaction by Hospital
+    chart: bar
+    measure: {field: fact.satisfaction_score, agg: Avg, label: Avg Satisfaction}
+    by: {field: hospitals.hospital_name, label: Hospital}
+    axis_title: Satisfaction
+    decimals: 2
+    talking_points:
+      - "Urban hospitals (NorthStar Memorial, Summit Health, Parkview) score lowest"
+      - "Satisfaction falls as wait times rise: filter on the last 3 months to see the drop"
+
+  - key: volume_dow
+    label: Visit Volume by Day of Week
+    chart: bar
+    measure: {field: fact.visit_count, agg: Sum, label: Total Visits}
+    by: {field: fact.day_of_week, label: Day of Week}
+    axis_title: Visits
+    decimals: 0
+    talking_points:
+      - "Saturday and Sunday are about 15% busier than weekdays"
+      - "Volume is stable over time: the wait-time increase is not driven by demand"
+
+  - key: turnover_region
+    label: Bed Turnover by Region
+    chart: bar
+    measure: {field: fact.bed_turnover_minutes, agg: Avg, label: Avg Turnover}
+    by: {field: hospitals.region, label: Region}
+    axis_title: Turnover (min)
+    decimals: 1
+    talking_points:
+      - "Bed turnover rising alongside wait times: a housekeeping bottleneck"
+      - "Northeast and West (large urban hospitals) show the longest turnaround; Central the shortest"
+
+# ── Dashboard ────────────────────────────────────────────────────────────────
+dashboard:
+  title: "{company} — ED Operations"
+  label: "{company} — ED Operations"
+  date_filter: {label: Date Range, default_days: 180}
+  tiles: [avg_ed_wait_time, avg_satisfaction_score, avg_bed_turnover]
+
+# ── Concierge ────────────────────────────────────────────────────────────────
+concierge:
+  questions:
+    - What is our current average ED wait time?
+    - How has patient satisfaction changed over the past 6 months?
+    - Show me ED visit volume by day of week
+    - Which hospitals have the longest wait times?
+    - Compare bed turnover time by region
+    - Show me wait time trends for NorthStar Memorial
+    - What's driving the increase in wait times?
+  bonus_question: Which hospitals have a housekeeping bottleneck?

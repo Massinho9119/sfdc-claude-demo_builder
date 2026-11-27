@@ -1,0 +1,139 @@
+- generic [ref=f1e12]:
+  - link "Skip to main content" [ref=f1e1544] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f1e14]:
+    - generic [ref=f1e15]:
+      - navigation "App Launcher" [ref=f1e1545]:
+        - button "App Launcher" [ref=f1e1546] [cursor=pointer]
+      - generic [ref=f1e32]:
+        - tablist [ref=f1e33]:
+          - tab [selected] [ref=f1e35] [cursor=pointer]:
+            - generic "home" [ref=f1e1547]
+        - tablist "acme_wealth_advisor" [ref=f1e1548]:
+          - generic [ref=f1e44]:
+            - listitem [ref=f1e45]:
+              - generic "acme_wealth_advisor" [ref=f1e1549]
+            - button "See assets" [ref=f1e1550] [cursor=pointer]
+          - tab "Acme Financial — Wealth Advisory Overview v2, Dashboard" [ref=f1e1551]:
+            - listitem [ref=f1e57]:
+              - generic "dashboard" [ref=f1e1552]
+          - tab "Acme Financial — Wealth Advisory Overview, Dashboard" [ref=f1e1553]:
+            - listitem [ref=f1e67]:
+              - generic "dashboard" [ref=f1e1554]
+        - tablist "acme_wealth_advisor_fsc" [ref=f1e1555]:
+          - generic [ref=f1e76]:
+            - listitem [ref=f1e77]:
+              - generic "acme_wealth_advisor_fsc" [ref=f1e1556]
+            - button "See assets" [ref=f1e1557] [cursor=pointer]
+        - button "More" [ref=f1e1558] [cursor=pointer]
+      - list [ref=f1e95]:
+        - listitem [ref=f1e96]:
+          - button "Guidance Center" [ref=f1e1559] [cursor=pointer]
+        - listitem [ref=f1e103]:
+          - button "Help" [ref=f1e1560] [cursor=pointer]
+        - listitem [ref=f1e110]:
+          - button [ref=f1e1561] [cursor=pointer]:
+            - tooltip "Setup" [ref=f1e1562]
+        - listitem [ref=f1e126]:
+          - button [ref=f1e1563] [cursor=pointer]:
+            - tooltip "Notifications" [ref=f1e1564]
+        - listitem
+        - listitem [ref=f1e141]:
+          - button [ref=f1e1565] [cursor=pointer]:
+            - img "Massimiliano Palmioli" [ref=f1e1566]
+  - generic [ref=f1e170]:
+    - generic [ref=f1e173]:
+      - alert
+      - region [ref=f1e174]:
+        - generic [ref=f1e178]:
+          - button "+ Add Add Asset" [ref=f1e1567] [cursor=pointer]:
+            - text: + Add
+            - generic [ref=f1e186]: Add Asset
+          - generic [ref=f1e188]:
+            - list [ref=f1e191]:
+              - listitem [ref=f1e193]:
+                - link "Home" [ref=f1e1568] [cursor=pointer]:
+                  - /url: /tableau/home
+              - listitem [ref=f1e198]:
+                - link "Browse" [ref=f1e1570] [cursor=pointer]:
+                  - /url: /tableau/search
+              - listitem [ref=f1e203]:
+                - link "Following" [ref=f1e1572] [cursor=pointer]:
+                  - /url: /tableau/followedMetricsHome
+            - list [ref=f1e209]:
+              - listitem [ref=f1e211]:
+                - link "Workspaces" [ref=f1e1574] [cursor=pointer]:
+                  - /url: /tableau/workspaces
+              - listitem [ref=f1e216]:
+                - link "Templates" [ref=f1e1576] [cursor=pointer]:
+                  - /url: /tableau/templates
+            - list [ref=f1e222]:
+              - listitem [ref=f1e224]:
+                - link "Agent Settings" [ref=f1e1578] [cursor=pointer]:
+                  - /url: /tableau/agentScoping
+            - list [ref=f1e230]:
+              - listitem [ref=f1e232]:
+                - link "Data Monitor" [ref=f1e1580] [cursor=pointer]:
+                  - /url: /tableau/dataMonitor
+              - listitem [ref=f1e237]:
+                - link "Task Manager" [ref=f1e1582] [cursor=pointer]:
+                  - /url: /tableau/tasks
+            - list [ref=f1e243]:
+              - listitem [ref=f1e245]:
+                - link "Administration" [ref=f1e1584] [cursor=pointer]:
+                  - /url: /tableau/admin/adminHome
+    - main [ref=f1e251]:
+      - region [ref=f1e253]:
+        - generic [ref=f1e264]:
+          - banner [ref=f1e265]:
+            - heading "Agent Settings" [level=1] [ref=f1e1586]
+          - generic [ref=f1e270]:
+            - list [ref=f1e278]:
+              - listitem [ref=f1e279]:
+                - button "Tableau Next Concierge 1 Model" [ref=f1e1587] [cursor=pointer]:
+                  - generic [ref=f1e282]:
+                    - generic [ref=f1e283]: Tableau Next Concierge
+                    - generic [ref=f1e284]: 1 Model
+            - generic [ref=f1e288]:
+              - generic [ref=f1e290]:
+                - heading "Tableau Next Concierge" [level=2] [ref=f1e1588]
+                - paragraph [ref=f1e292]: All versions
+              - tablist [ref=f1e295]:
+                - tab "Agent Settings" [ref=f1e1589] [cursor=pointer]
+                - tab "LLM Model Selection" [ref=f1e1590] [cursor=pointer]
+              - generic [ref=f1e299]:
+                - generic [ref=f1e300]:
+                  - heading "Fallback List of Semantic Models for Agent Context" [level=3] [ref=f1e1591]
+                  - paragraph [ref=f1e302]: Select semantic models from this list to provide context for the agent when its context is not clear (for example in Slack or a Salesforce record page). In a dashboard or metric, the agent automatically uses the semantic model for that dashboard or metric. Outside of that context, the agent will use the semantic models you select here.
+                - button "Select Models" [active] [ref=f1e1592] [cursor=pointer]
+              - generic [ref=f1e306]: For better performance and accuracy, select up to 10 semantic models.
+              - generic [ref=f1e319]:
+                - generic: Navigation Mode
+                - grid [ref=f1e324]:
+                  - rowgroup:
+                    - row "Title Created By Created On Last Modified By Last Modified Actions":
+                      - columnheader "Title":
+                        - generic "Title" [ref=f1e1593]
+                      - columnheader "Created By":
+                        - generic "Created By" [ref=f1e1594]
+                      - columnheader "Created On":
+                        - generic "Created On" [ref=f1e1595]
+                      - columnheader "Last Modified By":
+                        - generic "Last Modified By" [ref=f1e1596]
+                      - columnheader "Last Modified":
+                        - generic "Last Modified" [ref=f1e1597]
+                      - columnheader "Actions":
+                        - img "Actions" [ref=f1e1598]
+                  - rowgroup [ref=f1e1599]:
+                    - row [ref=f1e1679]:
+                      - rowheader "Semantic Model Acme Financial — Wealth Advisor FSC" [ref=f1e1601]:
+                        - generic [ref=f1e1608]:
+                          - generic "Semantic Model" [ref=f1e1612]
+                          - link "Acme Financial — Wealth Advisor FSC" [ref=f1e1623] [cursor=pointer]:
+                            - /url: /tableau/sdm/acme_wealth_advisor_fsc/view
+                      - gridcell "Massimiliano Palmioli" [ref=f1e1680]
+                      - gridcell "Oct 30, 2026" [ref=f1e1625]
+                      - gridcell "Massimiliano Palmioli" [ref=f1e1700]
+                      - gridcell "Oct 30, 2026" [ref=f1e1633]
+                      - gridcell [ref=f1e1640]:
+                        - button "Show actions" [ref=f1e1648] [cursor=pointer]

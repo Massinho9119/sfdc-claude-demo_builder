@@ -1,0 +1,320 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Everlane Home & Lifestyle — Regional Retail Director   (pacchetto RETL)
+# Storia: vendite like-for-like in calo nei negozi Urban; squilibri di inventario
+#         (stockout sui prodotti ad alta domanda, overstock su quelli a bassa domanda)
+# Build:  python build_demo.py industries/retl/regional_retail_director --org <alias>
+# Porting di Demo Scripts/everlane_home_lifestyle_regional_retail_director_next_demo.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+demo:
+  company: Everlane Home & Lifestyle
+  slug: everlane
+  use_case: Regional Retail Director
+  persona: Regional Retail Director
+  industry: RETL
+  story: Same-store sales declining in urban locations; inventory imbalances
+  history_months: 24
+  signal: {onset_months: -6, duration_months: 6}
+  seed: 3   # l'originale non fissava il seed: 3 rende ben visibile lo stockout (5% → ~20% Urban/High)
+
+# ── Tabelle ──────────────────────────────────────────────────────────────────
+# Il primo campo di ogni tabella è la chiave primaria.
+tables:
+  fact:
+    object: Fact_Store_Activity
+    label: Store Activity
+    description: "Monthly store sales and inventory activity. One row per store per product category per month."
+    fields:
+      record_id: {type: Text}
+      date:
+        type: Date
+        dimension: {label: Date, description: "First day of the reporting month. Use to track trends over time."}
+      month_key: {type: Number}
+      year: {type: Number}
+      quarter: {type: Number}
+      month_name: {type: Text}
+      store_id:
+        type: Text
+        dimension: {label: Store ID, description: "Unique identifier for the retail store location.", visible: false}
+      category_id:
+        type: Text
+        dimension: {label: Category ID, description: "Unique identifier for the product category.", visible: false}
+      location_type:
+        type: Text
+        dimension: {label: Location Type, description: "Store location classification: Urban, Suburban, or Rural. Urban stores are in high-density downtown areas."}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region: Northeast, Southeast, Midwest, West. Use to compare regional performance."}
+      product_line:
+        type: Text
+        dimension: {label: Product Line, description: "Product category grouping: Home, Lifestyle, Apparel. Use to analyze category mix."}
+      sales_revenue:
+        type: Number
+        measure: {label: Sales Revenue, description: "Total dollar value of sales for the store and category in the given month.", decimals: 2, direction: Up}
+      units_sold:
+        type: Number
+        measure: {label: Units Sold, description: "Total number of product units sold in the given month.", decimals: 0, direction: Up}
+      transactions:
+        type: Number
+        measure: {label: Transactions, description: "Number of customer transactions (receipts) in the given month. Indicates foot traffic.", decimals: 0, direction: Up}
+      avg_transaction_value:
+        type: Number
+        measure: {label: Avg Transaction Value, description: "Average dollar value per customer transaction in the given month.", decimals: 2, direction: Up}
+      inventory_on_hand:
+        type: Number
+        measure: {label: Inventory on Hand, description: "Dollar value of inventory at month-end. Point-in-time balance metric.", decimals: 2, direction: Up}
+      inventory_turnover_rate:
+        type: Number
+        measure: {label: Inventory Turnover Rate, description: "Number of times inventory turns per year. Higher is better for most categories.", decimals: 2, direction: Up}
+      stockout_flag:
+        type: Number
+        measure: {label: Stockout Flag, description: "Binary indicator (0 or 1) showing if a stockout occurred this month. Used to calculate stockout rate.", decimals: 4, direction: Down, visible: false}
+
+  stores:
+    object: Dim_Store
+    label: Store
+    description: "Retail store location master data. One row per store."
+    fields:
+      store_id:
+        type: Text
+        dimension: {label: Store ID, description: "Unique identifier for the retail store.", visible: false}
+      store_name:
+        type: Text
+        dimension: {label: Store Name, description: "Full name of the retail store location."}
+      location_type:
+        type: Text
+        dimension: {label: Location Type, description: "Store location classification: Urban, Suburban, or Rural."}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region where the store operates."}
+      square_footage:
+        type: Number
+        measure: {label: Square Footage, description: "Store size in square feet.", decimals: 0, direction: Up}
+
+  categories:
+    object: Dim_Category
+    label: Product Category
+    description: "Product category master data. One row per category."
+    fields:
+      category_id:
+        type: Text
+        dimension: {label: Category ID, description: "Unique identifier for the product category.", visible: false}
+      category_name:
+        type: Text
+        dimension: {label: Category Name, description: "Name of the product category (e.g., Bedding, Kitchen, Activewear)."}
+      product_line:
+        type: Text
+        dimension: {label: Product Line, description: "High-level product line: Home, Lifestyle, Apparel."}
+      demand_tier:
+        type: Text
+        dimension: {label: Demand Tier, description: "Demand classification: High, Medium, Low. Based on historical sales velocity."}
+
+# ── Semantic model ───────────────────────────────────────────────────────────
+model:
+  description: "Retail analytics for {company}. Tracks store performance, sales trends, and inventory health."
+  time_dimension:
+    field: fact.date
+    api_name: Activity_Date_clc
+    label: Activity Date
+    description: "Primary time dimension. Dates dynamically shift so the most recent data aligns with the current month."
+  relationships:
+    - [fact.store_id, stores.store_id]
+    - [fact.category_id, categories.category_id]
+  # Lo script originale non definiva business preferences: queste sono ricavate
+  # dalle descrizioni di campi/metriche e dalla storia della demo.
+  business_preferences:
+    - "When users ask about inventory or 'inventory on hand', they mean the point-in-time inventory value as of the most recent month-end, not a sum across months"
+    - "When users ask about 'sales' or 'revenue', they mean the Total Sales Revenue metric"
+    - "When users ask about 'stockouts', they mean the Stockout Rate metric: the percentage of store-category-months that experienced a stockout"
+    - "'Urban', 'Suburban' and 'Rural' refer to the store Location Type. Urban stores are in high-density downtown areas"
+    - "'High-demand products' refers to categories with Demand Tier = High (Bedding, Kitchen, Bath Towels). 'Slow-moving' or 'low-demand' products refers to Demand Tier = Low"
+    - "Inventory Turnover Rate is expressed in turns per year: higher is better. Declining turnover indicates slow-moving inventory or overstock"
+    - "Transaction Count is the indicator of foot traffic. Average Transaction Value is the average basket size per transaction"
+    - "When a user asks about trends without specifying a time period, compare the most recent 3 months to the prior 3 months"
+
+# ── Metriche ─────────────────────────────────────────────────────────────────
+metric_defaults:
+  time_grains: [Month, Quarter, Year]
+  additional_dimensions:
+    - fact.store_id
+    - stores.store_name
+    - stores.location_type
+    - stores.region
+    - fact.category_id
+    - categories.category_name
+    - categories.product_line
+    - categories.demand_tier
+  identifying_dimension: stores.store_name
+  insights_dimensions:
+    - stores.store_name
+    - stores.location_type
+    - stores.region
+    - categories.category_name
+    - categories.product_line
+
+metrics:
+  total_sales_revenue:
+    label: Total Sales Revenue
+    kind: flow
+    field: fact.sales_revenue
+    calc_api_name: Total_Sales_Revenue_clc
+    data_type: Currency
+    decimals: 2
+    direction: Up
+    calc_description: "Sum of sales revenue across all stores and categories in a given period."
+    description: "Total dollar value of sales across all stores and categories. Rising values indicate healthy business growth."
+    noun: [dollar, dollars]
+    concierge_note: "Track overall sales performance"
+
+  total_units_sold:
+    label: Units Sold
+    kind: flow
+    field: fact.units_sold
+    calc_api_name: Total_Units_Sold_clc
+    decimals: 0
+    direction: Up
+    calc_description: "Total product units sold in a given period."
+    description: "Total product units sold. Use to track sales volume independent of price changes."
+    noun: [unit, units]
+    concierge_note: "Volume trends independent of price"
+
+  total_transactions:
+    label: Transaction Count
+    kind: flow
+    field: fact.transactions
+    calc_api_name: Total_Transactions_clc
+    decimals: 0
+    direction: Up
+    calc_description: "Total number of customer transactions. Indicates foot traffic and store engagement."
+    description: "Total customer transactions. Indicates foot traffic and customer engagement levels."
+    noun: [transaction, transactions]
+    concierge_note: "Foot traffic indicator"
+
+  avg_transaction_value:
+    label: Average Transaction Value
+    kind: rate
+    expression: "AVG({fact.avg_transaction_value})"
+    calc_api_name: Avg_Transaction_Value_clc
+    data_type: Currency
+    decimals: 2
+    direction: Up
+    calc_description: "Average dollar value per customer transaction. Calculated as revenue divided by transaction count."
+    description: "Average basket size per customer transaction. Higher values indicate customers buying more per visit."
+    noun: [dollar, dollars]
+    concierge_note: "Basket size analysis"
+
+  inventory_turnover_rate:
+    label: Inventory Turnover Rate
+    kind: rate
+    expression: "AVG({fact.inventory_turnover_rate})"
+    calc_api_name: Avg_Inventory_Turnover_clc
+    decimals: 2
+    direction: Up
+    calc_description: "Average number of times inventory turns per year. Higher values indicate faster-moving inventory and better cash flow."
+    description: "Average inventory turns per year. Declining turnover indicates slow-moving inventory or overstock issues."
+    noun: [turn, turns]
+    concierge_note: "Inventory efficiency"
+
+  stockout_rate:
+    label: Stockout Rate
+    kind: rate
+    expression: "AVG({fact.stockout_flag})"
+    calc_api_name: Stockout_Rate_clc
+    data_type: Percentage
+    decimals: 2
+    direction: Down
+    calc_description: "Percentage of SKUs that experienced stockouts. Calculated as average of stockout flags."
+    description: "Percentage of SKUs experiencing stockouts. Rising stockout rates indicate inventory allocation issues."
+    noun: [basis point, basis points]
+    concierge_note: "Inventory allocation issues"
+
+  inventory_on_hand:
+    label: Inventory on Hand
+    kind: snapped
+    field: fact.inventory_on_hand
+    calc_api_name: Current_Inventory_On_Hand_clc
+    data_type: Currency
+    decimals: 2
+    direction: Up
+    calc_description: "Current inventory value as of the most recent month-end. Point-in-time balance metric."
+    description: "Current inventory value as of most recent month-end. Ask about current inventory, not total across all months."
+    noun: [dollar, dollars]
+    concierge_note: "Current inventory value"
+
+# ── Visualizzazioni ──────────────────────────────────────────────────────────
+# Le metriche 'rate' NON si usano nelle viz: usa measure {field, agg: Avg}
+visualizations:
+  - key: sales_trend
+    label: Sales Revenue Trend
+    chart: trend
+    metric: total_sales_revenue
+    measure_label: Sales Revenue
+    axis_title: Sales Revenue
+    decimals: 0
+    number_format: Currency
+    talking_points:
+      - "Total Sales Revenue declining over the last 6 months"
+      - "Urban stores underperforming vs suburban/rural"
+
+  - key: sales_location
+    label: Sales by Location Type
+    chart: bar
+    metric: total_sales_revenue
+    measure_label: Sales Revenue
+    by: {field: stores.location_type, label: Location Type}
+    axis_title: Sales Revenue
+    decimals: 0
+    number_format: Currency
+    talking_points:
+      - "Urban locations down 25% vs baseline"
+      - "Suburban and rural stores show slight growth (+5%)"
+
+  - key: turnover_cat
+    label: Inventory Turnover by Category
+    chart: bar
+    measure: {field: fact.inventory_turnover_rate, agg: Avg, label: Turnover Rate}
+    by: {field: categories.category_name, label: Category}
+    axis_title: Turnover Rate
+    decimals: 2
+    talking_points:
+      - "Low-demand categories (Loungewear, Accessories, Outerwear, Basics) show declining turnover"
+      - "Slow-moving inventory is building up: overstock risk"
+
+  - key: stockout_tier
+    label: Stockout Rate by Demand Tier
+    chart: bar
+    measure: {field: fact.stockout_flag, agg: Avg, label: Stockout Rate}
+    by: {field: categories.demand_tier, label: Demand Tier}
+    axis_title: Stockout Rate
+    decimals: 2
+    talking_points:
+      - "High-demand categories (Bedding, Kitchen, Bath Towels) stocking out in urban stores: 5% to 18%"
+      - "Inventory allocation mismatch: reallocate from suburban to urban stores"
+
+# ── Dashboard ────────────────────────────────────────────────────────────────
+dashboard:
+  title: "{company} — Regional Director Overview"
+  label: "{company} — Regional Overview"
+  date_filter: {label: Date Range, default_days: 90}
+  # L'originale mostrava 7 tile; il limite consigliato è 6: Units Sold resta
+  # nel modello e in Concierge ma non ha un tile.
+  tiles:
+    - total_sales_revenue
+    - total_transactions
+    - avg_transaction_value
+    - inventory_turnover_rate
+    - stockout_rate
+    - inventory_on_hand
+
+# ── Concierge ────────────────────────────────────────────────────────────────
+concierge:
+  questions:
+    - "What is our total sales revenue this quarter?"
+    - "Show me sales trends for urban stores over the past 6 months"
+    - "Which stores have the lowest sales revenue?"
+    - "Compare inventory turnover rates across product categories"
+    - "What's the stockout rate for high-demand products?"
+    - "Show me inventory on hand by store location type"
+    - "Which product categories are underperforming in urban stores?"
+    - "What's driving the sales decline in the Northeast region?"
+  bonus_question: "Which categories are underperformers?"

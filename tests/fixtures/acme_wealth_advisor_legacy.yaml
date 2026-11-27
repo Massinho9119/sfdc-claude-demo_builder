@@ -1,0 +1,291 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Acme Financial — Wealth Advisor   (pacchetto di riferimento FINS)
+# Storia: churn dei clienti High Net Worth in aumento, AUM e wallet share in calo
+# Build:  python build_demo.py industries/fins/wealth_advisor --org <alias>
+# Riuso per un altro cliente:  --company "Banca Rossi"
+# ─────────────────────────────────────────────────────────────────────────────
+
+demo:
+  company: Acme Financial
+  use_case: Wealth Advisor
+  persona: Wealth Advisor
+  industry: FINS
+  story: Client churn rising in high-value segment
+  history_months: 24
+  signal: {onset_months: -6, duration_months: 6}
+  seed: 42
+
+# ── Tabelle ──────────────────────────────────────────────────────────────────
+# Il primo campo di ogni tabella è la chiave primaria.
+# Campi con 'dimension' o 'measure' entrano nel semantic model; gli altri
+# vengono solo caricati in Data Cloud.
+tables:
+  fact:
+    object: Fact_Client_Activity
+    label: Client Activity
+    description: Monthly client activity snapshot. One row per client per month. Tracks AUM balances, net new assets, revenue, wallet share, and churn events.
+    fields:
+      record_id: {type: Text}
+      date:
+        type: Date
+        dimension: {label: Date, description: "First day of the reporting month."}
+      month_key: {type: Number}
+      year:
+        type: Number
+        dimension: {label: Year, description: "Calendar year."}
+      quarter:
+        type: Number
+        dimension: {label: Quarter, description: "Calendar quarter (1-4)."}
+      month_name:
+        type: Text
+        dimension: {label: Month Name, description: "Name of the month (e.g., January)."}
+      client_id:
+        type: Text
+        dimension: {label: Client ID, description: "Unique client identifier. Use to link to client dimension table.", visible: false}
+      advisor_id:
+        type: Text
+        dimension: {label: Advisor ID, description: "Unique advisor identifier. Use to link to advisor dimension table.", visible: false}
+      segment:
+        type: Text
+        dimension: {label: Client Segment, description: "Client wealth segment: Mass Affluent (under $1M), High Net Worth ($1M-$5M), or Ultra High Net Worth (over $5M)."}
+      tier:
+        type: Text
+        dimension: {label: Client Tier, description: "Service tier: Bronze, Silver, Gold, or Platinum. Reflects relationship depth and fee structure."}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region where the client relationship is managed."}
+      aum:
+        type: Number
+        measure: {label: AUM Balance, description: "Assets under management as of month-end. Point-in-time snapshot balance.", direction: Up}
+      net_new_assets:
+        type: Number
+        measure: {label: Net New Assets, description: "Net inflows (deposits minus withdrawals) for the month. Measures organic growth and client engagement.", direction: Up}
+      revenue:
+        type: Number
+        measure: {label: Monthly Revenue, description: "Fee revenue generated from this client in the given month. Calculated as AUM times fee rate.", direction: Up}
+      wallet_share:
+        type: Number
+        measure: {label: Wallet Share, description: "Percentage of client's total investable assets held at this firm. Measured as a decimal (0.45 = 45%). Higher values indicate stronger client relationships.", decimals: 4, direction: Up}
+      churn_flag:
+        type: Number
+        measure: {label: Churn Flag, description: "Binary indicator: 1 if the client churned this month, 0 otherwise. Use to calculate churn rate.", decimals: 4, direction: Down}
+
+  clients:
+    object: Dim_Client
+    label: Clients
+    description: Client master dimension table. One row per client. Contains client name, segment, tier, region, and onboarding details.
+    fields:
+      client_id:
+        type: Text
+        dimension: {label: Client ID, description: "Unique client identifier.", visible: false}
+      client_name:
+        type: Text
+        dimension: {label: Client Name, description: "Full name of the client. Use for identifying specific clients in reports and insights.", sort: Ascending}
+      segment:
+        type: Text
+        dimension: {label: Client Segment, description: "Client wealth segment: Mass Affluent, High Net Worth, or Ultra High Net Worth."}
+      tier:
+        type: Text
+        dimension: {label: Client Tier, description: "Service tier: Bronze, Silver, Gold, or Platinum."}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region."}
+      advisor_id:
+        type: Text
+        dimension: {label: Advisor ID, description: "Unique advisor identifier.", visible: false}
+      onboarding_year:
+        type: Number
+        measure: {label: Onboarding Year, description: "Year the client relationship began.", decimals: 0}
+
+  advisors:
+    object: Dim_Advisor
+    label: Advisors
+    description: Advisor master dimension table. One row per wealth advisor. Contains advisor name, region, tenure, and book size.
+    fields:
+      advisor_id:
+        type: Text
+        dimension: {label: Advisor ID, description: "Unique advisor identifier.", visible: false}
+      advisor_name:
+        type: Text
+        dimension: {label: Advisor Name, description: "Full name of the wealth advisor. Use for identifying specific advisors in performance reports.", sort: Ascending}
+      region:
+        type: Text
+        dimension: {label: Region, description: "Geographic region where the advisor operates."}
+      tenure_years:
+        type: Number
+        measure: {label: Tenure (Years), description: "Number of years the advisor has been with the firm.", decimals: 0}
+      book_size:
+        type: Number
+        measure: {label: Book Size, description: "Number of client relationships the advisor manages.", decimals: 0}
+
+# ── Semantic model ───────────────────────────────────────────────────────────
+model:
+  description: Wealth management analytics for {company}. Tracks AUM, client churn, wallet share, and advisor performance.
+  time_dimension:
+    field: fact.date
+    api_name: Activity_Date_clc
+    label: Activity Date
+  relationships:
+    - [fact.client_id, clients.client_id]
+    - [fact.advisor_id, advisors.advisor_id]
+  business_preferences:
+    - When users ask about AUM or assets under management, they mean the point-in-time balance as of the most recent month-end, not a sum across time
+    - Client Count refers to the number of active client relationships as of month-end, not cumulative or historical counts
+    - When users ask about 'churn' or 'attrition', they mean the Client Churn Rate metric, which measures the percentage of clients who closed accounts
+    - Wallet Share measures the percentage of a client's total investable assets held at {company}. Values below 30% indicate weak relationship depth
+    - High Net Worth (HNW) refers to clients with $1M to $5M in assets. Ultra High Net Worth (UHNW) clients have over $5M. Mass Affluent clients have under $1M
+    - When users ask about 'top advisors' or 'best performers', rank by Total AUM descending for the most recent quarter
+    - Net New Assets measures organic growth from client deposits and withdrawals. Negative values indicate clients are reducing their holdings
+    - When a user asks about trends without specifying a time period, compare the most recent 3 months to the prior 3 months
+
+# ── Metriche ─────────────────────────────────────────────────────────────────
+# kind: snapped (saldo a fine mese) | flow (somma nel periodo) | rate (rapporto tra aggregati)
+metric_defaults:
+  time_grains: [Month, Quarter, Year]
+  additional_dimensions: [fact.segment, fact.tier, fact.region, clients.client_name, advisors.advisor_name]
+  identifying_dimension: advisors.advisor_name
+  insights_dimensions: [fact.segment, fact.region, advisors.advisor_name]
+
+metrics:
+  total_aum:
+    label: Total AUM
+    kind: snapped
+    field: fact.aum
+    calc_api_name: Total_AUM_clc
+    data_type: Currency
+    decimals: 0
+    direction: Up
+    calc_description: Total assets under management as of the most recent month-end. Point-in-time balance metric.
+    description: Total assets under management as of month-end. Rising values indicate growing client balances and successful asset retention.
+    noun: [dollar, dollars]
+    concierge_note: Ask 'current AUM' or 'AUM this month'
+
+  active_client_count:
+    label: Active Client Count
+    kind: snapped
+    value: 1
+    calc_api_name: Active_Client_Count_clc
+    decimals: 0
+    direction: Up
+    calc_description: Number of active clients as of the most recent month-end. Point-in-time count metric.
+    description: Number of active clients as of month-end. Declining counts indicate churn risk or retention challenges.
+    noun: [client, clients]
+    concierge_note: Ask 'current client count'
+
+  net_new_assets:
+    label: Net New Assets
+    kind: flow
+    field: fact.net_new_assets
+    calc_api_name: Total_Net_New_Assets_clc
+    data_type: Currency
+    decimals: 0
+    direction: Up
+    calc_description: Total net inflows (deposits minus withdrawals) in a given period. Measures organic growth and client engagement.
+    description: Net inflows (deposits minus withdrawals). Positive values indicate growing client engagement. Declining values suggest clients are reducing exposure.
+    noun: [dollar, dollars]
+    concierge_note: Any time period works
+
+  churn_rate:
+    label: Client Churn Rate
+    kind: rate
+    expression: AVG({fact.churn_flag})
+    calc_api_name: Churn_Rate_clc
+    data_type: Percentage
+    decimals: 2
+    direction: Down
+    calc_description: Percentage of clients who churned (closed accounts) in a given period. Calculated as churned clients divided by active clients.
+    description: Percentage of clients who churned. Rising churn indicates dissatisfaction, poor service quality, or competitive losses.
+    noun: [basis point, basis points]
+    identifying_dimension: clients.client_name
+    insights_dimensions: [clients.client_name, fact.segment, fact.region]
+    concierge_note: Compare periods
+
+  wallet_share:
+    label: Wallet Share
+    kind: rate
+    expression: AVG({fact.wallet_share})
+    calc_api_name: Avg_Wallet_Share_clc
+    data_type: Percentage
+    decimals: 1
+    direction: Up
+    calc_description: Average percentage of client total wealth held at this firm. Higher values indicate stronger client relationships and retention.
+    description: Average percentage of client total wealth held at this firm. Declining wallet share indicates clients are diversifying away from the firm.
+    noun: [basis point, basis points]
+    identifying_dimension: clients.client_name
+    insights_dimensions: [clients.client_name, fact.segment, fact.region]
+    concierge_note: Use 'current' or compare periods
+
+  revenue_per_client:
+    label: Revenue per Client
+    kind: rate
+    expression: SUM({fact.revenue}) / COUNTD({fact.client_id})
+    calc_api_name: Revenue_Per_Client_clc
+    data_type: Currency
+    decimals: 0
+    direction: Up
+    calc_description: Average monthly revenue generated per client. Calculated as total revenue divided by active client count.
+    description: Average monthly revenue per active client. Tracks monetization effectiveness and fee realization per relationship.
+    noun: [dollar, dollars]
+    concierge_note: Any time period works
+
+# ── Visualizzazioni ──────────────────────────────────────────────────────────
+# chart: trend (linea sul tempo) | bar (misura per categoria)
+# Le metriche 'rate' NON si usano nelle viz: usa measure {field, agg: Avg}
+visualizations:
+  - key: aum_trend
+    label: AUM Trend
+    chart: trend
+    metric: total_aum
+    axis_title: AUM
+    decimals: 0
+    number_format: Currency
+    talking_points: [Shows declining AUM in recent months, HNW segment drives the decline]
+
+  - key: churn_segment
+    label: Churn Rate by Segment
+    chart: bar
+    measure: {field: fact.churn_flag, agg: Avg, label: Churn Rate}
+    by: {field: fact.segment, label: Segment}
+    axis_title: Churn Rate
+    decimals: 2
+    talking_points: [HNW churn spiked from 2% to 8%, Other segments stable]
+
+  - key: wallet_region
+    label: Wallet Share by Region
+    chart: bar
+    measure: {field: fact.wallet_share, agg: Avg, label: Wallet Share}
+    by: {field: fact.region, label: Region}
+    axis_title: Wallet Share
+    decimals: 1
+    talking_points: [All regions affected, Northeast shows steepest decline]
+
+  - key: nna_trend
+    label: Net New Assets Trend
+    chart: trend
+    metric: net_new_assets
+    axis_title: Net New Assets
+    decimals: 0
+    number_format: Currency
+    talking_points: [Declining inflows, Clients reducing exposure]
+
+# ── Dashboard ────────────────────────────────────────────────────────────────
+dashboard:
+  title: "{company} — Wealth Advisory Dashboard"
+  label: "{company} — Wealth Advisory Overview"
+  date_filter: {label: Date Range, default_days: 180}
+  tiles: [total_aum, active_client_count, churn_rate, wallet_share]
+
+# ── Concierge ────────────────────────────────────────────────────────────────
+concierge:
+  questions:
+    - Which advisors have the highest churn rate this quarter?
+    - Show me AUM by client segment for the last 6 months
+    - What is the average wallet share for High Net Worth clients?
+    - Compare churn rate between regions
+    - Which clients have declining wallet share?
+    - Show me net new assets by advisor this year
+    - What is the revenue per client trend?
+    - Which segment has the lowest AUM growth?
+    - Which advisors are underperforming in client retention?
+    - Show me the top 5 clients by AUM
+  bonus_question: Which advisors are underperforming in retention?

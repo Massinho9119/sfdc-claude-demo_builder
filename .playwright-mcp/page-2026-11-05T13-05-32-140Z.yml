@@ -1,0 +1,149 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - status
+  - link "Skip to Navigation" [ref=e2] [cursor=pointer]:
+    - /url: javascript:void(0);
+  - link "Skip to Main Content" [ref=e3] [cursor=pointer]:
+    - /url: javascript:void(0);
+  - generic [ref=e13]:
+    - generic "Keyboard Shortcuts" [ref=e14]: This canvas supports keyboard shortcuts. Press Ctrl+F6 to navigate forward between page regions, or Shift+Ctrl+F6 to navigate backward. Press Ctrl+M on Windows or Command+Shift+M on Mac to toggle whether the Tab key moves focus out of the canvas.
+    - generic [ref=e15]:
+      - toolbar [ref=e16]:
+        - link "Go back to Agentforce Studio" [ref=e17] [cursor=pointer]:
+          - /url: /lightning/app/standard__AgentforceStudio/n/standard-AgentforceStudio?c__nav=agents
+        - heading "Agentforce Builder" [level=1] [ref=e34]
+        - generic [ref=e37]:
+          - generic [ref=e38]: Tableau Next Concierge
+          - button "Version 1 (Active)" [ref=e43] [cursor=pointer]
+      - generic [ref=e57]:
+        - generic [ref=e58]: Version 1 saved
+        - button "New Version" [ref=e60] [cursor=pointer]
+        - button "Deactivate" [ref=e62] [cursor=pointer]
+        - button "Show menu" [ref=e64] [cursor=pointer]
+    - main [ref=e73]:
+      - generic [ref=e74]:
+        - region "Left panel" [ref=e75]:
+          - generic [ref=e78]:
+            - generic "Explorer" [ref=e79]:
+              - heading "Explorer" [level=2] [ref=e80]
+              - button "Hide Explorer" [ref=e83] [cursor=pointer]
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - generic [ref=e95]:
+                  - generic [ref=e96]: Search
+                  - searchbox "Search" [ref=e98]
+                - generic:
+                  - button "Add Resource" [disabled]
+              - tree [ref=e103]:
+                - treeitem "File Agent Definition" [level=1] [ref=e105] [cursor=pointer]:
+                  - generic "Agent Definition" [ref=e116]
+                - generic [ref=e117]:
+                  - treeitem "Folder Settings" [expanded] [level=1] [ref=e118] [cursor=pointer]:
+                    - generic [ref=e120]:
+                      - button [ref=e122]
+                      - generic "Settings" [ref=e128]
+                  - group [ref=e129]:
+                    - treeitem "File Agent Settings" [level=2] [ref=e131] [cursor=pointer]:
+                      - generic "Agent Settings" [ref=e142]
+                    - treeitem "File System Messages" [level=2] [ref=e144] [cursor=pointer]:
+                      - generic "System Messages" [ref=e155]
+                    - treeitem "File Agent-Level Instructions" [level=2] [ref=e157] [cursor=pointer]:
+                      - generic "Agent-Level Instructions" [ref=e168]
+                    - treeitem "File Language Settings" [level=2] [ref=e170] [cursor=pointer]:
+                      - generic "Language Settings" [ref=e181]
+                - generic [ref=e182]:
+                  - treeitem "Folder Subagents" [expanded] [level=1] [ref=e183] [cursor=pointer]:
+                    - generic [ref=e185]:
+                      - button [ref=e187]
+                      - generic "Subagents" [ref=e193]
+                  - group [ref=e194]:
+                    - treeitem "File Agent Router" [level=2] [ref=e196] [cursor=pointer]:
+                      - generic [ref=e198]:
+                        - button [ref=e200]
+                        - generic "Agent Router" [ref=e216]
+                    - treeitem "File Data Analysis" [level=2] [ref=e218] [cursor=pointer]:
+                      - generic [ref=e220]:
+                        - button [ref=e222]
+                        - generic "Data Analysis" [ref=e238]
+                    - treeitem "File Data Alert Management" [level=2] [ref=e240] [cursor=pointer]:
+                      - generic [ref=e242]:
+                        - button [ref=e244]
+                        - generic "Data Alert Management" [ref=e260]
+                - treeitem "Folder Variables" [level=1] [ref=e262] [cursor=pointer]:
+                  - generic [ref=e264]:
+                    - button [ref=e266]
+                    - generic "Variables" [ref=e272]
+                - generic [ref=e273]:
+                  - treeitem "Folder Connections" [expanded] [level=1] [ref=e274] [cursor=pointer]:
+                    - generic [ref=e276]:
+                      - button [ref=e278]
+                      - generic "Connections" [ref=e284]
+                  - group
+                - treeitem "Folder Data" [level=1] [ref=e286] [cursor=pointer]:
+                  - generic [ref=e288]:
+                    - button [ref=e290]
+                    - generic "Data" [ref=e296]
+        - separator "Resize left panel" [ref=e297]
+        - generic [ref=e302]:
+          - generic [ref=e303]:
+            - tablist [ref=e307]:
+              - tab "Preview" [selected] [ref=e311] [cursor=pointer]
+              - generic [ref=e323]:
+                - tab "Agent Definition" [ref=e324] [cursor=pointer]
+                - button "Close Agent Definition tab" [ref=e337] [cursor=pointer]
+            - button "Show Agent Optimizer" [ref=e344] [cursor=pointer]
+          - generic [ref=e358]:
+            - generic [ref=e360]:
+              - article [ref=e362]:
+                - generic [ref=e363]:
+                  - generic [ref=e367]:
+                    - combobox "Live Test" [ref=e369] [cursor=pointer]:
+                      - generic "Live Test" [ref=e372]
+                    - button "Help" [ref=e383] [cursor=pointer]
+                  - button "Reset Simulator" [ref=e391] [cursor=pointer]
+                - generic [ref=e481]:
+                  - generic [ref=e494]:
+                    - heading "Let's chat!" [level=2] [ref=e496]
+                    - generic [ref=e497]: Hi! I'm an AI agent for analytics. You can ask me questions about your data and I'll answer with insights and relevant visualizations. I'll also show you how I arrived at those results.
+                    - generic [ref=e501]:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - list
+                  - generic [ref=e506]:
+                    - textbox "Describe your task or ask a question…" [ref=e512]
+                    - button "Voice" [ref=e515] [cursor=pointer]
+                    - status [ref=e516]
+              - article [ref=e404]:
+                - generic [ref=e405]: Agent Preview Details
+                - tablist "Debug panel tabs" [ref=e409]:
+                  - tab "Summary" [selected] [ref=e410] [cursor=pointer]
+                  - button "More options" [ref=e413] [cursor=pointer]
+                - generic [ref=e430]:
+                  - heading "Send a message" [level=3] [ref=e431]
+                  - paragraph [ref=e432]: Send a message in the Preview panel to see how your agent responds. For more accurate results, set initial context values first.
+            - separator "Horizontal split divider"
+            - article [ref=e436]:
+              - generic [ref=e440]:
+                - tablist "Debug panel tabs" [ref=e445]:
+                  - tab "Trace" [selected] [ref=e446] [cursor=pointer]
+                  - tab "Variables" [ref=e448] [cursor=pointer]
+                - generic [ref=e451]:
+                  - generic [ref=e518]:
+                    - 'button "Click to copy Session: #01a1a..." [ref=e519] [cursor=pointer]':
+                      - generic [ref=e520]: "Session: #01a1a..."
+                    - status [ref=e521]
+                  - button "Enlarge panel" [ref=e453] [cursor=pointer]
+                  - button "Expand panel" [ref=e460] [cursor=pointer]
+              - generic [ref=e488]:
+                - heading "Nothing here yet" [level=3] [ref=e489]
+                - paragraph [ref=e490]: Once there's activity, it'll show up in this space.
+  - generic [ref=e467]:
+    - alert
+    - alert

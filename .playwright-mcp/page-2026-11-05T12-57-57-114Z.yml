@@ -1,0 +1,248 @@
+- generic [ref=f3e12]:
+  - link "Skip to main content" [ref=f3e13] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f3e14]:
+    - generic [ref=f3e15]:
+      - navigation "App Launcher" [ref=f3e16]:
+        - button "App Launcher" [ref=f3e18] [cursor=pointer]
+      - generic [ref=f3e32]:
+        - tablist [ref=f3e33]:
+          - tab [ref=f3e35]:
+            - generic "home" [ref=f3e37]
+        - tablist "acme_wealth_advisor" [ref=f3e43]:
+          - generic [ref=f3e44]:
+            - listitem [ref=f3e45]:
+              - generic "acme_wealth_advisor" [ref=f3e47]
+            - button "See assets" [ref=f3e49] [cursor=pointer]
+          - tab "Acme Financial — Wealth Advisory Overview v2, Dashboard" [ref=f3e55]:
+            - listitem [ref=f3e57]:
+              - generic "dashboard" [ref=f3e59]
+          - tab "Acme Financial — Wealth Advisory Overview, Dashboard" [ref=f3e65]:
+            - listitem [ref=f3e67]:
+              - generic "dashboard" [ref=f3e69]
+        - button "More" [ref=f3e76] [cursor=pointer]
+      - list [ref=f3e83]:
+        - listitem [ref=f3e84]:
+          - button "Agentforce" [ref=f3e86] [cursor=pointer]
+        - listitem [ref=f3e92]:
+          - button "Guidance Center" [ref=f3e94] [cursor=pointer]
+        - listitem [ref=f3e99]:
+          - button "Help" [ref=f3e101] [cursor=pointer]
+        - listitem [ref=f3e106]:
+          - button [ref=f3e113] [cursor=pointer]:
+            - tooltip "Setup" [ref=f3e121]
+        - listitem [ref=f3e122]:
+          - button [ref=f3e126] [cursor=pointer]:
+            - tooltip "Notifications" [ref=f3e135]
+        - listitem
+        - listitem [ref=f3e137]:
+          - button [ref=f3e140] [cursor=pointer]:
+            - img "Massimiliano Palmioli" [ref=f3e156]
+  - main [ref=f3e169]:
+    - region [ref=f3e171]:
+      - generic [ref=f3e182]:
+        - generic [ref=f3e183]: You are now in preview mode.
+        - generic [ref=f3e186]:
+          - generic [ref=f3e189]:
+            - heading "Acme Financial — Wealth Advisory (FSC)" [level=1] [ref=f3e195]
+            - generic [ref=f3e196]:
+              - status
+              - generic [ref=f3e201]:
+                - generic [ref=f3e203]:
+                  - generic [ref=f3e207]:
+                    - button "Share" [ref=f3e209] [cursor=pointer]
+                    - generic [ref=f3e210]: Clicking this will open a modal to select users
+                  - button "Default Dashboard Preview Width" [ref=f3e215] [cursor=pointer]:
+                    - text: Default
+                    - generic [ref=f3e220]: Dashboard Preview Width
+                  - generic [ref=f3e224]:
+                    - button "Edit" [ref=f3e226] [cursor=pointer]
+                    - generic [ref=f3e227]: Clicking this will switch into a mode to edit the current Dashboard configuration
+                - generic [ref=f3e234]:
+                  - generic:
+                    - button "Save" [disabled]
+                  - generic [ref=f3e235]: Clicking this will save the current Dashboard configuration
+                - button "More Actions" [ref=f3e238] [cursor=pointer]
+          - generic [ref=f3e259]:
+            - region [ref=f3e265]
+            - region [ref=f3e271]
+            - region [ref=f3e277]
+            - region [ref=f3e283]
+            - region [ref=f3e289]
+            - img "acme_logo" [ref=f3e295]:
+              - img "acme_logo" [ref=f3e296]
+            - generic "Acme Financial | Wealth Advisory" [ref=f3e302]:
+              - paragraph [ref=f3e307]:
+                - strong [ref=f3e308]: Acme Financial | Wealth Advisory
+            - generic "Welcome, Sarah Mitchell" [ref=f3e315]:
+              - paragraph [ref=f3e320]:
+                - text: Welcome,
+                - strong [ref=f3e321]: Sarah Mitchell
+            - generic [ref=f3e331]:
+              - text: Date Range
+              - button "Date Range Current Year to Date" [ref=f3e332] [cursor=pointer]:
+                - generic [ref=f3e333]: Current Year to Date
+                - generic "Open List" [ref=f3e334]
+            - generic [ref=f3e349]:
+              - text: Client Tier
+              - button "Client Tier All" [ref=f3e350] [cursor=pointer]:
+                - generic [ref=f3e351]: All
+                - generic "Open List" [ref=f3e352]
+            - generic [ref=f3e367]:
+              - text: Advisor
+              - button "Advisor All" [ref=f3e368] [cursor=pointer]:
+                - generic [ref=f3e369]: All
+                - generic "Open List" [ref=f3e370]
+            - generic [ref=f3e385]:
+              - text: Client
+              - button "Client All" [ref=f3e386] [cursor=pointer]:
+                - generic [ref=f3e387]: All
+                - generic "Open List" [ref=f3e388]
+            - generic "Key Metrics" [ref=f3e400]:
+              - paragraph [ref=f3e405]:
+                - strong [ref=f3e406]: Key Metrics
+            - article "Total AUM" [ref=f3e415]:
+              - generic [ref=f3e417]:
+                - generic [ref=f3e419]:
+                  - heading [level=2] [ref=f3e421]:
+                    - link "Total AUM" [ref=f3e422] [cursor=pointer]
+                  - generic [ref=f3e424]:
+                    - generic [ref=f3e425]: $558.99M
+                    - list "Metric Comparison Data" [ref=f3e435]:
+                      - listitem [ref=f3e436]:
+                        - generic [ref=f3e437]:
+                          - generic [ref=f3e438]: "-3.7% (unfavorable)"
+                          - text: "-3.7%"
+                        - generic [ref=f3e439]:
+                          - generic [ref=f3e440]: ($21.67M) vs. prior year to date (Jan 1, 2025-Nov 5, 2025)
+                          - text: ($21.67M) vs. prior year to date
+                - generic [ref=f3e448]:
+                  - region
+            - article "Net New Assets" [ref=f3e460]:
+              - generic [ref=f3e462]:
+                - generic [ref=f3e464]:
+                  - heading [level=2] [ref=f3e466]:
+                    - link "Net New Assets" [ref=f3e467] [cursor=pointer]
+                  - generic [ref=f3e469]:
+                    - generic [ref=f3e470]: $82.36M
+                    - generic [ref=f3e477]: 85.7% of $96M Target met | 2 months left
+                - generic [ref=f3e486]:
+                  - region
+            - article "Client Churn Rate" [ref=f3e498]:
+              - generic [ref=f3e500]:
+                - generic [ref=f3e502]:
+                  - heading [level=2] [ref=f3e504]:
+                    - link "Client Churn Rate" [ref=f3e505] [cursor=pointer]
+                  - generic [ref=f3e507]:
+                    - generic [ref=f3e508]: 2.61%
+                    - generic [ref=f3e515]: 2 months left
+                - generic [ref=f3e524]:
+                  - region
+            - article "Wallet Share" [ref=f3e536]:
+              - generic [ref=f3e538]:
+                - generic [ref=f3e540]:
+                  - heading [level=2] [ref=f3e542]:
+                    - link "Wallet Share" [ref=f3e543] [cursor=pointer]
+                  - generic [ref=f3e545]:
+                    - generic [ref=f3e546]: 39.4%
+                    - generic [ref=f3e553]: 2 months left
+                - generic [ref=f3e562]:
+                  - region
+            - article "Accounts Closed" [ref=f3e574]:
+              - generic [ref=f3e576]:
+                - generic [ref=f3e578]:
+                  - heading [level=2] [ref=f3e580]:
+                    - link "Accounts Closed" [ref=f3e581] [cursor=pointer]
+                  - generic [ref=f3e583]:
+                    - generic [ref=f3e584]: "47"
+                    - list "Metric Comparison Data" [ref=f3e594]:
+                      - listitem [ref=f3e595]:
+                        - generic [ref=f3e596]:
+                          - generic [ref=f3e597]: +17.5% (unfavorable)
+                          - text: +17.5%
+                        - generic [ref=f3e598]:
+                          - generic [ref=f3e599]: (7) vs. prior year to date (Jan 1, 2025-Nov 5, 2025)
+                          - text: (7) vs. prior year to date
+                - generic [ref=f3e607]:
+                  - region
+            - generic "AUM Trend" [ref=f3e617]:
+              - paragraph [ref=f3e622]:
+                - strong [ref=f3e623]: AUM Trend
+            - generic "Churn Rate by Segment" [ref=f3e630]:
+              - paragraph [ref=f3e635]:
+                - strong [ref=f3e636]: Churn Rate by Segment
+            - generic "AUM by Region" [ref=f3e643]:
+              - paragraph [ref=f3e648]:
+                - strong [ref=f3e649]: AUM by Region
+            - generic "Balance by Account Type" [ref=f3e656]:
+              - paragraph [ref=f3e661]:
+                - strong [ref=f3e662]: Balance by Account Type
+            - generic [ref=f3e679]:
+              - region
+            - generic [ref=f3e701]:
+              - region
+            - generic [ref=f3e721]:
+              - region
+            - generic [ref=f3e741]:
+              - region
+            - generic "Client Action List Click a name to open it in the CRM, or select a row to create a task" [ref=f3e753]:
+              - generic [ref=f3e757]:
+                - paragraph [ref=f3e758]:
+                  - strong [ref=f3e759]: Client Action List
+                - paragraph [ref=f3e760]:
+                  - emphasis [ref=f3e761]: Click a name to open it in the CRM, or select a row to create a task
+            - button "Create Follow-up Task. Press Enter to run action. Action includes Salesforce Flow TNB_acme_wealth_advisor_fsc_Follow_Up." [ref=f3e768] [cursor=pointer]:
+              - generic [ref=f3e769]: Create Follow-up Task
+            - generic [ref=f3e789]:
+              - region
+  - generic:
+    - dialog "Agentforce":
+      - generic [ref=f3e798]:
+        - generic [ref=f3e801]:
+          - generic [ref=f3e805]:
+            - generic:
+              - button [expanded] [ref=f3e871] [cursor=pointer]:
+                - heading "Data 360 Data Q&A Agent" [level=2] [ref=f3e873]
+              - dialog "Data 360 Data Q&A Agent" [ref=f3e879]:
+                - generic [ref=f3e881]:
+                  - generic [ref=f3e883]:
+                    - paragraph [ref=f3e884]: Select Agent
+                    - button "close" [ref=f3e887]
+                  - radiogroup "Select Agent" [ref=f3e890]:
+                    - radio [checked] [ref=f3e891]:
+                      - radio [checked] [ref=f3e895]
+                      - generic [ref=f3e900]:
+                        - paragraph [ref=f3e901]: Data 360 Data Q&A Agent
+                        - paragraph [ref=f3e902]: Help users answer natural language questions and perform data analysis grounded in Data 360 data. Customize it further to meet your team's business needs.
+                    - radio [ref=f3e903]:
+                      - radio [ref=f3e907]
+                      - generic [ref=f3e912]:
+                        - paragraph [ref=f3e913]: Tableau Next Concierge
+                        - paragraph [ref=f3e914]: Help people see and understand data with conversational analytics. Analytics and Visualization generates natural language insights, visualizations, and proactive alerts.
+                  - button "Select" [ref=f3e919]
+          - generic [ref=f3e807]:
+            - generic:
+              - button "Clear history" [disabled]
+          - button "Pin the Panel" [ref=f3e809] [cursor=pointer]
+          - button "Close" [ref=f3e816] [cursor=pointer]
+        - button "Expanded View" [ref=f3e824] [cursor=pointer]
+        - generic [ref=f3e849]:
+          - generic [ref=f3e855]:
+            - heading "Let's chat!" [level=2] [ref=f3e857]
+            - generic [ref=f3e874]: Welcome to Data 360 Data Q&A Agent! What can I help with today?
+            - generic [ref=f3e878]:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - list
+          - generic [ref=f3e868]:
+            - textbox "Chat message input, describe your task or ask a question" [ref=f3e869]:
+              - /placeholder: Describe your task or ask a question…
+            - generic [ref=f3e870]:
+              - button "Send" [disabled]

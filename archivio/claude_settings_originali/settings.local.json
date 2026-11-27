@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/opt/homebrew/bin/python3.13 /Users/roy.wong/Tableau-Next-Claude-Skills/acme_financial_wealth_advisor_next_demo.py)",
+      "Bash(/opt/homebrew/bin/python3.13 -m pip install --quiet requests pandas numpy pyyaml)",
+      "Bash(/opt/homebrew/bin/python3.13 -m pip install --user --quiet requests pandas numpy pyyaml)",
+      "Bash(/opt/homebrew/bin/python3.13 -m pip install --break-system-packages --quiet requests pandas numpy pyyaml)",
+      "Bash(timeout 30 tail -f /private/tmp/claude-501/-Users-roy-wong-Tableau-Next-Claude-Skills/8131a8a9-2e25-4edf-9061-f7e2dc85a616/tasks/bx8hvnc72.output)",
+      "Bash(ls -lh /private/tmp/claude-501/-Users-roy-wong-Tableau-Next-Claude-Skills/8131a8a9-2e25-4edf-9061-f7e2dc85a616/tasks/*.output)",
+      "Bash(ls -1 *.py)",
+      "Bash(/opt/homebrew/bin/python3.13 /tmp/recreate_vizzes.py)",
+      "Bash(/opt/homebrew/bin/python3.13 /Users/roy.wong/Tableau-Next-Claude-Skills/fix_vizzes.py)",
+      "Bash(python3 -m pip install --break-system-packages requests pandas numpy pyyaml)",
+      "Bash(python3 acme_financial_wealth_advisor_next_demo.py)",
+      "Bash(.venv/bin/python3 --version)",
+      "Bash(echo \"Python version in venv: $\\(.venv/bin/python3 --version\\)\")",
+      "Bash(python3 -m venv .venv)",
+      "Bash(ls -la acme*.py)",
+      "Bash(python3 add_northstar_visualizations.py)",
+      "Bash(python3 fix_nshn_metrics.py)",
+      "Bash(sed -i '' 's/\"semanticObjectName\": dim_sdo/\"tableApiName\": dim_sdo/g' create_basic_metrics.py)",
+      "Bash(python3 create_basic_metrics.py)",
+      "Bash(ls -la *.md)",
+      "Bash(awk '{print $NF}')",
+      "Bash(sed -i.bak 's/bank_slug/company_slug/g' everlane_home_lifestyle_regional_retail_director_next_demo.py)",
+      "Bash(rm everlane_home_lifestyle_regional_retail_director_next_demo.py.bak)"
+    ]
+  }
+}
