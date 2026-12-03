@@ -76,7 +76,9 @@ conti chiusi in aumento.
 **3. Churn Rate by Segment.** Clicca la barra **High Net Worth**: tutta la dashboard si filtra.
 *"Il problema è concentrato nel segmento più redditizio."*
 Indica il riquadro Accounts Closed: 28 conti chiusi da inizio anno solo in questo segmento.
-*"E non se ne vanno di colpo: chiudono un prodotto alla volta. La previdenza per ultima."*
+*"Non se ne vanno di colpo: prima chiudono dei conti. È questo il segnale da cogliere."*
+(Quali conti chiudono, e in che ordine, lo fai vedere al passo 5 nella scheda della cliente: in dashboard
+si vede solo quanti sono.)
 
 **4. Concierge: chi sono, e quanto vale il problema?**
 *"Ok, il segmento è questo. Ma chi sono questi clienti?"*
@@ -113,6 +115,9 @@ Ora clicca il **nome** della cliente → **Open client in CRM**. Si apre la sua 
 - a sinistra la **foto** e le barre **Wallet Share, Churn Risk, Engagement**;
 - al centro i conti: quelli chiusi e la previdenza ancora aperta;
 - a destra, in **Activity**, il task appena creato.
+
+Indica i conti al centro: *"Ecco come se ne vanno: un prodotto alla volta. Hannah ha già chiuso [i conti
+chiusi della tabella sotto], le resta solo la previdenza. È l'ultimo passo prima di perderla."*
 
 | | Hannah Reyes | Hannah Ibarra |
 |---|---|---|
@@ -177,6 +182,9 @@ Se hai scelto Reyes: *"E Marcus Delgado è proprio il consulente di Hannah: so c
 Ogni risposta richiede circa un minuto. Risposte verificate il 05/11/2026, salvo dove indicato.
 - "How many accounts were closed by High Net Worth clients this quarter?" → **12** a novembre. Il numero
   cambia con il mese.
+- "Which account types did High Net Worth clients close in the last 6 months?" → nei dati: Brokerage 11,
+  Managed Portfolio 7, Cash Management 5, Trust 3, Retirement **0**. *"La previdenza non la chiude nessuno:
+  è l'ultimo conto che resta."* **Non ancora provata**: falla prima della demo, prima di usarla davanti al cliente.
 - "Show me total market value by asset class." → la prima voce è la liquidità (**Cash 185,5 M$**), poi
   azioni 169,4 M$, obbligazioni 113,4 M$, fondi ed ETF 60,0 M$, investimenti alternativi 30,7 M$.
   *"Un terzo del portafoglio è fermo in liquidità: è il segnale che qualcuno si prepara a uscire."*

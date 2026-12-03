@@ -314,7 +314,7 @@
      },
      "F9": {
       "hiddenValues": [],
-      "isVisible": true,
+      "isVisible": false,
       "showMissingValues": false,
       "textDirection": "Horizontal"
      },
