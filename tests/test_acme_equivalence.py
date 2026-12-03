@@ -16,6 +16,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import runpy
 import shutil
 import sys
@@ -99,6 +100,18 @@ def norm_dashboard(d):
     return d
 
 
+DAY_SHIFT = re.compile(r"DATEADD\('day', DATEDIFF\('day', \{MAX\((.+?)\)\}, DATETRUNC\('month', TODAY\(\)\)\), (.+)\)$")
+
+
+def norm_date_dim(xs):
+    """Differenza voluta: lo spostamento della data è in mesi, non in giorni (trendline spezzate)."""
+    out = json.loads(json.dumps(xs))
+    for x in out:
+        x["expression"] = DAY_SHIFT.sub(r"DATEADD('month', DATEDIFF('month', {MAX(\1)}, TODAY()), \2)",
+                                        x["expression"])
+    return out
+
+
 def first_diff(a, b, path="$"):
     if type(a) is not type(b):
         return f"{path}: tipo {type(a).__name__} ≠ {type(b).__name__}"
@@ -129,7 +142,7 @@ def main():
         ("Workspace", "POST", r"/tableau/workspaces", None),
         ("Semantic model", "POST", M, lambda xs: [norm_model(x) for x in xs]),
         ("Relazioni", "POST", M + r"/[^/]+/relationships", None),
-        ("Dimensione data", "POST", M + r"/[^/]+/calculated-dimensions", None),
+        ("Dimensione data", "POST", M + r"/[^/]+/calculated-dimensions", None),  # vedi norm_date_dim
         ("Campi calcolati", "POST", M + r"/[^/]+/calculated-measurements", None),
         ("Metriche", "POST", M + r"/[^/]+/metrics", None),
         ("Business preferences", "PATCH", M + r"/[^/]+", None),
@@ -141,6 +154,8 @@ def main():
     print(f"\n  Confronto payload: originale vs libreria ({PACK.relative_to(ROOT)})\n")
     for label, method, path, normalize in checks:
         a, b = old.payloads(method, path), new.payloads(method, path)
+        if label == "Dimensione data":
+            a = norm_date_dim(a)
         if normalize:
             a, b = normalize(a), normalize(b)
         diff = first_diff(a, b)
@@ -156,6 +171,7 @@ def main():
     a = [p["name"] for p in old.payloads("POST", r"/ssot/data-streams")]
     b = [p["name"] for p in new.payloads("POST", r"/ssot/data-streams")]
     print(f"\n  ℹ️  Nomi stream (differenza voluta, bug [:10] corretto):\n      originale {a}\n      nuovo     {b}")
+    print("  ℹ️  Dimensione data (differenza voluta): spostamento in mesi invece che in giorni")
     print(f"\n  {'✅ TUTTO EQUIVALENTE' if not failed else f'❌ {failed} differenze'}\n")
     return 1 if failed else 0
 

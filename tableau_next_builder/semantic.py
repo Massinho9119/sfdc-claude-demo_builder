@@ -156,11 +156,14 @@ def relationship_payloads(spec, res):
 
 
 def date_dimension_payload(spec, res):
-    """Dimensione data 'spostata': l'ultimo mese dei dati coincide sempre con il mese corrente."""
+    """Dimensione data 'spostata': l'ultimo mese dei dati coincide sempre con il mese corrente.
+
+    Lo spostamento è in mesi interi: uno spostamento in giorni (es. +61) fa cadere due mesi nello
+    stesso mese e lascia vuoto quello dopo, con trendline spezzate e valori mensili sommati due volte.
+    """
     td = spec.time_dimension
     date_expr = res.expr(td["ref"])
-    expression = (f"DATEADD('day', DATEDIFF('day', {{MAX({date_expr})}}, "
-                  f"DATETRUNC('month', TODAY())), {date_expr})")
+    expression = (f"DATEADD('month', DATEDIFF('month', {{MAX({date_expr})}}, TODAY()), {date_expr})")
     return {
         "apiName": td["api_name"], "label": td["label"], "description": td["description"],
         "expression": expression, "dataType": "Date", "displayCategory": "Discrete",
